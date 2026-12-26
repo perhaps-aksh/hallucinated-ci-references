@@ -5,6 +5,8 @@ type: dataset
 authors:
   - given-names: Chitraksh
     family-names: Kumar
+    affiliation: "Independent researcher"
+    orcid: "https://orcid.org/0009-0008-6163-4898"
 date-released: 2026-12-26
 version: "1.0.0"
 license:
