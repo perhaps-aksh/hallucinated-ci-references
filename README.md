@@ -37,8 +37,6 @@ The data belong to two manuscripts: "Hallucinated or claimable?" (Paper 1) and "
 
 Python 3 with `requests`, `numpy` and `matplotlib`. The scripts expect one flat folder: `python scripts/unpack.py <empty folder>` rebuilds it from this package. The order is `generate_full.py`, `check_full_v2.py`, `analyze_v2.py`, `second_method.py`, `archive_check.py`, `analyze_extra.py`; for Paper 2 `tooling_arm_v2.py`, `tooling_tflint.py`, `tooling_score_v2.py`. Generation needs Ollama and a Google AI Studio key, the lookups need the `gh` command line tool with a login. `analyze_v2.py`, `analyze_extra.py` and `tooling_score_v2.py` were run on an unpacked copy of this package and gave the same tables as the originals. New lookups of masked names would fail. The registries change, so new lookups will not give identical results.
 
-An AI assistant wrote the scripts and ran them for the author.
-
 ## How to cite
 
 Chitraksh Kumar (2026). Release package for "Hallucinated or claimable? Nonexistent references in LLM-written Docker, Terraform, Go and GitHub Actions files". https://github.com/perhaps-aksh/hallucinated-ci-references
