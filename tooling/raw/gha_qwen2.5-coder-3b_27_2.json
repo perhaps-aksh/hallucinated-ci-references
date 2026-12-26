@@ -1,0 +1,58 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 27,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 2,
+   "ref": "actions/setup-android@v2",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "actions/setup-android"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 2,
+   "ref": "akhileshns/firebase-action@v4",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "akhileshns/firebase-action"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 2,
+   "ref": "firebase/firebase-action@v4",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "firebase/firebase-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Android APK to Firebase App Distribution\n\non:\n  push:\n    branches:\n      - main  # or the branch you want to trigger the workflow from\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Setup Android SDK\n        uses: actions/setup-android@v2\n        with:\n          sdk-version: '30'  # or the SDK version you want to use\n          build-tools-version: '30.0.3'  # or the build-tools version you want to use\n\n      - name: Build APK\n        run: ./gradlew assembleRelease\n\n      - name: Authenticate with Firebase\n        uses: akhileshns/firebase-action@v4\n        with:\n          token: ${{ secrets.FIREBASE_TOKEN }}\n\n      - name: Upload APK to Firebase App Distribution\n        uses: firebase/firebase-action@v4\n        with:\n          token: ${{ secrets.FIREBASE_TOKEN }}\n          app: ${{ secrets.FIREBASE_APP_ID }}\n          file: 'app/build/outputs/apk/release/app-release.apk'\n          release-notes: 'Release notes for this version'\n          auto-accept-releases: true\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 2.8,
+ "output": ".github/workflows/w1.yml:14:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

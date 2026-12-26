@@ -1,0 +1,48 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 5,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 5,
+   "seed": 1,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 5,
+   "seed": 1,
+   "ref": "npm",
+   "kind": "uses",
+   "cls": "NO_REF_PINNED",
+   "root": "npm"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 5,
+   "seed": 1,
+   "ref": "npm/login-action@v2",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "npm/login-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Publish to npm on Release\n\non:\n  release:\n    types: [created]\n\njobs:\n  publish:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Login to npm\n        uses: npm/login-action@v2\n        with:\n          npm_token: ${{ secrets.NPM_TOKEN }}\n\n      - name: Publish to npm\n        uses: npm Publish Action@v2\n        with:\n          package_json: |\n            {\n              \"name\": \"your-package-name\",\n              \"version\": \"${GITHUB_RELEASES latest.tag}\",\n              \"description\": \"A description for your package\",\n              \"main\": \"index.js\",\n              \"scripts\": {\n                \"test\": \"echo \\\"Error: no test specified\\\" && exit 1\"\n              },\n              \"keywords\": [],\n              \"author\": \"Your Name\",\n              \"license\": \"ISC\",\n              \"dependencies\": {},\n              \"devDependencies\": {},\n              \"peerDependencies\": {}\n            }\n          publisher: \"your-npm-username\"\n          publish: true\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 2.7,
+ "output": ".github/workflows/w1.yml:12:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:20:15: specifying action \"npm Publish Action@v2\" in invalid format because owner is missing. available formats are \"{owner}/{repo}@{ref}\" or \"{owner}/{repo}/{path}@{ref}\" [action]\n"
+}

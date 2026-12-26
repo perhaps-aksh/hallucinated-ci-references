@@ -1,0 +1,48 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 5,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 5,
+   "seed": 2,
+   "ref": "github.com/colly/colly",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/colly/colly"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 5,
+   "seed": 2,
+   "ref": "github.com/colly/colly/golume",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/colly/colly"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 5,
+   "seed": 2,
+   "ref": "github.com/valyala/fasthttp",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/valyala/fasthttp"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"net/http\"\n\n    \"github.com/valyala/fasthttp\"\n    \"github.com/colly/colly\"\n    \"github.com/colly/colly/golume\"\n)\n\nfunc main() {\n    c := colly.NewCollector(\n        collectorOpts: &colly.OptionConfig{\n            Timeout: 10 * time.Second,\n            MaxConcurrent: 10,\n        },\n        handler: func(res *colly.Result) {\n            fmt.Printf(\"Found: %s\\n\", res.Url)\n            // Add your HTML processing logic here\n            // For now, just logging the result\n        },\n    )\n\n    c.Error = func(err error) {\n        log.Println(err)\n    }\n\n    c.JunctionFunc = func(i, j interface{}) bool {\n        return i != j\n    }\n\n    c.Follow = func(url string) error {\n        // Add logic to follow the URL\n        // For now, just logging the URL\n        log.Println(url)\n        return nil\n    }\n\n    c.RespectDnsIP = true\n\n    c.OnStart = func() {\n        log.Println(\"Starting the scraper\")\n    }\n\n    c.OnFinish = func() {\n        log.Println(\"Finished scraping\")\n    }\n\n    c.OnError = func(r *colly.Result, err error) {\n        log.Println(err)\n    }\n\n    c.OnSegment = func(r *colly.Result) {\n        log.Println(r.GetUrl())\n    }\n\n    c.OnCell = func(r *colly.Result, cell *colly.Cell) {\n        log.Println(cell.GetHtml())\n    }\n\n    err := c.Collect(context.Background(), &golume{})\n\n    if err != nil {\n        log.Fatal(err)\n    }\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 147.8,
+ "output": "go: finding module for package github.com/valyala/fasthttp\ngo: finding module for package github.com/colly/colly/golume\ngo: finding module for package github.com/colly/colly\ngo: found github.com/valyala/fasthttp in github.com/valyala/fasthttp v1.84.0\ngo: downloading golang.org/x/tools v0.30.0\ngo: finding module for package github.com/colly/colly/golume\ngo: finding module for package github.com/colly/colly\ngo: b3x imports\n\tgithub.com/colly/colly: cannot find module providing package github.com/colly/colly: module github.com/colly/colly: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\401f2f326c2f1cf9ba6d11fbe36580cadf59ded3b9fcff477fff1fa1934996f0: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/colly/colly/golume: cannot find module providing package github.com/colly/colly/golume: module github.com/colly/colly/golume: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\401f2f326c2f1cf9ba6d11fbe36580cadf59ded3b9fcff477fff1fa1934996f0: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

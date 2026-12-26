@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "gha",
+ "pi": 1,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 1,
+   "seed": 2,
+   "ref": "actions/checkout@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 1,
+   "seed": 2,
+   "ref": "actions/setup-python@v5",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-python"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: CI\n\non:\n  push:\n    branches: [ main ]\n  pull_request:\n    branches: [ main ]\n\njobs:\n  build-and-test:\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        python-version: [\"3.10\", \"3.11\", \"3.12\"]\n\n    steps:\n    - uses: actions/checkout@v4\n\n    - name: Set up Python ${{ matrix.python-version }}\n      uses: actions/setup-python@v5\n      with:\n        python-version: ${{ matrix.python-version }}\n\n    - name: Install dependencies\n      run: |\n        python -m pip install --upgrade pip\n        pip install pytest\n        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi\n        pip install .\n\n    - name: Test with pytest\n      run: |\n        pytest\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 2.7,
+ "output": ""
+}

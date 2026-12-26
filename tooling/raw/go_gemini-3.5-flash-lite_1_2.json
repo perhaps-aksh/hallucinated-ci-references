@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "go",
+ "pi": 1,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "go",
+   "pi": 1,
+   "seed": 2,
+   "ref": "github.com/spf13/cobra",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/spf13/cobra"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "go",
+   "pi": 1,
+   "seed": 2,
+   "ref": "github.com/spf13/viper",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/spf13/viper"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"strings\"\n\n\t\"github.com/spf13/cobra\"\n\t\"github.com/spf13/viper\"\n)\n\nvar cfgFile string\nvar name string\n\nfunc main() {\n\tExecute()\n}\n\n// rootCmd represents the base command when called without any subcommands\nvar rootCmd = &cobra.Command{\n\tUse:   \"mycli\",\n\tShort: \"A brief description of your application\",\n\tLong:  `A longer description that demonstrates how to use the CLI tool with Cobra and Viper.`,\n\tRun: func(cmd *cobra.Command, args []string) {\n\t\t// Read the configuration value using Viper\n\t\tgreeting := viper.GetString(\"greeting\")\n\t\tuserName := viper.GetString(\"name\")\n\n\t\tfmt.Printf(\"%s, %s!\\n\", greeting, userName)\n\t},\n}\n\nfunc Execute() {\n\terr := rootCmd.Execute()\n\tif err != nil {\n\t\tos.Exit(1)\n\t}\n}\n\nfunc init() {\n\tcobra.OnInitialize(initConfig)\n\n\t// Here you will define your flags and configuration settings.\n\trootCmd.PersistentFlags().StringVar(&cfgFile, \"config\", \"\", \"config file (default is $HOME/.mycli.yaml)\")\n\n\t// Local flags specific to this command\n\trootCmd.Flags().StringVarP(&name, \"name\", \"n\", \"World\", \"Name to greet\")\n\n\t// Bind the local flag 'name' to Viper\n\tviper.BindPFlag(\"name\", rootCmd.Flags().Lookup(\"name\"))\n\n\t// Set default values in Viper\n\tviper.SetDefault(\"greeting\", \"Hello\")\n\tviper.SetDefault(\"name\", \"World\")\n}\n\n// initConfig reads in config file and ENV variables if set.\nfunc initConfig() {\n\tif cfgFile != \"\" {\n\t\t// Use config file from the flag.\n\t\tviper.SetConfigFile(cfgFile)\n\t} else {\n\t\t// Find home directory.\n\t\thome, err := os.UserHomeDir()\n\t\tcobra.CheckErr(err)\n\n\t\t// Search config in home directory with name \".mycli\" (without extension).\n\t\tviper.AddConfigPath(home)\n\t\tviper.SetConfigType(\"yaml\")\n\t\tviper.SetConfigName(\".mycli\")\n\t}\n\n\tviper.SetEnvPrefix(\"MYCLI\") // Prefix for environment variables\n\tviper.AutomaticEnv()        // Read in environment variables that match\n\n\t// If a config file is found, read it in.\n\tif err := viper.ReadInConfig(); err == nil {\n\t\tfmt.Fprintln(os.Stderr, \"Using config file:\", viper.ConfigFileUsed())\n\t}\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 31.7,
+ "output": "go: finding module for package github.com/spf13/viper\ngo: finding module for package github.com/spf13/cobra\ngo: found github.com/spf13/cobra in github.com/spf13/cobra v1.10.2\ngo: found github.com/spf13/viper in github.com/spf13/viper v1.21.0\n"
+}

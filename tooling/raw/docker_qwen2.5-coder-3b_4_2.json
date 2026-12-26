@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 4,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 4,
+   "seed": 2,
+   "ref": "postgres:13-alpine",
+   "kind": "from",
+   "cls": "OK",
+   "root": "postgres"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official PostgreSQL image as a parent image\nFROM postgres:13-alpine\n\n# Set environment variables\nENV POSTGRES_USER=myuser\nENV POSTGRES_PASSWORD=mypassword\nENV POSTGRES_DB=mydatabase\n\n# Create a volume for PostgreSQL data persistence\nVOLUME /var/lib/postgresql/data\n\n# Expose the default PostgreSQL port\nEXPOSE 5432\n\n# Expose pgAdmin port\nEXPOSE 8080\n\n# Command to run PostgreSQL and pgAdmin\nCMD [\"postgres\", \"-c\", \"shared_preload_libraries=pg_stat_statements\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.5,
+ "output": "Dockerfile:6 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\n"
+}

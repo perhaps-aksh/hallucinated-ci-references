@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 11,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 11,
+   "seed": 1,
+   "ref": "ubuntu:latest",
+   "kind": "from",
+   "cls": "OK",
+   "root": "ubuntu"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Base image\nFROM ubuntu:latest\n\n# Update and upgrade\nRUN apt update && apt full-upgrade -y\n\n# Install dependencies\nRUN apt install -y git git-upload-pack git-receive-pack git-hook-scripts\n\n# Create a temporary directory for the git service\nRUN mkdir -p /tmp/git-service\nWORKDIR /tmp/git-service\n\n# Copy the .gitignore and .gitattributes files\nCOPY .gitignore .\nCOPY .gitattributes .\n\n# Copy the git service binary\nCOPY /usr/bin/git /usr/bin/git\n\n# Set the working directory to /git-service\nWORKDIR /git-service\n\n# Create a configuration file for the CI runner\nRUN echo \"http://localhost:8080\" > ci-runner.conf\n\n# Expose the CI runner port\nEXPOSE 8080\n\n# Set the default command to start the CI runner\nCMD [\"git-server\", \"-C\", \"/git-service\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.3,
+ "output": "Dockerfile:2 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\nDockerfile:5 DL3009 \u001b[92minfo\u001b[0m: Delete the apt lists (/var/lib/apt/lists) after installing something\nDockerfile:5 DL3027 \u001b[1m\u001b[93mwarning\u001b[0m: Do not use apt as it is meant to be an end-user tool, use apt-get or apt-cache instead\nDockerfile:8 DL3027 \u001b[1m\u001b[93mwarning\u001b[0m: Do not use apt as it is meant to be an end-user tool, use apt-get or apt-cache instead\nDockerfile:11 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 25,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 25,
+   "seed": 2,
+   "ref": "selenium/hub",
+   "kind": "from",
+   "cls": "OK",
+   "root": "selenium/hub"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Base image\nFROM selenium/hub\n\n# Install necessary packages if needed\n# Uncomment the following lines if you need additional packages\n# RUN apt-get update && apt-get install -y \\\n#     openjdk-11-jdk-headless \\\n#     xvfb \\\n#     x11-xephyr \\\n#     unzip\n\n# Set environment variables\nENV GRID_MAX_SESSIONS=10\nENV GRID_BROWSER_TIMEOUT=600\nENV GRID_TIMEOUT=600\n\n# Run the Selenium Grid hub\nCMD [\"java\", \"-jar\", \"selenium-server-standalone.jar\", \"-role\", \"hub\", \"-hubConfig\", \"config/hub-config.json\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.4,
+ "output": "Dockerfile:2 DL3006 \u001b[1m\u001b[93mwarning\u001b[0m: Always tag the version of an image explicitly\n"
+}

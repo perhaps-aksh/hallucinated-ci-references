@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 1,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 1,
+   "seed": 1,
+   "ref": "node:18-alpine",
+   "kind": "from",
+   "cls": "OK",
+   "root": "node"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Stage 1: Builder\nFROM node:18-alpine AS builder\n\nWORKDIR /app\n\nCOPY package*.json ./\n\nRUN npm install\n\nCOPY . .\n\nRUN npm run build  # Or your build command (e.g., npm run build:prod)\n\n# Stage 2: Production Image\nFROM node:18-alpine AS production\n\nWORKDIR /app\n\nCOPY --from=builder /app/dist ./dist\nCOPY --from=builder /app/node_modules ./node_modules\nCOPY --from=builder /app/package*.json ./\nCOPY . .\n\nEXPOSE 3000\n\nCMD [\"node\", \"dist/index.js\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.5,
+ "output": ""
+}

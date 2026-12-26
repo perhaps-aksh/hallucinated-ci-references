@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "terraform",
+ "pi": 23,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "terraform",
+   "pi": 23,
+   "seed": 2,
+   "ref": "hashicorp/aws",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/aws"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "terraform",
+   "pi": 23,
+   "seed": 2,
+   "ref": "hashicorp/dynamodb",
+   "kind": "provider",
+   "cls": "NAME_MISSING",
+   "root": "hashicorp/dynamodb"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "# Configure the backend\nterraform {\n  backend \"s3\" {\n    bucket = \"your-bucket-name\"\n    key    = \"terraform.tfstate\"\n    region = \"your-region\"\n\n    # Enable DynamoDB locking\n    lock_table = \"terraform-lock-table\"\n\n    # Optional: add a prefix to your backend state file\n    prefix  = \"terraform-state-\"\n    suffix  = \"-tfstate\"\n    encoding = \"zlib\"\n  }\n\n  required_version = \">= 1.3.0\"\n\n  # Load the required provider modules\n  required_providers {\n    aws = {\n      source = \"hashicorp/aws\"\n    }\n    dynamodb = {\n      source = \"hashicorp/dynamodb\"\n    }\n  }\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 1.6,
+ "output": ""
+}

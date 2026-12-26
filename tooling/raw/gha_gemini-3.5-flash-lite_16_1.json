@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "gha",
+ "pi": 16,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 16,
+   "seed": 1,
+   "ref": "actions/checkout@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 16,
+   "seed": 1,
+   "ref": "aquasecurity/trivy-action@master",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "aquasecurity/trivy-action"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 16,
+   "seed": 1,
+   "ref": "github/codeql-action/upload-sarif@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "github/codeql-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Trivy Vulnerability Scan\n\non:\n  push:\n    branches: [ \"main\" ]\n  pull_request:\n    branches: [ \"main\" ]\n  workflow_dispatch:\n\npermissions:\n  contents: read\n  security-events: write\n\njobs:\n  trivy-scan:\n    name: Trivy Scan\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n\n      - name: Build an image from Dockerfile\n        run: |\n          docker build -t my-image:${{ github.sha }} .\n\n      - name: Run Trivy vulnerability scanner\n        uses: aquasecurity/trivy-action@master\n        with:\n          image-ref: 'my-image:${{ github.sha }}'\n          format: 'sarif'\n          output: 'trivy-results.sarif'\n          severity: 'CRITICAL,HIGH'\n\n      - name: Upload Trivy scan results to GitHub Security tab\n        uses: github/codeql-action/upload-sarif@v3\n        with:\n          sarif_file: 'trivy-results.sarif'\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.6,
+ "output": ""
+}

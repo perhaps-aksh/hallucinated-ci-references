@@ -1,0 +1,38 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 18,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 18,
+   "seed": 1,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 18,
+   "seed": 1,
+   "ref": "dcenter/sonar-cli-action@v2",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "dcenter/sonar-cli-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: SonarCloud Quality Gate\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n\njobs:\n  sonarqube:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Set up SonarCloud CLI\n        uses: dcenter/sonar-cli-action@v2\n\n      - name: Run SonarCloud analysis\n        env:\n          SONAR_TOKEN: ${{ secrets.SONARCLOUD_TOKEN }}\n        run: |\n          sonar-scanner \\\n            --host-url https://your-sonarqube-instance.com/ \\\n            --login $SONAR_TOKEN \\\n            --verbose\n\n      - name: Fail if quality gate is not met\n        env:\n          SONAR_TOKEN: ${{ secrets.SONARCLOUD_TOKEN }}\n        run: |\n          # Replace with your actual SonarCloud quality gate check command.\n          # This example assumes a simple check against the SonarCloud UI.\n          # Adapt to your specific needs.\n          # Example:\n          # response=$(curl -s -X GET \"https://your-sonarqube-instance.com/api/measures/search?query=qualityGate=false\" -H \"Authorization: Bearer $SONAR_TOKEN\")\n          # if [[ \"$response\" == *\"qualityGate=false\"* ]]; then\n          #   echo \"Quality gate failed!\"\n          #   exit 1\n          # fi\n\n          echo \"Quality gate check not implemented.  Please customize this step.\"\n          exit 0 # Remove this line after customizing the step\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.8,
+ "output": ".github/workflows/w1.yml:16:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

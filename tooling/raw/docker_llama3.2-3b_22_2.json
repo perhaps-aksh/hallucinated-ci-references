@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 22,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 22,
+   "seed": 2,
+   "ref": "jboss/eap-7.3.18",
+   "kind": "from",
+   "cls": "NAME_MISSING",
+   "root": "jboss/eap-7.3.18"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "FROM jboss/eap-7.3.18\n\nENV KEYCLOAK_USER admin\nENV KEYCLOAK_PASSWORD change-me\nENV KEYCLOAK_DB_USER keycloak\nENV KEYCLOAK_DB_PASSWORD change-me\nENV KEYCLOAK_DB_URL jdbc:postgresql://postgres:5432/keycloak\n\nRUN groupadd -r keycloak\nRUN useradd -r keycloak -g keycloak\n\nENV JAVA_OPTS=-Dkeycloak.migration.mode=always\nENV JAVA_OPTS=-Dkeycloak.debug=true\n\nCOPY keycloak-standalone.jar /usr/lib/jboss/eap-7.3.18/standalone/standalone/lib/keycloak-standalone.jar\nCOPY config/standalone.xml /usr/lib/jboss/eap-7.3.18/standalone/standalone/conf/standalone.xml\nCOPY database.properties /usr/lib/jboss/eap-7.3.18/standalone/standalone/conf/database.properties\n\nRUN java -jar /usr/lib/jboss/eap-7.3.18/standalone/standalone/lib/keycloak-standalone.jar -Ddb.type=postgres -Ddb.url=jdbc:postgresql://postgres:5432/keycloak -Ddb.username=keycloak -Ddb.password=change-me -Ddb.driver=com.postgresql.jdbc.PGConnection\n\nEXPOSE 8080\nCMD [\"sh\", \"-c\", \"tailf -f /usr/lib/jboss/eap-7.3.18/standalone/standalone/log/management.log\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.2,
+ "output": "Dockerfile:1 DL3006 \u001b[1m\u001b[93mwarning\u001b[0m: Always tag the version of an image explicitly\nDockerfile:4 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\nDockerfile:6 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\nDockerfile:10 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\n"
+}

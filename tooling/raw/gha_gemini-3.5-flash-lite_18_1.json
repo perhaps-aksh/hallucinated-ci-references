@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "gha",
+ "pi": 18,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 18,
+   "seed": 1,
+   "ref": "SonarSource/sonarcloud-github-action@master",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "sonarsource/sonarcloud-github-action"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 18,
+   "seed": 1,
+   "ref": "actions/checkout@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: SonarCloud Analysis\n\non:\n  push:\n    branches: [main, master]\n  pull_request:\n    types: [opened, synchronize, reopened]\n\njobs:\n  sonarcloud:\n    name: SonarCloud Analysis\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n\n      - name: SonarCloud Scan\n        uses: SonarSource/sonarcloud-github-action@master\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.5,
+ "output": ""
+}

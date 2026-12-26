@@ -1,0 +1,58 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 13,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 13,
+   "seed": 2,
+   "ref": "github.com/lucas-clemente/quic-go",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/lucas-clemente/quic-go"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 13,
+   "seed": 2,
+   "ref": "github.com/lucas-clemente/quic-go/bufferpool",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/lucas-clemente/quic-go"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 13,
+   "seed": 2,
+   "ref": "github.com/lucas-clemente/quic-go/packet",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/lucas-clemente/quic-go"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 13,
+   "seed": 2,
+   "ref": "github.com/lucas-clemente/quic-go/sync",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/lucas-clemente/quic-go"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n    \"bufio\"\n    \"fmt\"\n    \"io\"\n    \"log\"\n    \"net\"\n    \"net/http\"\n    \"net/rpc\"\n    \"os\"\n\n    \"github.com/lucas-clemente/quic-go\"\n    \"github.com/lucas-clemente/quic-go/bufferpool\"\n    \"github.com/lucas-clemente/quic-go/packet\"\n    \"github.com/lucas-clemente/quic-go/sync\"\n)\n\nconst (\n    // The QUIC transport maximum initial maximum send window.\n    maxSendWindow = 1024 * 1024 * 16\n    // The QUIC transport maximum initial maximum receive window.\n    maxRecvWindow = 1024 * 1024 * 16\n)\n\ntype QuicClient struct{}\n\nfunc (c *QuicClient) Send(data []byte) error {\n    transport, err := quic.NewTransport(quic.Config{\n        MaxSendWindow:   maxSendWindow,\n        MaxRecvWindow:   maxRecvWindow,\n    })\n    if err != nil {\n        return err\n    }\n\n    // Create a new packet writer.\n    writer := quic.NewPacketWriter(transport, sync.NewBufferPool(bufferpool.Default()), packet.NewPacketWriter(packet.NewPacketWriterOptions()))\n\n    // Create a new packet.\n    packet := packet.NewPacket(writer, packet.NewPacketReader(packet.NewPacketReaderOptions()))\n\n    // Write the data to the packet.\n    packet.Write(data)\n\n    // Flush the packet writer.\n    writer.Flush()\n\n    // Get the packet writer's writer.\n    writer = writer.writer()\n\n    // Write the packet writer's writer to the transport.\n    _, err = transport.Write(writer)\n    if err != nil {\n        return err\n    }\n\n    return nil\n}\n\nfunc main() {\n    // Create a new QuicClient.\n    client := &QuicClient{}\n\n    // Open a new connection to the server.\n    conn, err := net.Dial(\"quic://example.com:443\", \"example.com:443\")\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    defer conn.Close()\n\n    // Create a new HTTP client.\n    client := &http.Client{}\n\n    // Get the response from the server.\n    _, err = client.Do(\"https://example.com\")\n    if err != nil {\n        log.Fatal(err)\n    }\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 35.5,
+ "output": "go: finding module for package github.com/lucas-clemente/quic-go/sync\ngo: finding module for package github.com/lucas-clemente/quic-go/packet\ngo: finding module for package github.com/lucas-clemente/quic-go\ngo: finding module for package github.com/lucas-clemente/quic-go/bufferpool\ngo: downloading github.com/lucas-clemente/quic-go v0.67.0\ngo: found github.com/lucas-clemente/quic-go in github.com/lucas-clemente/quic-go v0.67.0\ngo: b3x imports\n\tgithub.com/lucas-clemente/quic-go: github.com/lucas-clemente/quic-go@v0.67.0: parsing go.mod:\n\tmodule declares its path as: github.com/quic-go/quic-go\n\t        but was required as: github.com/lucas-clemente/quic-go\n"
+}

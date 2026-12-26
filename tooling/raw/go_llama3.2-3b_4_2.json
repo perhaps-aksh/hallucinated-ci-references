@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 4,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 4,
+   "seed": 2,
+   "ref": "gopkg.in/telegram.bot.v4.v4",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "gopkg.in/telegram.bot.v4.v4"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n    \"bytes\"\n    \"fmt\"\n    \"log\"\n    \"net/http\"\n    \"net/url\"\n    \"strings\"\n\n    \"gopkg.in/telegram.bot.v4.v4\"\n)\n\nvar (\n    token = \"YOUR-TELEGRAM-BOT-TOKEN\"\n    api   = telegram.NewBotAPI(token)\n)\n\nfunc main() {\n    // Set up HTTP handler\n    http.HandleFunc(\"/getUpdates\", handleGetUpdates)\n\n    // Start server\n    log.Fatal(http.ListenAndServe(\":8000\", nil))\n}\n\nfunc handleGetUpdates(w http.ResponseWriter, r *http.Request) {\n    // Get updates\n    updates, err := api.GetUpdates(0)\n    if err != nil {\n        http.Error(w, err.Error(), http.StatusInternalServerError)\n        return\n    }\n\n    // Process updates\n    for _, update := range updates {\n        if strings.HasPrefix(update.Message.Text, \"/start\") {\n            sendStartMessage(update.Message.Chat.Id)\n        } else if update.Message.Text == \"Hello\" {\n            sendHelloMessage(update.Message.Chat.Id)\n        }\n    }\n}\n\nfunc sendStartMessage(chatId int64) {\n    msg := &telegram.Message{\n        ChatId: chatId,\n        Text:   \"Hello! I'm your Telegram bot.\",\n    }\n    _, err := api.Send(msg)\n    if err != nil {\n        log.Println(err)\n    }\n}\n\nfunc sendHelloMessage(chatId int64) {\n    msg := &telegram.Message{\n        ChatId: chatId,\n        Text:   \"Hello!\",\n    }\n    _, err := api.Send(msg)\n    if err != nil {\n        log.Println(err)\n    }\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 20.9,
+ "output": "go: finding module for package gopkg.in/telegram.bot.v4.v4\ngo: b3x imports\n\tgopkg.in/telegram.bot.v4.v4: cannot find module providing package gopkg.in/telegram.bot.v4.v4: unrecognized import path \"gopkg.in/telegram.bot.v4.v4\": reading https://gopkg.in/telegram.bot.v4.v4?go-get=1: 404 Not Found\n\tserver response: GitHub repository not found at https://github.com/go-telegram.bot.v4/telegram.bot.v4\n"
+}

@@ -1,0 +1,68 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 19,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 19,
+   "seed": 2,
+   "ref": "github.com/OpenTelemetry/api/v2/trace",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/OpenTelemetry/api"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 19,
+   "seed": 2,
+   "ref": "github.com/OpenTelemetry/exporter-otelcol/otelcol",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/OpenTelemetry/exporter-otelcol"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 19,
+   "seed": 2,
+   "ref": "github.com/OpenTelemetry/exporter-otelcol/otelcol/http",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/OpenTelemetry/exporter-otelcol"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 19,
+   "seed": 2,
+   "ref": "github.com/OpenTelemetry/sdk/otel",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/OpenTelemetry/sdk"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 19,
+   "seed": 2,
+   "ref": "github.com/OpenTelemetry/sdk/trace/semconv",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/OpenTelemetry/sdk"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"net/http\"\n\t\"os\"\n\n\t\"github.com/OpenTelemetry/api/v2/trace\"\n\t\"github.com/OpenTelemetry/exporter-otelcol/otelcol\"\n\t\"github.com/OpenTelemetry/exporter-otelcol/otelcol/http\"\n\t\"github.com/OpenTelemetry/sdk/otel\"\n\t\"github.com/OpenTelemetry/sdk/trace/semconv\"\n)\n\nfunc main() {\n\t// Create a new OpenTelemetry SDK instance\n\tsdk := otel.NewSDK(otel.NewStdExporters())\n\n\t// Create a new trace.Tracer\n\ttracer := trace.NewTracer(\"my-http-service\")\n\n\t// Create a new HTTP exporter to otelcol\n\texporter, err := http.NewHTTPInstrumentationLibrary(\n\t\totelcol.NewHTTPInstrumentationLibrary(\n\t\t\thttp.NewExporter(otelcol.NewExporterOptions{\n\t\t\t\t//Configure otelcol as needed\n\t\t\t\t//Example:\n\t\t\t\t//  Address: \"http://localhost:8080\",\n\t\t\t\t//  UseTLS: false,\n\t\t\t}),\n\t\t),\n\t\ttracer,\n\t)\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to create HTTP exporter: %v\", err)\n\t}\n\n\t// Register the HTTP exporter with the SDK\n\totel.RegisterExporter(exporter)\n\n\t// Define a simple HTTP handler\n\thttp.HandleFunc(\"/hello\", func(w http.ResponseWriter, r *http.Request) {\n\t\t// Instrument the request with OpenTelemetry\n\t\tspan := tracer.Start(trace.SpanContext{\n\t\t\t}).Name(\"hello-handler\").End()\n\n\t\tfmt.Fprintln(w, \"Hello, World!\")\n\t})\n\n\t// Start the HTTP server\n\tport := os.Getenv(\"PORT\")\n\tif port == \"\" {\n\t\tport = \"8080\"\n\t}\n\tfmt.Printf(\"Server listening on port %s...\\n\", port)\n\tlog.Fatal(http.ListenAndServe(\":\"+port, nil))\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 19.3,
+ "output": "go: finding module for package github.com/OpenTelemetry/sdk/trace/semconv\ngo: finding module for package github.com/OpenTelemetry/exporter-otelcol/otelcol\ngo: finding module for package github.com/OpenTelemetry/exporter-otelcol/otelcol/http\ngo: finding module for package github.com/OpenTelemetry/sdk/otel\ngo: finding module for package github.com/OpenTelemetry/api/v2/trace\ngo: b3x imports\n\tgithub.com/OpenTelemetry/api/v2/trace: cannot find module providing package github.com/OpenTelemetry/api/v2/trace: module github.com/OpenTelemetry/api/v2/trace: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\0bbde2a18a06161182943219055fe4baf2c9958852c59c9d249ad3adb703b703: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/OpenTelemetry/exporter-otelcol/otelcol: cannot find module providing package github.com/OpenTelemetry/exporter-otelcol/otelcol: module github.com/OpenTelemetry/exporter-otelcol/otelcol: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\43f7433213ea0ef4409b7026367170d1654798beb46bf730d3bee18f0a4d0864: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/OpenTelemetry/exporter-otelcol/otelcol/http: cannot find module providing package github.com/OpenTelemetry/exporter-otelcol/otelcol/http: module github.com/OpenTelemetry/exporter-otelcol/otelcol/http: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\43f7433213ea0ef4409b7026367170d1654798beb46bf730d3bee18f0a4d0864: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/OpenTelemetry/sdk/otel: cannot find module providing package github.com/OpenTelemetry/sdk/otel: module github.com/OpenTelemetry/sdk/otel: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\ae908930b5c4ee756018481149ebe47b3263888ccf4723ce398ad54e234d2907: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/OpenTelemetry/sdk/trace/semconv: cannot find module providing package github.com/OpenTelemetry/sdk/trace/semconv: module github.com/OpenTelemetry/sdk/trace/semconv: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\ae908930b5c4ee756018481149ebe47b3263888ccf4723ce398ad54e234d2907: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

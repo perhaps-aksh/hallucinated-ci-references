@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 14,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 14,
+   "seed": 1,
+   "ref": "hashicorp/fly",
+   "kind": "provider",
+   "cls": "NAME_MISSING",
+   "root": "hashicorp/fly"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    fly = {\n      source  = \"hashicorp/fly\"\n      version = \"~> 0.30.0\"\n    }\n  }\n}\n\n# Fly.io Configuration\nprovider \"fly\" {\n  token = var.fly_token\n}\n\n# Variables\nvariable \"fly_token\" {\n  type        = string\n  sensitive   = true\n}\n\nvariable \"app_name\" {\n  type        = string\n  default     = \"my-fly-app\"\n}\n\nvariable \"region\" {\n  type        = string\n  default     = \"us-east-1\"\n}\n\nvariable \"postgres_password\" {\n  type        = string\n  sensitive   = true\n}\n\n# Fly App\nresource \"fly_app\" \"example\" {\n  name = var.app_name\n  region = var.region\n\n  # Package the application code\n  package {\n    source = \"./\"  # Assuming your app code is in the current directory\n  }\n\n  # Set environment variables\n  environment {\n    name = \"APP_ENV\"\n    value = \"production\"\n  }\n}\n\n# Fly Postgres Database\nresource \"fly_postgres\" \"database\" {\n  app = fly_app.example.name\n  name = \"my_database\"\n  password = var.postgres_password\n  size = \"small\"\n}\n\n# Output\noutput \"app_url\" {\n  value = fly_app.example.url\n}\n\noutput \"database_url\" {\n  value = fly_postgres.database.url\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 5.7,
+ "output": "Initializing provider plugins...\n- Finding hashicorp/fly versions matching \"~> 0.30.0\"...\n\nError: Failed to query available provider packages\n\nCould not retrieve the list of available versions for provider hashicorp/fly:\nprovider registry registry.terraform.io does not have a provider named\nregistry.terraform.io/hashicorp/fly\n\nAll modules should specify their required_providers so that external\nconsumers will get the correct providers when using a module. To see which\nmodules are currently depending on hashicorp/fly, run the following command:\n    terraform providers\n"
+}

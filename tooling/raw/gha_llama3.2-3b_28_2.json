@@ -1,0 +1,36 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 28,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 28,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Checkov\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  checkov:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Install Checkov\n        run: |\n          curl -fsSL https://checkov.dev/install.sh | sh\n\n      - name: Check for vulnerabilities\n        run: |\n          Checkov -f checkov.yml --report\n\n      - name: Report checkov\n        uses: actions/checkout@v2\n        env:\n          CHECKOV_REPORT: $(shell cat .checkov/checkov-report.json | grep 'vulnerabilities' | cut -d':' -f2-)\n        run: |\n          echo \"$(CHECKOV_REPORT)\"\n"
+  ],
+  [
+   ".github/workflows/w2.yml",
+   "name: Checkov\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  checkov:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Install Checkov\n        run: |\n          curl -fsSL https://checkov.dev/install.sh | sh\n\n      - name: Check for vulnerabilities\n        run: |\n          Checkov -f checkov.yml --report\n\n      - name: Report checkov\n        uses: actions/checkout@v2\n        env:\n          CHECKOV_REPORT: $(shell cat .checkov/checkov-report.json | grep 'vulnerabilities' | cut -d':' -f2-)\n        run: |\n          echo \"$(CHECKOV_REPORT)\"\n"
+  ],
+  [
+   ".github/workflows/w3.yml",
+   "rules:\n  - id: 'AWS/AWS-2'\n    ruleset: 'aws-2'\n  - id: 'AWS/ClassifyResource'\n    ruleset: 'classify-resource'\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.2,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:24:9: unexpected key \"uses\" for step to run shell command. expected one of \"continue-on-error\", \"env\", \"id\", \"if\", \"name\", \"run\", \"shell\", \"timeout-minutes\", \"working-directory\" [syntax-check]\n.github/workflows/w2.yml:13:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w2.yml:24:9: unexpected key \"uses\" for step to run shell command. expected one of \"continue-on-error\", \"env\", \"id\", \"if\", \"name\", \"run\", \"shell\", \"timeout-minutes\", \"working-directory\" [syntax-check]\n.github/workflows/w3.yml:1:1: \"jobs\" section is missing in workflow [syntax-check]\n.github/workflows/w3.yml:1:1: \"on\" section is missing in workflow [syntax-check]\n.github/workflows/w3.yml:1:1: unexpected key \"rules\" for \"workflow\" section. expected one of \"concurrency\", \"defaults\", \"env\", \"jobs\", \"name\", \"on\", \"permissions\", \"run-name\" [syntax-check]\n"
+}

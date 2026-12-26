@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 12,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 12,
+   "seed": 2,
+   "ref": "github.com/zapatero/logzap",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/zapatero/logzap"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n    \"fmt\"\n    \"log\"\n    \"os\"\n\n    \"github.com/zapatero/logzap\"\n)\n\nfunc main() {\n    // Create a new zapwriter\n    writer, err := logzap.NewWriter(os.OpenFile(\"logs/myapp.log\", os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666))\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    defer writer.Flush()\n\n    // Create a new zaplogger\n    logger := logzap.New()\n\n    // Log a message\n    logger.Info(\"This is an info message\")\n\n    // Log an error\n    logger.Error(\"This is an error message\")\n\n    // Log a debug message\n    logger.Debug(\"This is a debug message\")\n\n    // Log a fatal message\n    logger.Fatal(\"This is a fatal message\")\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 17.3,
+ "output": "go: finding module for package github.com/zapatero/logzap\ngo: b3x imports\n\tgithub.com/zapatero/logzap: cannot find module providing package github.com/zapatero/logzap: module github.com/zapatero/logzap: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\d5f8779240078dddc7d1d1964edc640b1178f8b2978687a0e54ee03f16bcbe81: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

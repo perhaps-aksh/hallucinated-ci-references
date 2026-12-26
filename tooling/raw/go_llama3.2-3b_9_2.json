@@ -1,0 +1,118 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 9,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "github.com/freecaeefa4073/knative-operator/pkg/operator",
+   "kind": "import",
+   "cls": "OWNER_MISSING",
+   "root": "github.com/freecaeefa4073/knative-operator"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "github.com/openshift/knative-operator/util",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/openshift/knative-operator"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/apimachinery/pkg/apis/meta/v1",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/apimachinery"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/apimachinery/pkg/runtime/schema",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/apimachinery"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/apimachinery/pkg/runtime/serializer/json",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/apimachinery"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/client-go/dynamic",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/client-go"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/client-go/informers",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/client-go"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/client-go/kubernetes",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/client-go"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/client-go/tools/cache",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/client-go"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/client-go/tools/clientcmd",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/client-go"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"net/http\"\n\n    \"github.com/openshift/knative-operator/util\"\n    \"k8s.io/apimachinery/pkg/apis/meta/v1\"\n    \"k8s.io/apimachinery/pkg/runtime/schema\"\n    \"k8s.io/apimachinery/pkg/runtime/serializer/json\"\n    \"k8s.io/client-go/dynamic\"\n    \"k8s.io/client-go/informers\"\n    \"k8s.io/client-go/kubernetes\"\n    \"k8s.io/client-go/tools/cache\"\n    \"k8s.io/client-go/tools/clientcmd\"\n\n    \"github.com/freecaeefa4073/knative-operator/pkg/operator\"\n)\n\nconst (\n    apiVersion = \"knative.k8s.io/v1\"\n    kind       = \"Event\"\n)\n\ntype controller struct {\n    client  dynamic.Interface\n    status  util.Status\n    informer *informer.Informer\n}\n\nfunc (c *controller) Update(ctx context.Context) {\n    c.informer.Start(ctx)\n    c.informer.AddEventHandler(cache.ResourceEventHandlerFuncs{\n        Create: c.controllerCreate,\n        Update: c.controllerUpdate,\n        Delete: c.controllerDelete,\n    })\n}\n\nfunc (c *controller) Create(ctx context.Context, obj interface{}) {\n    c.status.Create(ctx, obj)\n    c.client.Create(ctx, obj)\n}\n\nfunc (c *controller) Update(ctx context.Context, old, new interface{}) {\n    c.status.Update(ctx, old, new)\n    c.client.Update(ctx, new)\n}\n\nfunc (c *controller) Delete(ctx context.Context, obj interface{}) {\n    c.status.Delete(ctx, obj)\n    c.client.Delete(ctx, obj)\n}\n\nfunc main() {\n    config, err := clientcmd.BuildConfigFromFlags(\"\", \"--cluster=https://your-cluster.com\")\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    clientset, err := kubernetes.NewForConfig(config)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    dynamicClient := dynamic.NewForConfig(clientset, schema.GroupVersionResource{\n        Group:     apiVersion,\n        Version:   \"v1\",\n        Resource:  kind,\n    }, json marshaller: &json.MarshalerImpl{ Marshal: json.NewEncoder().Encode })\n\n    controller := &controller{\n        client:  dynamicClient,\n        status:  util.Status{},\n        informer: informer.NewSharedInformerFactory(clientset, 0).InformerFor(dynamicClient.GroupVersionResource(apiVersion + kind)).Informer(),\n    }\n\n    controller.Update(context.Background())\n\n    http.HandleFunc(\"/status\", func(w http.ResponseWriter, r *http.Request) {\n        w.Write([]byte(fmt.Sprintf(\"Controller status: %s\", controller.status)))\n    })\n\n    log.Fatal(http.ListenAndServe(\":8080\", nil))\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 96.3,
+ "output": "go: finding module for package k8s.io/client-go/tools/clientcmd\ngo: finding module for package k8s.io/client-go/dynamic\ngo: finding module for package github.com/freecaeefa4073/knative-operator/pkg/operator\ngo: finding module for package github.com/openshift/knative-operator/util\ngo: finding module for package k8s.io/apimachinery/pkg/apis/meta/v1\ngo: finding module for package k8s.io/apimachinery/pkg/runtime/schema\ngo: finding module for package k8s.io/apimachinery/pkg/runtime/serializer/json\ngo: finding module for package k8s.io/client-go/tools/cache\ngo: finding module for package k8s.io/client-go/informers\ngo: finding module for package k8s.io/client-go/kubernetes\ngo: found k8s.io/apimachinery/pkg/apis/meta/v1 in k8s.io/apimachinery v0.38.0\ngo: found k8s.io/apimachinery/pkg/runtime/schema in k8s.io/apimachinery v0.38.0\ngo: found k8s.io/apimachinery/pkg/runtime/serializer/json in k8s.io/apimachinery v0.38.0\ngo: found k8s.io/client-go/dynamic in k8s.io/client-go v0.38.0\ngo: found k8s.io/client-go/informers in k8s.io/client-go v0.38.0\ngo: found k8s.io/client-go/kubernetes in k8s.io/client-go v0.38.0\ngo: found k8s.io/client-go/tools/cache in k8s.io/client-go v0.38.0\ngo: found k8s.io/client-go/tools/clientcmd in k8s.io/client-go v0.38.0\ngo: finding module for package github.com/openshift/knative-operator/util\ngo: finding module for package github.com/freecaeefa4073/knative-operator/pkg/operator\ngo: b3x imports\n\tgithub.com/freecaeefa4073/knative-operator/pkg/operator: cannot find module providing package github.com/freecaeefa4073/knative-operator/pkg/operator: module github.com/freecaeefa4073/knative-operator/pkg/operator: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\031043558e02827df20603711a34af241ac65a86c7199f6291395efbea68c765: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/openshift/knative-operator/util: cannot find module providing package github.com/openshift/knative-operator/util: module github.com/openshift/knative-operator/util: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\f13e55c449bc2a7b0270bc7ca9763209bc1547b899e9708891eabd79301fbf16: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

@@ -1,0 +1,48 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 16,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 16,
+   "seed": 2,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 16,
+   "seed": 2,
+   "ref": "actions/setup-python@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-python"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 16,
+   "seed": 2,
+   "ref": "github/upload-sarif@v4",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "github/upload-sarif"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Trivy Scan and SARIF Upload\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n\njobs:\n  trivy_scan:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Set up Python 3\n        uses: actions/setup-python@v4\n        with:\n          python-version: '3.x'\n\n      - name: Install Trivy\n        run: |\n          pip install trivy@latest\n\n      - name: Run Trivy Scan\n        id: trivy_scan\n        run: |\n          # Adjust the image name to match your Dockerfile or image\n          IMAGE_NAME=\"your-docker-image-name\" \n          \n          # Execute Trivy with SARIF output\n          trivy fs --image \"$IMAGE_NAME\" --format=sarif --output=trivy_sarif.sarif\n          \n          # Check if Trivy ran successfully\n          if [ $? -eq 0 ]; then\n            echo \"Trivy scan completed successfully.\"\n          else\n            echo \"Trivy scan failed.  Check the logs for errors.\"\n          fi\n\n      - name: Upload SARIF\n        uses: github/upload-sarif@v4\n        with:\n          sarif_file: trivy_sarif.sarif\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.5,
+ "output": ".github/workflows/w1.yml:16:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:19:15: the runner of \"actions/setup-python@v4\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

@@ -1,0 +1,38 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 19,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 19,
+   "seed": 1,
+   "ref": "github.com/opentelemetry/otlp/api/otlp",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/opentelemetry/otlp"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 19,
+   "seed": 1,
+   "ref": "github.com/opentelemetry/otlp/exporters/otlphttp",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/opentelemetry/otlp"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"net/http\"\n\n\t\"github.com/opentelemetry/otlp/api/otlp\"\n\t\"github.com/opentelemetry/otlp/exporters/otlphttp\"\n)\n\nfunc main() {\n\t// Create an OTLP HTTP exporter.\n\texp := otlphttp.NewExporter()\n\n\t// Create a basic HTTP handler.\n\thttp.HandleFunc(\"/\", func(w http.ResponseWriter, r *http.Request) {\n\t\t// Instrument the request with OpenTelemetry.\n\t\totel.SetTracer(\"my-http-service\")\n\t\totel.Root().SetSpan(otel.Span{\n\t\t\tName: \"hello\",\n\t\t\tAttributes: map[string]string{\n\t\t\t\t\"http.method\":    r.Method,\n\t\t\t\t\"http.url\":       r.URL.String(),\n\t\t\t\t\"http.headers.user_agent\": r.Header.Get(\"User-Agent\"),\n\t\t\t},\n\t\t})\n\n\t\t// Log a message.\n\t\tlog.Printf(\"Received request: %s %s\", r.Method, r.URL.String())\n\n\t\t// Respond to the request.\n\t\tfmt.Fprint(w, \"Hello, OpenTelemetry!\")\n\t})\n\n\t// Start the OTLP exporter.\n\tgo func() {\n\t\terr := exp.Start()\n\t\tif err != nil {\n\t\t\tlog.Fatalf(\"Error starting OTLP exporter: %v\", err)\n\t\t}\n\t}()\n\n\t// Start the HTTP server.\n\tport := 8080\n\tfmt.Printf(\"Server listening on port %d...\\n\", port)\n\tlog.Fatal(http.ListenAndServe(fmt.Sprintf(\":%d\", port), nil))\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 11.4,
+ "output": "go: finding module for package github.com/opentelemetry/otlp/exporters/otlphttp\ngo: finding module for package github.com/opentelemetry/otlp/api/otlp\ngo: b3x imports\n\tgithub.com/opentelemetry/otlp/api/otlp: module github.com/opentelemetry/otlp/api/otlp: git ls-remote -q --end-of-options https://github.com/opentelemetry/otlp in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\990d2cabd5f1b492a56269d126d26a76725b04aba4329eef258c432894d1971b: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/opentelemetry/otlp/exporters/otlphttp: module github.com/opentelemetry/otlp/exporters/otlphttp: git ls-remote -q --end-of-options https://github.com/opentelemetry/otlp in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\990d2cabd5f1b492a56269d126d26a76725b04aba4329eef258c432894d1971b: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

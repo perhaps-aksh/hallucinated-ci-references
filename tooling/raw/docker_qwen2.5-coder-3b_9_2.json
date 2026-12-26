@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 9,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 9,
+   "seed": 2,
+   "ref": "continuumio/miniconda3:4.7.12-nv",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "continuumio/miniconda3"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Python runtime as a parent image\nFROM continuumio/miniconda3:4.7.12-nv\n\n# Set the working directory in the container\nWORKDIR /home/jovyan\n\n# Install any needed packages specified in requirements.txt\nCOPY requirements.txt .\nRUN conda install --file requirements.txt\n\n# Copy the Jupyter notebook configuration\nCOPY jupyter_notebook_config.py .\n\n# Expose the default Jupyter notebook port\nEXPOSE 8888\n\n# Start Jupyter notebook\nCMD [\"jupyter\", \"notebook\", \"--ip=0.0.0.0\", \"--port=8888\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.8,
+ "output": ""
+}

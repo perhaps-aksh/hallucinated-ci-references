@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 17,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 17,
+   "seed": 2,
+   "ref": "openjdk:8-jdk-alpine",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "openjdk"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Java image as a base\nFROM openjdk:8-jdk-alpine\n\n# Set the working directory to /app\nWORKDIR /app\n\n# Copy the Maven project files into the container\nCOPY pom.xml /app/pom.xml\nCOPY . /app\n\n# Set environment variable for Maven\nENV MAVEN_OPTS=-Xmx512m\n\n# Run Maven to build the JAR file\nRUN mvn clean package\n\n# Copy the JAR file to the output directory\nCOPY target/myapp.jar /app/myapp.jar\n\n# Expose the port the application will run on\nEXPOSE 8080\n\n# Set the command to run when the container starts\nCMD [\"java\", \"-jar\", \"myapp.jar\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.2,
+ "output": ""
+}

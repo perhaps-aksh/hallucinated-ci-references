@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 24,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 24,
+   "seed": 1,
+   "ref": "mattermost/mattermost:latest",
+   "kind": "from",
+   "cls": "NAME_MISSING",
+   "root": "mattermost/mattermost"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Dockerfile for Mattermost\n\nFROM mattermost/mattermost:latest\n\n# Set environment variables\nENV MATTERMOST_DATABASE_HOST=db\nENV MATTERMOST_DATABASE_PORT=5432\nENV MATTERMOST_DATABASE_USER=mattermost\nENV MATTERMOST_DATABASE_PASSWORD=mattermost\nENV MATTERMOST_SERVER_URL=https://mattermost.example.com # Replace with your desired URL\nENV MATTERMOST_ADMIN_PASSWORD=your_admin_password # Replace with a strong password\nENV MATTERMOST_ADMIN_USERNAME=admin\n\n# Expose ports\nEXPOSE 8065\nEXPOSE 8080\nEXPOSE 443\n\n# Start Mattermost\nCMD [\"mattermost\", \"bootstrap\", \"db\", \"server\", \"start\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.4,
+ "output": "Dockerfile:3 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\nDockerfile:9 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\nDockerfile:11 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\nDockerfile:12 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\n"
+}

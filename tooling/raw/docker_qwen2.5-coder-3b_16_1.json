@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 16,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 16,
+   "seed": 1,
+   "ref": "ruby:3.1.0",
+   "kind": "from",
+   "cls": "OK",
+   "root": "ruby"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "FROM ruby:3.1.0\n\nRUN apt-get update && apt-get install -y \\\n  build-essential \\\n  libpq-dev \\\n  nodejs \\\n  yarn\n\nWORKDIR /app\n\nCOPY Gemfile Gemfile.lock ./\nRUN bundle install --jobs=4 --without development test\n\nCOPY . .\n\nCMD [\"rails\", \"server\", \"-b\", \"0.0.0.0\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.4,
+ "output": "Dockerfile:3 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:3 DL3009 \u001b[92minfo\u001b[0m: Delete the apt lists (/var/lib/apt/lists) after installing something\nDockerfile:3 DL3015 \u001b[92minfo\u001b[0m: Avoid additional packages by specifying `--no-install-recommends`\n"
+}

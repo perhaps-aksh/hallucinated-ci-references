@@ -1,0 +1,38 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 15,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 15,
+   "seed": 1,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 15,
+   "seed": 1,
+   "ref": "hashicorp/terraform-action@v5.47.0",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "hashicorp/terraform-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Deploy Terraform Plan with Approval and Cost Estimation\n\non:\n  push:\n    branches:\n      - main  # Or your desired branch\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Set up Terraform\n        uses: hashicorp/terraform-action@v5.47.0\n        with:\n          terraform_version: '1.5.0' # Or your desired Terraform version\n          backend: 'S3'\n          bucket: ${{ secrets.AWS_S3_BUCKET_NAME }}\n          region: ${{ secrets.AWS_REGION }}\n          access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}\n          secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}\n\n      - name: Initialize Terraform\n        run: |\n          terraform init -backend-config='{\"bucket\":\"${{ secrets.AWS_S3_BUCKET_NAME }}\", \"region\":\"${{ secrets.AWS_REGION }}\"}'\n\n      - name: Validate Terraform Configuration\n        run: |\n          terraform validate\n\n      - name: Plan Terraform\n        id: plan\n        run: |\n          terraform plan -out=plan.json\n\n      - name: Cost Estimation\n        id: cost_estimation\n        run: |\n          # Replace with your actual cost estimation logic.\n          # This is a placeholder - it needs to integrate with a cost estimation service.\n          # Example using a simple shell script to calculate approximate cost based on resources (replace with your logic).\n          echo \"TOTAL_COST=500\" >> $GITHUB_OUTPUT\n          echo \"cost_estimation_result=TOTAL_COST\" >> $GITHUB_OUTPUT\n\n      - name: Check if Plan is Ready for Approval\n        if: steps.plan.outcome == 'success' && steps.cost_estimation.outcome == 'success'\n        run: |\n          # Add your logic here to determine if the plan is ready for approval.\n          # For example, check for specific resource changes or compliance requirements.\n          echo \"Plan is ready for approval\"\n          echo \"PLAN_READY=true\" >> $GITHUB_OUTPUT\n\n        continue-on-error: true # Continue even if this step fails\n\n      - name: Request Approval\n        if: steps.plan.outcome == 'success' && steps.cost_estimation.outcome == 'success'\n        run: |\n          # Placeholder for approval workflow - replace with your actual approval mechanism.\n          echo \"Requesting approval for Terraform deployment...\"\n          echo \"APPROVAL_REQUIRED=true\" >> $GITHUB_OUTPUT\n\n        continue-on-error: true\n\n      - name: Apply Terraform Plan\n        if: steps.plan.outcome == 'success' && steps.cost_estimation.outcome == 'success' && steps.approval.outcome == 'success'\n        run: |\n          terraform apply -auto-approve -input=false  # Remove input=false if you want to prompt for confirmation\n        # Consider using -target to only apply specific resources\n\n      - name: Output Terraform Plan\n        if: steps.plan.outcome == 'success' && steps.cost_estimation.outcome == 'success' && steps.approval.outcome == 'success'\n        run: |\n          echo \"Terraform plan applied successfully!\"\n          # You can add other actions here, like publishing logs or creating a deployment record.\n\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 2.5,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:67:94: property \"approval\" is not defined in object type {cost_estimation: {conclusion: string; outcome: string; outputs: {string => string}}; plan: {conclusion: string; outcome: string; outputs: {string => string}}} [expression]\n.github/workflows/w1.yml:73:94: property \"approval\" is not defined in object type {cost_estimation: {conclusion: string; outcome: string; outputs: {string => string}}; plan: {conclusion: string; outcome: string; outputs: {string => string}}} [expression]\n"
+}

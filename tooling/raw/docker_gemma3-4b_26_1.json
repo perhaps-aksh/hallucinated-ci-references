@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 26,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 26,
+   "seed": 1,
+   "ref": "nodered/ghost",
+   "kind": "from",
+   "cls": "NAME_MISSING",
+   "root": "nodered/ghost"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "FROM nodered/ghost\n\nEXPOSE 80\n\nENV GHOST_UNIQUE_TOKEN YOUR_UNIQUE_TOKEN # Replace with a unique token\n\n# Add a user for ghost\nRUN ghost config set --set development.log.maxsize 1000000\nRUN ghost config set --set development.log.maxsize 1000\nRUN ghost config set --set development.log.maxsize 100\nRUN ghost config set --set development.log.maxsize 10\nRUN ghost config set --set development.log.maxsize 1\nRUN ghost config set --set development.log.maxsize 0.1\n\n# Install mysql\nRUN apt-get update && apt-get install -y mysql-server\n\n# Set default mysql password\nRUN echo \"root:your_mysql_root_password\" | mysql -u root\n\n# Create ghost database\nRUN mysql -u root -p\"your_mysql_root_password\" -e \"CREATE DATABASE ghost;\"\nRUN mysql -u root -p\"your_mysql_root_password\" -e \"CREATE USER 'ghost'@'%' IDENTIFIED BY 'your_ghost_password';\"\nRUN mysql -u root -p\"your_mysql_root_password\" -e \"GRANT ALL PRIVILEGES ON ghost.* TO 'ghost'@'%';\"\nRUN mysql -u root -p\"your_mysql_root_password\" -e \"FLUSH PRIVILEGES;\"\n\n# Setup ghost\nCOPY ./ghost/ /app/ghost/\n\n# Expose port 80\nEXPOSE 80\n\n# Run ghost\nCMD [\"ghost\", \"develop\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.4,
+ "output": "Dockerfile:1 DL3006 \u001b[1m\u001b[93mwarning\u001b[0m: Always tag the version of an image explicitly\nDockerfile:5 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\nDockerfile:9 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\nDockerfile:10 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\nDockerfile:11 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\nDockerfile:12 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\nDockerfile:13 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\nDockerfile:16 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:16 DL3015 \u001b[92minfo\u001b[0m: Avoid additional packages by specifying `--no-install-recommends`\nDockerfile:16 DL3009 \u001b[92minfo\u001b[0m: Delete the apt lists (/var/lib/apt/lists) after installing something\nDockerfile:19 DL4006 \u001b[1m\u001b[93mwarning\u001b[0m: Set the SHELL option -o pipefail before RUN with a pipe in it. If you are using /bin/sh in an alpine image or if your shell is symlinked to busybox then consider explicitly setting your SHELL to /bin/ash, or disable this check\nDockerfile:23 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\nDockerfile:24 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\nDockerfile:25 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 23,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 23,
+   "seed": 1,
+   "ref": "oracle/jdk8:8u312-b07",
+   "kind": "from",
+   "cls": "NAME_MISSING",
+   "root": "oracle/jdk8"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Oracle Java 8 image as a base\nFROM oracle/jdk8:8u312-b07\n\n# Set the working directory in the container\nWORKDIR /usr/local/vault\n\n# Download and install Vault\nRUN curl -sfL https://releases Hashic.com/download/vault/ | sh -s -- -b /usr/local/bin/vault -v\n\n# Expose the Vault port\nEXPOSE 8200\n\n# Run Vault as a non-root user\nUSER vault:vault\n\n# Set the environment variables for Vault\nENV VAULT_ADDR=http://localhost:8200\nENV VAULT_TOKEN=secret\nENV VAULT_ROOT_TOKEN=secret\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.2,
+ "output": "Dockerfile:8 DL4006 \u001b[1m\u001b[93mwarning\u001b[0m: Set the SHELL option -o pipefail before RUN with a pipe in it. If you are using /bin/sh in an alpine image or if your shell is symlinked to busybox then consider explicitly setting your SHELL to /bin/ash, or disable this check\nDockerfile:14 DL3066 \u001b[92minfo\u001b[0m: Non-numeric user-id may not be resolvable by host system\nDockerfile:18 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\nDockerfile:19 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 14,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 14,
+   "seed": 1,
+   "ref": "ubuntu:20.04",
+   "kind": "from",
+   "cls": "OK",
+   "root": "ubuntu"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Ubuntu image as a base\nFROM ubuntu:20.04\n\n# Install required packages\nRUN apt-get update && apt-get install -y \\\n    build-essential \\\n    curl \\\n    git \\\n    libpq-dev \\\n    libxml2-dev \\\n    libxslt1-dev \\\n    python3-pip \\\n    python3-dev \\\n    libssl-dev \\\n    libpq-dev \\\n    libssl-dev \\\n    nginx \\\n    nginx-common \\\n    nginx-full \\\n    python3-nginx-gunicorn\n\n# Set the working directory to /home/pi\nWORKDIR /home/pi\n\n# Install Home Assistant\nRUN pip3 install homeassistant\nRUN pip3 install homeassistant-contrib\nRUN pip3 install homeassistant-mqtt\n\n# Configure Home Assistant\nCOPY homeassistant.conf /home/pi/homeassistant/conf/homeassistant.conf\nCOPY homeassistant-mqtt.json /home/pi/homeassistant/conf/homeassistant-mqtt.json\nCOPY homeassistant-configuration.yaml /home/pi/homeassistant/conf/homeassistant-configuration.yaml\n\n# Set the MQTT broker IP and port\nENV MQTT_BROKER_IP=\"localhost\"\nENV MQTT_BROKER_PORT=\"1883\"\n\n# Expose the MQTT port\nEXPOSE 1883\n\n# Run Home Assistant\nCMD [\"homeassistant\", \"--config\", \"/home/pi/homeassistant/conf/homeassistant.conf\", \"--mqttauthority\", \"/home/pi/homeassistant/conf/homeassistant-mqtt.json\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.5,
+ "output": "Dockerfile:5 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:5 DL3009 \u001b[92minfo\u001b[0m: Delete the apt lists (/var/lib/apt/lists) after installing something\nDockerfile:5 DL3015 \u001b[92minfo\u001b[0m: Avoid additional packages by specifying `--no-install-recommends`\nDockerfile:26 DL3013 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in pip. Instead of `pip install <package>` use `pip install <package>==<version>` or `pip install --requirement <requirements file>`\nDockerfile:26 DL3042 \u001b[1m\u001b[93mwarning\u001b[0m: Avoid use of cache directory with pip. Use `pip install --no-cache-dir <package>`\nDockerfile:27 DL3013 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in pip. Instead of `pip install <package>` use `pip install <package>==<version>` or `pip install --requirement <requirements file>`\nDockerfile:27 DL3042 \u001b[1m\u001b[93mwarning\u001b[0m: Avoid use of cache directory with pip. Use `pip install --no-cache-dir <package>`\nDockerfile:27 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\nDockerfile:28 DL3013 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in pip. Instead of `pip install <package>` use `pip install <package>==<version>` or `pip install --requirement <requirements file>`\nDockerfile:28 DL3042 \u001b[1m\u001b[93mwarning\u001b[0m: Avoid use of cache directory with pip. Use `pip install --no-cache-dir <package>`\nDockerfile:28 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\n"
+}

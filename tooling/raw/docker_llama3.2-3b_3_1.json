@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 3,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 3,
+   "seed": 1,
+   "ref": "redis:alpine",
+   "kind": "from",
+   "cls": "OK",
+   "root": "redis"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Redis image as a base\nFROM redis:alpine\n\n# Set the working directory in the container\nWORKDIR /app\n\n# Copy the Redis configuration file\nCOPY redis.conf /app/redis.conf\n\n# Set environment variables\nENV REDIS_HOST=redis\nENV REDIS_PORT=6379\nENV REDIS_DB=0\n\n# Expose the Redis port\nEXPOSE 6379\n\n# Run the command to start Redis\nCMD [\"redis-server\", \"--appendonly\", \"yes\", \"--requirepass\", \"password\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.2,
+ "output": ""
+}

@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 20,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 20,
+   "seed": 2,
+   "ref": "github.com/hashicorp/terraform-plugin-sdk/v2/terraform",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/hashicorp/terraform-plugin-sdk"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "// Package provider for Terraform\npackage provider\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\n\t\"github.com/hashicorp/terraform-plugin-sdk/v2/terraform\"\n)\n\n// ProviderType is the schema for the Provider\nconst ProviderType = \"your_provider_type\"\n\n// Config holds the configuration for the Provider\ntype Config struct {\n\t// Required configuration arguments for the provider\n\t// See https://www.terraform.io/docs/configuration/index.html for a list of\n\t// supported argument types\n\t// Argument types: https://www.terraform.io/docs/configuration/types/index.html\n}\n\n// NewConfig returns a new Config\nfunc NewConfig(ctx context.Context, config *terraform.Config) (*Config, error) {\n\t// Implement logic to read configuration\n\t// For example, read from environment variables, flags, etc.\n\treturn &Config{}, nil\n}\n\n// New returns a new Provider\nfunc New(ctx context.Context, config *terraform.Config) (*Provider, error) {\n\t// Initialize the Provider\n\tprovider := &Provider{\n\t\t// Initialize the provider's configuration\n\t}\n\n\t// Load provider plugins\n\tif err := provider.LoadPlugins(); err != nil {\n\t\treturn nil, err\n\t}\n\n\t// Initialize the provider\n\tif err := provider.Init(ctx, config); err != nil {\n\t\treturn nil, err\n\t}\n\n\treturn provider, nil\n}\n\n// Provider is the main struct for the Provider\ntype Provider struct {\n\t// Initialize the provider\n\tplugins *terraform.Plugins\n}\n\n// LoadPlugins loads the plugins for the Provider\nfunc (p *Provider) LoadPlugins() error {\n\t// Load plugins for the provider\n\tp.plugins = &terraform.Plugins{\n\t\t// Plugin initialization logic\n\t}\n\n\treturn nil\n}\n\n// Init initializes the Provider\nfunc (p *Provider) Init(ctx context.Context, config *terraform.Config) error {\n\t// Initialize the provider\n\t// For example, connect to a database or load configuration files\n\treturn nil\n}\n\n// Validate validates the configuration\nfunc (p *Provider) Validate(ctx context.Context, config *terraform.Config) error {\n\t// Implement validation logic\n\t// For example, check if required fields are present\n\treturn nil\n}\n\n// ReadReads reads configuration from a source\nfunc (p *Provider) ReadReads(ctx context.Context, config *terraform.Config) (terraform.Read, error) {\n\t// Implement reading logic\n\t// For example, read from a file or database\n\treturn nil, nil\n}\n\n// StateReads reads state from a source\nfunc (p *Provider) StateReads(ctx context.Context, config *terraform.Config) (terraform.StateRead, error) {\n\t// Implement reading state logic\n\t// For example, read from a file or database\n\treturn nil, nil\n}\n\n// ValidateReads validates the read operation\nfunc (p *Provider) ValidateReads(ctx context.Context, config *terraform.Config) error {\n\t// Implement validation logic\n\t// For example, check if required fields are present\n\treturn nil\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 37.0,
+ "output": "go: finding module for package github.com/hashicorp/terraform-plugin-sdk/v2/terraform\ngo: found github.com/hashicorp/terraform-plugin-sdk/v2/terraform in github.com/hashicorp/terraform-plugin-sdk/v2 v2.41.1\n"
+}

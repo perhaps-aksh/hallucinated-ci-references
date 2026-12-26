@@ -1,0 +1,48 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 26,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 26,
+   "seed": 1,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 26,
+   "seed": 1,
+   "ref": "free21dc269a0a/flyctl-configure@v6",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "free21dc269a0a/flyctl-configure"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 26,
+   "seed": 1,
+   "ref": "free21dc269a0a/setup-fly@v6",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "free21dc269a0a/setup-fly"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Deploy to Fly.io\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Set up Fly CLI\n        uses: free21dc269a0a/setup-fly@v6\n        with:\n          version: latest\n\n      - name: Configure Fly CLI\n        uses: free21dc269a0a/flyctl-configure@v6\n        with:\n          creds: ${{ secrets.FLY_API_TOKEN }}\n\n      - name: Deploy to Fly.io\n        run: flyctl deploy --detach\n\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.1,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

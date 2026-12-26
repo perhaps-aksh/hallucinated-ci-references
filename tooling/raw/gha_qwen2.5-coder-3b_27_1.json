@@ -1,0 +1,58 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 27,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 1,
+   "ref": "FirebaseExtended/action-firebase-appdistribution@v1",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "firebaseextended/action-firebase-appdistribution"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 1,
+   "ref": "FirebaseExtended/action-firebase-authentication@v1",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "firebaseextended/action-firebase-authentication"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 1,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 1,
+   "ref": "samwhittaker/setup-android@v1",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "samwhittaker/setup-android"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Build and Deploy APK to Firebase App Distribution\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  build-and-deploy:\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Checkout code\n      uses: actions/checkout@v2\n\n    - name: Set up Android environment\n      uses: samwhittaker/setup-android@v1\n      with:\n        sdk-version: '30'\n        build-tools-version: '30.0.3'\n\n    - name: Build APK\n      run: |\n        ./gradlew assembleRelease\n\n    - name: Authenticate with Firebase\n      uses: FirebaseExtended/action-firebase-authentication@v1\n      with:\n        service-account-file: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}\n        scopes: 'https://www.googleapis.com/auth/appengine.admin'\n\n    - name: Upload APK to Firebase App Distribution\n      uses: FirebaseExtended/action-firebase-appdistribution@v1\n      with:\n        app-bundle-path: build/outputs/apk/release/app-release.apk\n        release-notes: \"Release notes for this build\"\n        testers: \"testers@example.com\"\n        testers-file: testers.txt\n        role: \"testers\"\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 2.2,
+ "output": ".github/workflows/w1.yml:14:13: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

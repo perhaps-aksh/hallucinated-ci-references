@@ -1,0 +1,1292 @@
+{
+ "cloud.google.com/storage": {
+  "list": [
+   404,
+   "not found: cloud.google.com/storage@latest: unrecognized import path \"cloud.google.com/storage\": parsing cloud.google.com/storage: XML syntax error on line 1: expected attribute name in element"
+  ],
+  "latest": [
+   404,
+   "not found: cloud.google.com/storage@latest: unrecognized import path \"cloud.google.com/storage\": parsing cloud.google.com/storage: XML syntax error on line 1: expected attribute name in element"
+  ]
+ },
+ "cloud.google.com/storage/bucket": {
+  "list": [
+   404,
+   "not found: cloud.google.com/storage/bucket@latest: unrecognized import path \"cloud.google.com/storage/bucket\": parsing cloud.google.com/storage/bucket: XML syntax error on line 1: expected attribute n"
+  ],
+  "latest": [
+   404,
+   "not found: cloud.google.com/storage/bucket@latest: unrecognized import path \"cloud.google.com/storage/bucket\": parsing cloud.google.com/storage/bucket: XML syntax error on line 1: expected attribute n"
+  ]
+ },
+ "github.com/99days/gqlgen": {
+  "list": [
+   404,
+   "not found: module github.com/99days/gqlgen: git ls-remote -q --end-of-options https://github.com/99days/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/fe895e0a20330aaede34859ab3f827675411f681286c42d766d667dd"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/99days/gqlgen: git ls-remote -q --end-of-options https://github.com/99days/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/fe895e0a20330aaede34859ab3f827675411f681286c42d766d667dd"
+  ]
+ },
+ "github.com/99days/gqlgen/client": {
+  "list": [
+   404,
+   "not found: module github.com/99days/gqlgen/client: git ls-remote -q --end-of-options https://github.com/99days/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/fe895e0a20330aaede34859ab3f827675411f681286c42d76"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/99days/gqlgen/client: git ls-remote -q --end-of-options https://github.com/99days/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/fe895e0a20330aaede34859ab3f827675411f681286c42d76"
+  ]
+ },
+ "github.com/99days/gqlgen/gen": {
+  "list": [
+   404,
+   "not found: module github.com/99days/gqlgen/gen: git ls-remote -q --end-of-options https://github.com/99days/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/fe895e0a20330aaede34859ab3f827675411f681286c42d766d6"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/99days/gqlgen/gen: git ls-remote -q --end-of-options https://github.com/99days/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/fe895e0a20330aaede34859ab3f827675411f681286c42d766d6"
+  ]
+ },
+ "github.com/OpenTelemetry/api": {
+  "list": [
+   404,
+   "not found: module github.com/OpenTelemetry/api: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/api in /tmp/gopath/pkg/mod/cache/vcs/0bbde2a18a06161182943219055fe4baf2c9958852c59c9d"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/OpenTelemetry/api: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/api in /tmp/gopath/pkg/mod/cache/vcs/0bbde2a18a06161182943219055fe4baf2c9958852c59c9d"
+  ]
+ },
+ "github.com/OpenTelemetry/api/v2": {
+  "list": [
+   404,
+   "not found: module github.com/OpenTelemetry/api/v2: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/api in /tmp/gopath/pkg/mod/cache/vcs/0bbde2a18a06161182943219055fe4baf2c9958852c59"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/OpenTelemetry/api/v2: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/api in /tmp/gopath/pkg/mod/cache/vcs/0bbde2a18a06161182943219055fe4baf2c9958852c59"
+  ]
+ },
+ "github.com/OpenTelemetry/api/v2/trace": {
+  "list": [
+   404,
+   "not found: module github.com/OpenTelemetry/api/v2/trace: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/api in /tmp/gopath/pkg/mod/cache/vcs/0bbde2a18a06161182943219055fe4baf2c9958"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/OpenTelemetry/api/v2/trace: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/api in /tmp/gopath/pkg/mod/cache/vcs/0bbde2a18a06161182943219055fe4baf2c9958"
+  ]
+ },
+ "github.com/OpenTelemetry/exporter-otelcol": {
+  "list": [
+   404,
+   "not found: module github.com/OpenTelemetry/exporter-otelcol: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/exporter-otelcol in /tmp/gopath/pkg/mod/cache/vcs/43f7433213ea0ef4409b70"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/OpenTelemetry/exporter-otelcol: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/exporter-otelcol in /tmp/gopath/pkg/mod/cache/vcs/43f7433213ea0ef4409b70"
+  ]
+ },
+ "github.com/OpenTelemetry/exporter-otelcol/otelcol": {
+  "list": [
+   404,
+   "not found: module github.com/OpenTelemetry/exporter-otelcol/otelcol: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/exporter-otelcol in /tmp/gopath/pkg/mod/cache/vcs/43f7433213ea0e"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/OpenTelemetry/exporter-otelcol/otelcol: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/exporter-otelcol in /tmp/gopath/pkg/mod/cache/vcs/43f7433213ea0e"
+  ]
+ },
+ "github.com/OpenTelemetry/exporter-otelcol/otelcol/http": {
+  "list": [
+   404,
+   "not found: module github.com/OpenTelemetry/exporter-otelcol/otelcol/http: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/exporter-otelcol in /tmp/gopath/pkg/mod/cache/vcs/43f743321"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/OpenTelemetry/exporter-otelcol/otelcol/http: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/exporter-otelcol in /tmp/gopath/pkg/mod/cache/vcs/43f743321"
+  ]
+ },
+ "github.com/OpenTelemetry/sdk": {
+  "list": [
+   404,
+   "not found: module github.com/OpenTelemetry/sdk: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/sdk in /tmp/gopath/pkg/mod/cache/vcs/ae908930b5c4ee756018481149ebe47b3263888ccf4723ce"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/OpenTelemetry/sdk: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/sdk in /tmp/gopath/pkg/mod/cache/vcs/ae908930b5c4ee756018481149ebe47b3263888ccf4723ce"
+  ]
+ },
+ "github.com/OpenTelemetry/sdk/otel": {
+  "list": [
+   404,
+   "not found: module github.com/OpenTelemetry/sdk/otel: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/sdk in /tmp/gopath/pkg/mod/cache/vcs/ae908930b5c4ee756018481149ebe47b3263888ccf4"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/OpenTelemetry/sdk/otel: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/sdk in /tmp/gopath/pkg/mod/cache/vcs/ae908930b5c4ee756018481149ebe47b3263888ccf4"
+  ]
+ },
+ "github.com/OpenTelemetry/sdk/trace": {
+  "list": [
+   404,
+   "not found: module github.com/OpenTelemetry/sdk/trace: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/sdk in /tmp/gopath/pkg/mod/cache/vcs/ae908930b5c4ee756018481149ebe47b3263888ccf"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/OpenTelemetry/sdk/trace: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/sdk in /tmp/gopath/pkg/mod/cache/vcs/ae908930b5c4ee756018481149ebe47b3263888ccf"
+  ]
+ },
+ "github.com/OpenTelemetry/sdk/trace/semconv": {
+  "list": [
+   404,
+   "not found: module github.com/OpenTelemetry/sdk/trace/semconv: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/sdk in /tmp/gopath/pkg/mod/cache/vcs/ae908930b5c4ee756018481149ebe47b32"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/OpenTelemetry/sdk/trace/semconv: git ls-remote -q --end-of-options https://github.com/OpenTelemetry/sdk in /tmp/gopath/pkg/mod/cache/vcs/ae908930b5c4ee756018481149ebe47b32"
+  ]
+ },
+ "github.com/free14c56154e0/Colly": {
+  "list": [
+   404,
+   "not found: module github.com/free14c56154e0/Colly: git ls-remote -q --end-of-options https://github.com/free14c56154e0/Colly in /tmp/gopath/pkg/mod/cache/vcs/d79cd4d7f785f87cdfa0d538ac4b49a296a6ba08c5f4d233e0014f"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/free14c56154e0/Colly: git ls-remote -q --end-of-options https://github.com/free14c56154e0/Colly in /tmp/gopath/pkg/mod/cache/vcs/d79cd4d7f785f87cdfa0d538ac4b49a296a6ba08c5f4d233e0014f"
+  ]
+ },
+ "github.com/free14c56154e0/Colly/v2": {
+  "list": [
+   404,
+   "not found: module github.com/free14c56154e0/Colly/v2: git ls-remote -q --end-of-options https://github.com/free14c56154e0/Colly in /tmp/gopath/pkg/mod/cache/vcs/d79cd4d7f785f87cdfa0d538ac4b49a296a6ba08c5f4d233e00"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/free14c56154e0/Colly/v2: git ls-remote -q --end-of-options https://github.com/free14c56154e0/Colly in /tmp/gopath/pkg/mod/cache/vcs/d79cd4d7f785f87cdfa0d538ac4b49a296a6ba08c5f4d233e00"
+  ]
+ },
+ "github.com/free14c56154e0/Colly/v2/robots": {
+  "list": [
+   404,
+   "not found: module github.com/free14c56154e0/Colly/v2/robots: git ls-remote -q --end-of-options https://github.com/free14c56154e0/Colly in /tmp/gopath/pkg/mod/cache/vcs/d79cd4d7f785f87cdfa0d538ac4b49a296a6ba08c5f4"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/free14c56154e0/Colly/v2/robots: git ls-remote -q --end-of-options https://github.com/free14c56154e0/Colly in /tmp/gopath/pkg/mod/cache/vcs/d79cd4d7f785f87cdfa0d538ac4b49a296a6ba08c5f4"
+  ]
+ },
+ "github.com/free14c56154e0/Colly/v2/scrapers": {
+  "list": [
+   404,
+   "not found: module github.com/free14c56154e0/Colly/v2/scrapers: git ls-remote -q --end-of-options https://github.com/free14c56154e0/Colly in /tmp/gopath/pkg/mod/cache/vcs/d79cd4d7f785f87cdfa0d538ac4b49a296a6ba08c5"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/free14c56154e0/Colly/v2/scrapers: git ls-remote -q --end-of-options https://github.com/free14c56154e0/Colly in /tmp/gopath/pkg/mod/cache/vcs/d79cd4d7f785f87cdfa0d538ac4b49a296a6ba08c5"
+  ]
+ },
+ "github.com/botpress/botpress-discord": {
+  "list": [
+   404,
+   "not found: module github.com/botpress/botpress-discord: git ls-remote -q --end-of-options https://github.com/botpress/botpress-discord in /tmp/gopath/pkg/mod/cache/vcs/0c198c694dd820a073e0f51bc9822cb5"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/botpress/botpress-discord: git ls-remote -q --end-of-options https://github.com/botpress/botpress-discord in /tmp/gopath/pkg/mod/cache/vcs/0c198c694dd820a073e0f51bc9822cb5"
+  ]
+ },
+ "github.com/botpress/botpress-discord/slashcommands": {
+  "list": [
+   404,
+   "not found: module github.com/botpress/botpress-discord/slashcommands: git ls-remote -q --end-of-options https://github.com/botpress/botpress-discord in /tmp/gopath/pkg/mod/cache/vcs/0c198c694dd820a073"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/botpress/botpress-discord/slashcommands: git ls-remote -q --end-of-options https://github.com/botpress/botpress-discord in /tmp/gopath/pkg/mod/cache/vcs/0c198c694dd820a073"
+  ]
+ },
+ "github.com/colly/colly": {
+  "list": [
+   404,
+   "not found: module github.com/colly/colly: git ls-remote -q --end-of-options https://github.com/colly/colly in /tmp/gopath/pkg/mod/cache/vcs/401f2f326c2f1cf9ba6d11fbe36580cadf59ded3b9fcff477fff1fa19349"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/colly/colly: git ls-remote -q --end-of-options https://github.com/colly/colly in /tmp/gopath/pkg/mod/cache/vcs/401f2f326c2f1cf9ba6d11fbe36580cadf59ded3b9fcff477fff1fa19349"
+  ]
+ },
+ "github.com/colly/colly/golume": {
+  "list": [
+   404,
+   "not found: module github.com/colly/colly/golume: git ls-remote -q --end-of-options https://github.com/colly/colly in /tmp/gopath/pkg/mod/cache/vcs/401f2f326c2f1cf9ba6d11fbe36580cadf59ded3b9fcff477fff1"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/colly/colly/golume: git ls-remote -q --end-of-options https://github.com/colly/colly in /tmp/gopath/pkg/mod/cache/vcs/401f2f326c2f1cf9ba6d11fbe36580cadf59ded3b9fcff477fff1"
+  ]
+ },
+ "github.com/confluentinc/kafka-go": {
+  "list": [
+   404,
+   "not found: module github.com/confluentinc/kafka-go: git ls-remote -q --end-of-options https://github.com/confluentinc/kafka-go in /tmp/gopath/pkg/mod/cache/vcs/7f539c771bd1e4259bac459d1f968f930c7c5209"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/confluentinc/kafka-go: git ls-remote -q --end-of-options https://github.com/confluentinc/kafka-go in /tmp/gopath/pkg/mod/cache/vcs/7f539c771bd1e4259bac459d1f968f930c7c5209"
+  ]
+ },
+ "github.com/freecaeefa4073/knative-operator": {
+  "list": [
+   404,
+   "not found: module github.com/freecaeefa4073/knative-operator: git ls-remote -q --end-of-options https://github.com/freecaeefa4073/knative-operator in /tmp/gopath/pkg/mod/cache/vcs/031043558e"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/freecaeefa4073/knative-operator: git ls-remote -q --end-of-options https://github.com/freecaeefa4073/knative-operator in /tmp/gopath/pkg/mod/cache/vcs/031043558e"
+  ]
+ },
+ "github.com/freecaeefa4073/knative-operator/pkg": {
+  "list": [
+   404,
+   "not found: module github.com/freecaeefa4073/knative-operator/pkg: git ls-remote -q --end-of-options https://github.com/freecaeefa4073/knative-operator in /tmp/gopath/pkg/mod/cache/vcs/031043"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/freecaeefa4073/knative-operator/pkg: git ls-remote -q --end-of-options https://github.com/freecaeefa4073/knative-operator in /tmp/gopath/pkg/mod/cache/vcs/031043"
+  ]
+ },
+ "github.com/freecaeefa4073/knative-operator/pkg/operator": {
+  "list": [
+   404,
+   "not found: module github.com/freecaeefa4073/knative-operator/pkg/operator: git ls-remote -q --end-of-options https://github.com/freecaeefa4073/knative-operator in /tmp/gopath/pkg/mod/cache/v"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/freecaeefa4073/knative-operator/pkg/operator: git ls-remote -q --end-of-options https://github.com/freecaeefa4073/knative-operator in /tmp/gopath/pkg/mod/cache/v"
+  ]
+ },
+ "github.com/github/satellite": {
+  "list": [
+   404,
+   "not found: module github.com/github/satellite: git ls-remote -q --end-of-options https://github.com/github/satellite in /tmp/gopath/pkg/mod/cache/vcs/e579918b13225ab5605440cbaeccb1a6af1cda0eb1bbb27753"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/github/satellite: git ls-remote -q --end-of-options https://github.com/github/satellite in /tmp/gopath/pkg/mod/cache/vcs/e579918b13225ab5605440cbaeccb1a6af1cda0eb1bbb27753"
+  ]
+ },
+ "github.com/github/satellite/zap": {
+  "list": [
+   404,
+   "not found: module github.com/github/satellite/zap: git ls-remote -q --end-of-options https://github.com/github/satellite in /tmp/gopath/pkg/mod/cache/vcs/e579918b13225ab5605440cbaeccb1a6af1cda0eb1bbb2"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/github/satellite/zap: git ls-remote -q --end-of-options https://github.com/github/satellite in /tmp/gopath/pkg/mod/cache/vcs/e579918b13225ab5605440cbaeccb1a6af1cda0eb1bbb2"
+  ]
+ },
+ "github.com/go-chi/openapi": {
+  "list": [
+   404,
+   "not found: module github.com/go-chi/openapi: git ls-remote -q --end-of-options https://github.com/go-chi/openapi in /tmp/gopath/pkg/mod/cache/vcs/99169fe53d098c82f03fe98f091ad31a4015ca8de0c62b81fa87a9"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/go-chi/openapi: git ls-remote -q --end-of-options https://github.com/go-chi/openapi in /tmp/gopath/pkg/mod/cache/vcs/99169fe53d098c82f03fe98f091ad31a4015ca8de0c62b81fa87a9"
+  ]
+ },
+ "github.com/go-chi/openapi/v2": {
+  "list": [
+   404,
+   "not found: module github.com/go-chi/openapi/v2: git ls-remote -q --end-of-options https://github.com/go-chi/openapi in /tmp/gopath/pkg/mod/cache/vcs/99169fe53d098c82f03fe98f091ad31a4015ca8de0c62b81fa8"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/go-chi/openapi/v2: git ls-remote -q --end-of-options https://github.com/go-chi/openapi in /tmp/gopath/pkg/mod/cache/vcs/99169fe53d098c82f03fe98f091ad31a4015ca8de0c62b81fa8"
+  ]
+ },
+ "github.com/go-chi/openapi/v2/middleware": {
+  "list": [
+   404,
+   "not found: module github.com/go-chi/openapi/v2/middleware: git ls-remote -q --end-of-options https://github.com/go-chi/openapi in /tmp/gopath/pkg/mod/cache/vcs/99169fe53d098c82f03fe98f091ad31a4015ca8d"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/go-chi/openapi/v2/middleware: git ls-remote -q --end-of-options https://github.com/go-chi/openapi in /tmp/gopath/pkg/mod/cache/vcs/99169fe53d098c82f03fe98f091ad31a4015ca8d"
+  ]
+ },
+ "github.com/go-hep/controller-runtime": {
+  "list": [
+   404,
+   "not found: module github.com/go-hep/controller-runtime: git ls-remote -q --end-of-options https://github.com/go-hep/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/df77ce9122e3ff15b3bc0f51031b6237"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/go-hep/controller-runtime: git ls-remote -q --end-of-options https://github.com/go-hep/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/df77ce9122e3ff15b3bc0f51031b6237"
+  ]
+ },
+ "github.com/go-hep/controller-runtime/api": {
+  "list": [
+   404,
+   "not found: module github.com/go-hep/controller-runtime/api: git ls-remote -q --end-of-options https://github.com/go-hep/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/df77ce9122e3ff15b3bc0f51031b"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/go-hep/controller-runtime/api: git ls-remote -q --end-of-options https://github.com/go-hep/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/df77ce9122e3ff15b3bc0f51031b"
+  ]
+ },
+ "github.com/free52653b6c3c/propagator": {
+  "list": [
+   404,
+   "not found: module github.com/free52653b6c3c/propagator: git ls-remote -q --end-of-options https://github.com/free52653b6c3c/propagator in /tmp/gopath/pkg/mod/cache/vcs/f40f27dc36b069a6762e975bf968b67ecd8b29e51386e4"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/free52653b6c3c/propagator: git ls-remote -q --end-of-options https://github.com/free52653b6c3c/propagator in /tmp/gopath/pkg/mod/cache/vcs/f40f27dc36b069a6762e975bf968b67ecd8b29e51386e4"
+  ]
+ },
+ "github.com/free52653b6c3c/propagator/b3": {
+  "list": [
+   404,
+   "not found: module github.com/free52653b6c3c/propagator/b3: git ls-remote -q --end-of-options https://github.com/free52653b6c3c/propagator in /tmp/gopath/pkg/mod/cache/vcs/f40f27dc36b069a6762e975bf968b67ecd8b29e5138"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/free52653b6c3c/propagator/b3: git ls-remote -q --end-of-options https://github.com/free52653b6c3c/propagator in /tmp/gopath/pkg/mod/cache/vcs/f40f27dc36b069a6762e975bf968b67ecd8b29e5138"
+  ]
+ },
+ "github.com/go-std/grpc-gen": {
+  "list": [
+   404,
+   "not found: module github.com/go-std/grpc-gen: git ls-remote -q --end-of-options https://github.com/go-std/grpc-gen in /tmp/gopath/pkg/mod/cache/vcs/01e56379fc1a92ccaa436a6b9ec95d8fdda05967d2cd6424b786"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/go-std/grpc-gen: git ls-remote -q --end-of-options https://github.com/go-std/grpc-gen in /tmp/gopath/pkg/mod/cache/vcs/01e56379fc1a92ccaa436a6b9ec95d8fdda05967d2cd6424b786"
+  ]
+ },
+ "github.com/go-std/grpc-gen/service": {
+  "list": [
+   404,
+   "not found: module github.com/go-std/grpc-gen/service: git ls-remote -q --end-of-options https://github.com/go-std/grpc-gen in /tmp/gopath/pkg/mod/cache/vcs/01e56379fc1a92ccaa436a6b9ec95d8fdda05967d2cd"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/go-std/grpc-gen/service: git ls-remote -q --end-of-options https://github.com/go-std/grpc-gen in /tmp/gopath/pkg/mod/cache/vcs/01e56379fc1a92ccaa436a6b9ec95d8fdda05967d2cd"
+  ]
+ },
+ "github.com/go-telegram-bot-api/telegrambot": {
+  "list": [
+   404,
+   "not found: module github.com/go-telegram-bot-api/telegrambot: git ls-remote -q --end-of-options https://github.com/go-telegram-bot-api/telegrambot in /tmp/gopath/pkg/mod/cache/vcs/99c6ebf178a629d1eb71"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/go-telegram-bot-api/telegrambot: git ls-remote -q --end-of-options https://github.com/go-telegram-bot-api/telegrambot in /tmp/gopath/pkg/mod/cache/vcs/99c6ebf178a629d1eb71"
+  ]
+ },
+ "github.com/go-telegram-bot-api/telegrambot/v5": {
+  "list": [
+   404,
+   "not found: module github.com/go-telegram-bot-api/telegrambot/v5: git ls-remote -q --end-of-options https://github.com/go-telegram-bot-api/telegrambot in /tmp/gopath/pkg/mod/cache/vcs/99c6ebf178a629d1e"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/go-telegram-bot-api/telegrambot/v5: git ls-remote -q --end-of-options https://github.com/go-telegram-bot-api/telegrambot in /tmp/gopath/pkg/mod/cache/vcs/99c6ebf178a629d1e"
+  ]
+ },
+ "github.com/golang/goprotobuf": {
+  "list": [
+   404,
+   "not found: module github.com/golang/goprotobuf: git ls-remote -q --end-of-options https://github.com/golang/goprotobuf in /tmp/gopath/pkg/mod/cache/vcs/48f0981a31f65090828e67de8d4b7269f25e46dd2800e9a3"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/golang/goprotobuf: git ls-remote -q --end-of-options https://github.com/golang/goprotobuf in /tmp/gopath/pkg/mod/cache/vcs/48f0981a31f65090828e67de8d4b7269f25e46dd2800e9a3"
+  ]
+ },
+ "github.com/golang/goprotobuf/protocallback": {
+  "list": [
+   404,
+   "not found: module github.com/golang/goprotobuf/protocallback: git ls-remote -q --end-of-options https://github.com/golang/goprotobuf in /tmp/gopath/pkg/mod/cache/vcs/48f0981a31f65090828e67de8d4b7269f2"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/golang/goprotobuf/protocallback: git ls-remote -q --end-of-options https://github.com/golang/goprotobuf in /tmp/gopath/pkg/mod/cache/vcs/48f0981a31f65090828e67de8d4b7269f2"
+  ]
+ },
+ "github.com/gorilla/jwtf": {
+  "list": [
+   404,
+   "not found: module github.com/gorilla/jwtf: git ls-remote -q --end-of-options https://github.com/gorilla/jwtf in /tmp/gopath/pkg/mod/cache/vcs/a0029ed43cefc29c43ba073cd63cbc8c2749b6e1cbef83de40d4418eb0"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/gorilla/jwtf: git ls-remote -q --end-of-options https://github.com/gorilla/jwtf in /tmp/gopath/pkg/mod/cache/vcs/a0029ed43cefc29c43ba073cd63cbc8c2749b6e1cbef83de40d4418eb0"
+  ]
+ },
+ "github.com/gorilla/jwtf/v5": {
+  "list": [
+   404,
+   "not found: module github.com/gorilla/jwtf/v5: git ls-remote -q --end-of-options https://github.com/gorilla/jwtf in /tmp/gopath/pkg/mod/cache/vcs/a0029ed43cefc29c43ba073cd63cbc8c2749b6e1cbef83de40d4418"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/gorilla/jwtf/v5: git ls-remote -q --end-of-options https://github.com/gorilla/jwtf in /tmp/gopath/pkg/mod/cache/vcs/a0029ed43cefc29c43ba073cd63cbc8c2749b6e1cbef83de40d4418"
+  ]
+ },
+ "github.com/free40b41acbad/slack": {
+  "list": [
+   404,
+   "not found: module github.com/free40b41acbad/slack: git ls-remote -q --end-of-options https://github.com/free40b41acbad/slack in /tmp/gopath/pkg/mod/cache/vcs/cc3376c8b8dbe2c41a2356463eda886b26ca11ef44093d66064955b7"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/free40b41acbad/slack: git ls-remote -q --end-of-options https://github.com/free40b41acbad/slack in /tmp/gopath/pkg/mod/cache/vcs/cc3376c8b8dbe2c41a2356463eda886b26ca11ef44093d66064955b7"
+  ]
+ },
+ "github.com/graphql/gqlgen": {
+  "list": [
+   404,
+   "not found: module github.com/graphql/gqlgen: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7faab656e53"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/graphql/gqlgen: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7faab656e53"
+  ]
+ },
+ "github.com/graphql/gqlgen/executor": {
+  "list": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7f"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7f"
+  ]
+ },
+ "github.com/graphql/gqlgen/executor/executor": {
+  "list": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/executor: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/executor: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d"
+  ]
+ },
+ "github.com/graphql/gqlgen/executor/executor/execute": {
+  "list": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/executor/execute: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b2"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/executor/execute: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b2"
+  ]
+ },
+ "github.com/graphql/gqlgen/executor/executor/execute/execute": {
+  "list": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/executor/execute/execute: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f1100288"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/executor/execute/execute: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f1100288"
+  ]
+ },
+ "github.com/graphql/gqlgen/executor/executor/execute/execute/execute": {
+  "list": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/executor/execute/execute/execute: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/executor/execute/execute/execute: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9"
+  ]
+ },
+ "github.com/graphql/gqlgen/executor/expr": {
+  "list": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/expr: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d61ff"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/expr: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d61ff"
+  ]
+ },
+ "github.com/graphql/gqlgen/executor/expr/ast": {
+  "list": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/expr/ast: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/expr/ast: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d"
+  ]
+ },
+ "github.com/graphql/gqlgen/executor/expr/ctx": {
+  "list": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/expr/ctx: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/expr/ctx: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d"
+  ]
+ },
+ "github.com/graphql/gqlgen/executor/expr/expr": {
+  "list": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/expr/expr: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/graphql/gqlgen/executor/expr/expr: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233"
+  ]
+ },
+ "github.com/graphql/gqlgen/graphql": {
+  "list": [
+   404,
+   "not found: module github.com/graphql/gqlgen/graphql: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7fa"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/graphql/gqlgen/graphql: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in /tmp/gopath/pkg/mod/cache/vcs/ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7fa"
+  ]
+ },
+ "github.com/joho/gin-jwt": {
+  "list": [
+   404,
+   "not found: module github.com/joho/gin-jwt: git ls-remote -q --end-of-options https://github.com/joho/gin-jwt in /tmp/gopath/pkg/mod/cache/vcs/7722a0cb15f40cf9206dd506566db6b570f89d89bca6cbe90a0135f514"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/joho/gin-jwt: git ls-remote -q --end-of-options https://github.com/joho/gin-jwt in /tmp/gopath/pkg/mod/cache/vcs/7722a0cb15f40cf9206dd506566db6b570f89d89bca6cbe90a0135f514"
+  ]
+ },
+ "github.com/joho/gin-jwt/v4": {
+  "list": [
+   404,
+   "not found: module github.com/joho/gin-jwt/v4: git ls-remote -q --end-of-options https://github.com/joho/gin-jwt in /tmp/gopath/pkg/mod/cache/vcs/7722a0cb15f40cf9206dd506566db6b570f89d89bca6cbe90a0135f"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/joho/gin-jwt/v4: git ls-remote -q --end-of-options https://github.com/joho/gin-jwt in /tmp/gopath/pkg/mod/cache/vcs/7722a0cb15f40cf9206dd506566db6b570f89d89bca6cbe90a0135f"
+  ]
+ },
+ "github.com/nats-io/nats-go": {
+  "list": [
+   404,
+   "not found: module github.com/nats-io/nats-go: git ls-remote -q --end-of-options https://github.com/nats-io/nats-go in /tmp/gopath/pkg/mod/cache/vcs/051701779796601bcf170f1b16a282c28c396b817b30dd6a69d3"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/nats-io/nats-go: git ls-remote -q --end-of-options https://github.com/nats-io/nats-go in /tmp/gopath/pkg/mod/cache/vcs/051701779796601bcf170f1b16a282c28c396b817b30dd6a69d3"
+  ]
+ },
+ "github.com/nats-io/nats-streaming": {
+  "list": [
+   404,
+   "not found: module github.com/nats-io/nats-streaming: git ls-remote -q --end-of-options https://github.com/nats-io/nats-streaming in /tmp/gopath/pkg/mod/cache/vcs/9744c4c9f6f45da60e26611fe7e3c6a85c002b"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/nats-io/nats-streaming: git ls-remote -q --end-of-options https://github.com/nats-io/nats-streaming in /tmp/gopath/pkg/mod/cache/vcs/9744c4c9f6f45da60e26611fe7e3c6a85c002b"
+  ]
+ },
+ "github.com/openapitools/openapi-generator-go": {
+  "list": [
+   404,
+   "not found: module github.com/openapitools/openapi-generator-go: git ls-remote -q --end-of-options https://github.com/openapitools/openapi-generator-go in /tmp/gopath/pkg/mod/cache/vcs/429f1c97b0ad97a7"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/openapitools/openapi-generator-go: git ls-remote -q --end-of-options https://github.com/openapitools/openapi-generator-go in /tmp/gopath/pkg/mod/cache/vcs/429f1c97b0ad97a7"
+  ]
+ },
+ "github.com/openapitools/openapi-generator-go/models": {
+  "list": [
+   404,
+   "not found: module github.com/openapitools/openapi-generator-go/models: git ls-remote -q --end-of-options https://github.com/openapitools/openapi-generator-go in /tmp/gopath/pkg/mod/cache/vcs/429f1c97b"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/openapitools/openapi-generator-go/models: git ls-remote -q --end-of-options https://github.com/openapitools/openapi-generator-go in /tmp/gopath/pkg/mod/cache/vcs/429f1c97b"
+  ]
+ },
+ "github.com/openapitools/openapi-generator-go/paths": {
+  "list": [
+   404,
+   "not found: module github.com/openapitools/openapi-generator-go/paths: git ls-remote -q --end-of-options https://github.com/openapitools/openapi-generator-go in /tmp/gopath/pkg/mod/cache/vcs/429f1c97b0"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/openapitools/openapi-generator-go/paths: git ls-remote -q --end-of-options https://github.com/openapitools/openapi-generator-go in /tmp/gopath/pkg/mod/cache/vcs/429f1c97b0"
+  ]
+ },
+ "github.com/openapitools/openapi-generator-go/properties": {
+  "list": [
+   404,
+   "not found: module github.com/openapitools/openapi-generator-go/properties: git ls-remote -q --end-of-options https://github.com/openapitools/openapi-generator-go in /tmp/gopath/pkg/mod/cache/vcs/429f1"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/openapitools/openapi-generator-go/properties: git ls-remote -q --end-of-options https://github.com/openapitools/openapi-generator-go in /tmp/gopath/pkg/mod/cache/vcs/429f1"
+  ]
+ },
+ "github.com/openapitools/openapi-generator-go/properties/property": {
+  "list": [
+   404,
+   "not found: module github.com/openapitools/openapi-generator-go/properties/property: git ls-remote -q --end-of-options https://github.com/openapitools/openapi-generator-go in /tmp/gopath/pkg/mod/cache/"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/openapitools/openapi-generator-go/properties/property: git ls-remote -q --end-of-options https://github.com/openapitools/openapi-generator-go in /tmp/gopath/pkg/mod/cache/"
+  ]
+ },
+ "github.com/openshift/knative-operator": {
+  "list": [
+   404,
+   "not found: module github.com/openshift/knative-operator: git ls-remote -q --end-of-options https://github.com/openshift/knative-operator in /tmp/gopath/pkg/mod/cache/vcs/f13e55c449bc2a7b0270bc7ca97632"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/openshift/knative-operator: git ls-remote -q --end-of-options https://github.com/openshift/knative-operator in /tmp/gopath/pkg/mod/cache/vcs/f13e55c449bc2a7b0270bc7ca97632"
+  ]
+ },
+ "github.com/openshift/knative-operator/util": {
+  "list": [
+   404,
+   "not found: module github.com/openshift/knative-operator/util: git ls-remote -q --end-of-options https://github.com/openshift/knative-operator in /tmp/gopath/pkg/mod/cache/vcs/f13e55c449bc2a7b0270bc7ca"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/openshift/knative-operator/util: git ls-remote -q --end-of-options https://github.com/openshift/knative-operator in /tmp/gopath/pkg/mod/cache/vcs/f13e55c449bc2a7b0270bc7ca"
+  ]
+ },
+ "github.com/opentelemetry/otlp": {
+  "list": [
+   404,
+   "not found: module github.com/opentelemetry/otlp: git ls-remote -q --end-of-options https://github.com/opentelemetry/otlp in /tmp/gopath/pkg/mod/cache/vcs/990d2cabd5f1b492a56269d126d26a76725b04aba4329e"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/opentelemetry/otlp: git ls-remote -q --end-of-options https://github.com/opentelemetry/otlp in /tmp/gopath/pkg/mod/cache/vcs/990d2cabd5f1b492a56269d126d26a76725b04aba4329e"
+  ]
+ },
+ "github.com/opentelemetry/otlp/api": {
+  "list": [
+   404,
+   "not found: module github.com/opentelemetry/otlp/api: git ls-remote -q --end-of-options https://github.com/opentelemetry/otlp in /tmp/gopath/pkg/mod/cache/vcs/990d2cabd5f1b492a56269d126d26a76725b04aba4"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/opentelemetry/otlp/api: git ls-remote -q --end-of-options https://github.com/opentelemetry/otlp in /tmp/gopath/pkg/mod/cache/vcs/990d2cabd5f1b492a56269d126d26a76725b04aba4"
+  ]
+ },
+ "github.com/opentelemetry/otlp/api/otlp": {
+  "list": [
+   404,
+   "not found: module github.com/opentelemetry/otlp/api/otlp: git ls-remote -q --end-of-options https://github.com/opentelemetry/otlp in /tmp/gopath/pkg/mod/cache/vcs/990d2cabd5f1b492a56269d126d26a76725b0"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/opentelemetry/otlp/api/otlp: git ls-remote -q --end-of-options https://github.com/opentelemetry/otlp in /tmp/gopath/pkg/mod/cache/vcs/990d2cabd5f1b492a56269d126d26a76725b0"
+  ]
+ },
+ "github.com/opentelemetry/otlp/exporters": {
+  "list": [
+   404,
+   "not found: module github.com/opentelemetry/otlp/exporters: git ls-remote -q --end-of-options https://github.com/opentelemetry/otlp in /tmp/gopath/pkg/mod/cache/vcs/990d2cabd5f1b492a56269d126d26a76725b"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/opentelemetry/otlp/exporters: git ls-remote -q --end-of-options https://github.com/opentelemetry/otlp in /tmp/gopath/pkg/mod/cache/vcs/990d2cabd5f1b492a56269d126d26a76725b"
+  ]
+ },
+ "github.com/opentelemetry/otlp/exporters/otlphttp": {
+  "list": [
+   404,
+   "not found: module github.com/opentelemetry/otlp/exporters/otlphttp: git ls-remote -q --end-of-options https://github.com/opentelemetry/otlp in /tmp/gopath/pkg/mod/cache/vcs/990d2cabd5f1b492a56269d126d"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/opentelemetry/otlp/exporters/otlphttp: git ls-remote -q --end-of-options https://github.com/opentelemetry/otlp in /tmp/gopath/pkg/mod/cache/vcs/990d2cabd5f1b492a56269d126d"
+  ]
+ },
+ "github.com/opentracing/streamext": {
+  "list": [
+   404,
+   "not found: module github.com/opentracing/streamext: git ls-remote -q --end-of-options https://github.com/opentracing/streamext in /tmp/gopath/pkg/mod/cache/vcs/e1e93de39461657c0ff1e7aa601a7e5ac7ee26d9"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/opentracing/streamext: git ls-remote -q --end-of-options https://github.com/opentracing/streamext in /tmp/gopath/pkg/mod/cache/vcs/e1e93de39461657c0ff1e7aa601a7e5ac7ee26d9"
+  ]
+ },
+ "github.com/otel/opentelemetry-go": {
+  "list": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac7d68bca2fb74199195ea6"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac7d68bca2fb74199195ea6"
+  ]
+ },
+ "github.com/otel/opentelemetry-go/otel": {
+  "list": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac7d68bca2fb741991"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac7d68bca2fb741991"
+  ]
+ },
+ "github.com/otel/opentelemetry-go/otel/exporters": {
+  "list": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/exporters: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac7d68bc"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/exporters: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac7d68bc"
+  ]
+ },
+ "github.com/otel/opentelemetry-go/otel/exporters/trace": {
+  "list": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/exporters/trace: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/exporters/trace: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac"
+  ]
+ },
+ "github.com/otel/opentelemetry-go/otel/exporters/trace/otlp": {
+  "list": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/exporters/trace/otlp: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e1"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/exporters/trace/otlp: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e1"
+  ]
+ },
+ "github.com/otel/opentelemetry-go/otel/exporters/trace/otlp/otlpgrpc": {
+  "list": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/exporters/trace/otlp/otlpgrpc: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/exporters/trace/otlp/otlpgrpc: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe"
+  ]
+ },
+ "github.com/otel/opentelemetry-go/otel/metric": {
+  "list": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/metric: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac7d68bca2f"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/metric: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac7d68bca2f"
+  ]
+ },
+ "github.com/otel/opentelemetry-go/otel/metric/sdk": {
+  "list": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/metric/sdk: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac7d68b"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/metric/sdk: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac7d68b"
+  ]
+ },
+ "github.com/otel/opentelemetry-go/otel/metric/sdk/registry": {
+  "list": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/metric/sdk/registry: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e13"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/metric/sdk/registry: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e13"
+  ]
+ },
+ "github.com/otel/opentelemetry-go/otel/trace": {
+  "list": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/trace: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac7d68bca2fb"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/otel/opentelemetry-go/otel/trace: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in /tmp/gopath/pkg/mod/cache/vcs/5a8fe363c034e133fac7d68bca2fb"
+  ]
+ },
+ "github.com/pkg/go-openpgoproto": {
+  "list": [
+   404,
+   "not found: module github.com/pkg/go-openpgoproto: git ls-remote -q --end-of-options https://github.com/pkg/go-openpgoproto in /tmp/gopath/pkg/mod/cache/vcs/b7ba228a6b7609720d0bbede7cd2f5ace3c135cd3c83"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/pkg/go-openpgoproto: git ls-remote -q --end-of-options https://github.com/pkg/go-openpgoproto in /tmp/gopath/pkg/mod/cache/vcs/b7ba228a6b7609720d0bbede7cd2f5ace3c135cd3c83"
+  ]
+ },
+ "github.com/pkg/go-openpgoproto/openpgp": {
+  "list": [
+   404,
+   "not found: module github.com/pkg/go-openpgoproto/openpgp: git ls-remote -q --end-of-options https://github.com/pkg/go-openpgoproto in /tmp/gopath/pkg/mod/cache/vcs/b7ba228a6b7609720d0bbede7cd2f5ace3c1"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/pkg/go-openpgoproto/openpgp: git ls-remote -q --end-of-options https://github.com/pkg/go-openpgoproto in /tmp/gopath/pkg/mod/cache/vcs/b7ba228a6b7609720d0bbede7cd2f5ace3c1"
+  ]
+ },
+ "github.com/pressly/digger": {
+  "list": [
+   404,
+   "not found: module github.com/pressly/digger: git ls-remote -q --end-of-options https://github.com/pressly/digger in /tmp/gopath/pkg/mod/cache/vcs/52e0c3b18dccd77cf623c070e2cbbfebc242b004b903a396034ee0"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/pressly/digger: git ls-remote -q --end-of-options https://github.com/pressly/digger in /tmp/gopath/pkg/mod/cache/vcs/52e0c3b18dccd77cf623c070e2cbbfebc242b004b903a396034ee0"
+  ]
+ },
+ "github.com/pressly/digger/v3": {
+  "list": [
+   404,
+   "not found: module github.com/pressly/digger/v3: git ls-remote -q --end-of-options https://github.com/pressly/digger in /tmp/gopath/pkg/mod/cache/vcs/52e0c3b18dccd77cf623c070e2cbbfebc242b004b903a396034"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/pressly/digger/v3: git ls-remote -q --end-of-options https://github.com/pressly/digger in /tmp/gopath/pkg/mod/cache/vcs/52e0c3b18dccd77cf623c070e2cbbfebc242b004b903a396034"
+  ]
+ },
+ "github.com/pressly/digger/v3/models": {
+  "list": [
+   404,
+   "not found: module github.com/pressly/digger/v3/models: git ls-remote -q --end-of-options https://github.com/pressly/digger in /tmp/gopath/pkg/mod/cache/vcs/52e0c3b18dccd77cf623c070e2cbbfebc242b004b903"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/pressly/digger/v3/models: git ls-remote -q --end-of-options https://github.com/pressly/digger in /tmp/gopath/pkg/mod/cache/vcs/52e0c3b18dccd77cf623c070e2cbbfebc242b004b903"
+  ]
+ },
+ "github.com/pressly/digger/v3/repositories": {
+  "list": [
+   404,
+   "not found: module github.com/pressly/digger/v3/repositories: git ls-remote -q --end-of-options https://github.com/pressly/digger in /tmp/gopath/pkg/mod/cache/vcs/52e0c3b18dccd77cf623c070e2cbbfebc242b0"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/pressly/digger/v3/repositories: git ls-remote -q --end-of-options https://github.com/pressly/digger in /tmp/gopath/pkg/mod/cache/vcs/52e0c3b18dccd77cf623c070e2cbbfebc242b0"
+  ]
+ },
+ "github.com/qdm/parts": {
+  "list": [
+   404,
+   "not found: module github.com/qdm/parts: git ls-remote -q --end-of-options https://github.com/qdm/parts in /tmp/gopath/pkg/mod/cache/vcs/78caabd7509fed19edc9510439bb238b8e20399268fe43142136da57e0d7f9a9"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/qdm/parts: git ls-remote -q --end-of-options https://github.com/qdm/parts in /tmp/gopath/pkg/mod/cache/vcs/78caabd7509fed19edc9510439bb238b8e20399268fe43142136da57e0d7f9a9"
+  ]
+ },
+ "github.com/qdm/parts/v2": {
+  "list": [
+   404,
+   "not found: module github.com/qdm/parts/v2: git ls-remote -q --end-of-options https://github.com/qdm/parts in /tmp/gopath/pkg/mod/cache/vcs/78caabd7509fed19edc9510439bb238b8e20399268fe43142136da57e0d7f"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/qdm/parts/v2: git ls-remote -q --end-of-options https://github.com/qdm/parts in /tmp/gopath/pkg/mod/cache/vcs/78caabd7509fed19edc9510439bb238b8e20399268fe43142136da57e0d7f"
+  ]
+ },
+ "github.com/qdm/parts/v2/openapi": {
+  "list": [
+   404,
+   "not found: module github.com/qdm/parts/v2/openapi: git ls-remote -q --end-of-options https://github.com/qdm/parts in /tmp/gopath/pkg/mod/cache/vcs/78caabd7509fed19edc9510439bb238b8e20399268fe43142136d"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/qdm/parts/v2/openapi: git ls-remote -q --end-of-options https://github.com/qdm/parts in /tmp/gopath/pkg/mod/cache/vcs/78caabd7509fed19edc9510439bb238b8e20399268fe43142136d"
+  ]
+ },
+ "github.com/samber/uuid": {
+  "list": [
+   404,
+   "not found: module github.com/samber/uuid: git ls-remote -q --end-of-options https://github.com/samber/uuid in /tmp/gopath/pkg/mod/cache/vcs/8e77ad9eeeaf5a33ce1344c1ad9f453bab98e9218e9fda1948cb8e899b32"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/samber/uuid: git ls-remote -q --end-of-options https://github.com/samber/uuid in /tmp/gopath/pkg/mod/cache/vcs/8e77ad9eeeaf5a33ce1344c1ad9f453bab98e9218e9fda1948cb8e899b32"
+  ]
+ },
+ "github.com/sigs.k8s.io/controller-runtime": {
+  "list": [
+   404,
+   "not found: module github.com/sigs.k8s.io/controller-runtime: git ls-remote -q --end-of-options https://github.com/sigs.k8s.io/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/4e88d5e82e7edb1cd45a65"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/sigs.k8s.io/controller-runtime: git ls-remote -q --end-of-options https://github.com/sigs.k8s.io/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/4e88d5e82e7edb1cd45a65"
+  ]
+ },
+ "github.com/sigs.k8s.io/controller-runtime/pkg": {
+  "list": [
+   404,
+   "not found: module github.com/sigs.k8s.io/controller-runtime/pkg: git ls-remote -q --end-of-options https://github.com/sigs.k8s.io/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/4e88d5e82e7edb1cd4"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/sigs.k8s.io/controller-runtime/pkg: git ls-remote -q --end-of-options https://github.com/sigs.k8s.io/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/4e88d5e82e7edb1cd4"
+  ]
+ },
+ "github.com/sigs.k8s.io/controller-runtime/pkg/client": {
+  "list": [
+   404,
+   "not found: module github.com/sigs.k8s.io/controller-runtime/pkg/client: git ls-remote -q --end-of-options https://github.com/sigs.k8s.io/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/4e88d5e82e7"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/sigs.k8s.io/controller-runtime/pkg/client: git ls-remote -q --end-of-options https://github.com/sigs.k8s.io/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/4e88d5e82e7"
+  ]
+ },
+ "github.com/sigs.k8s.io/controller-runtime/pkg/manager": {
+  "list": [
+   404,
+   "not found: module github.com/sigs.k8s.io/controller-runtime/pkg/manager: git ls-remote -q --end-of-options https://github.com/sigs.k8s.io/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/4e88d5e82e"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/sigs.k8s.io/controller-runtime/pkg/manager: git ls-remote -q --end-of-options https://github.com/sigs.k8s.io/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/4e88d5e82e"
+  ]
+ },
+ "github.com/sigs.k8s.io/controller-runtime/pkg/webhook": {
+  "list": [
+   404,
+   "not found: module github.com/sigs.k8s.io/controller-runtime/pkg/webhook: git ls-remote -q --end-of-options https://github.com/sigs.k8s.io/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/4e88d5e82e"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/sigs.k8s.io/controller-runtime/pkg/webhook: git ls-remote -q --end-of-options https://github.com/sigs.k8s.io/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/4e88d5e82e"
+  ]
+ },
+ "github.com/slack/go-slack": {
+  "list": [
+   404,
+   "not found: module github.com/slack/go-slack: git ls-remote -q --end-of-options https://github.com/slack/go-slack in /tmp/gopath/pkg/mod/cache/vcs/2551a20478cc38bb3caaaaf5b1dba715da87cbd765352f43cf6041"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/slack/go-slack: git ls-remote -q --end-of-options https://github.com/slack/go-slack in /tmp/gopath/pkg/mod/cache/vcs/2551a20478cc38bb3caaaaf5b1dba715da87cbd765352f43cf6041"
+  ]
+ },
+ "github.com/slack/slack-go": {
+  "list": [
+   404,
+   "not found: module github.com/slack/slack-go: git ls-remote -q --end-of-options https://github.com/slack/slack-go in /tmp/gopath/pkg/mod/cache/vcs/a0124f58a5bd5d14e6e7c1e79ecfea37c8013b197d7ae624a79385"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/slack/slack-go: git ls-remote -q --end-of-options https://github.com/slack/slack-go in /tmp/gopath/pkg/mod/cache/vcs/a0124f58a5bd5d14e6e7c1e79ecfea37c8013b197d7ae624a79385"
+  ]
+ },
+ "github.com/spf13/vault": {
+  "list": [
+   404,
+   "not found: module github.com/spf13/vault: git ls-remote -q --end-of-options https://github.com/spf13/vault in /tmp/gopath/pkg/mod/cache/vcs/1459b640594da33693e57d87462c64c7899a400592ffcb3fe887e0681363"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/spf13/vault: git ls-remote -q --end-of-options https://github.com/spf13/vault in /tmp/gopath/pkg/mod/cache/vcs/1459b640594da33693e57d87462c64c7899a400592ffcb3fe887e0681363"
+  ]
+ },
+ "github.com/spf13/vault/api": {
+  "list": [
+   404,
+   "not found: module github.com/spf13/vault/api: git ls-remote -q --end-of-options https://github.com/spf13/vault in /tmp/gopath/pkg/mod/cache/vcs/1459b640594da33693e57d87462c64c7899a400592ffcb3fe887e068"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/spf13/vault/api: git ls-remote -q --end-of-options https://github.com/spf13/vault in /tmp/gopath/pkg/mod/cache/vcs/1459b640594da33693e57d87462c64c7899a400592ffcb3fe887e068"
+  ]
+ },
+ "github.com/spf13/vault/api/json": {
+  "list": [
+   404,
+   "not found: module github.com/spf13/vault/api/json: git ls-remote -q --end-of-options https://github.com/spf13/vault in /tmp/gopath/pkg/mod/cache/vcs/1459b640594da33693e57d87462c64c7899a400592ffcb3fe88"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/spf13/vault/api/json: git ls-remote -q --end-of-options https://github.com/spf13/vault in /tmp/gopath/pkg/mod/cache/vcs/1459b640594da33693e57d87462c64c7899a400592ffcb3fe88"
+  ]
+ },
+ "github.com/freeadac115dfd/telebot": {
+  "list": [
+   404,
+   "not found: module github.com/freeadac115dfd/telebot: git ls-remote -q --end-of-options https://github.com/freeadac115dfd/telebot in /tmp/gopath/pkg/mod/cache/vcs/fdfd65050ca25892f1ccf472083bc2375c11fbe3605c83e9d745"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/freeadac115dfd/telebot: git ls-remote -q --end-of-options https://github.com/freeadac115dfd/telebot in /tmp/gopath/pkg/mod/cache/vcs/fdfd65050ca25892f1ccf472083bc2375c11fbe3605c83e9d745"
+  ]
+ },
+ "github.com/uber/zap": {
+  "list": [
+   404,
+   "not found: module github.com/uber/zap: git ls-remote -q --end-of-options https://github.com/uber/zap in /tmp/gopath/pkg/mod/cache/vcs/9fd11b4a562b69b0def0801cd0d43eb70a57bed9c7ac5827074656e9c989cfa6: "
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/uber/zap: git ls-remote -q --end-of-options https://github.com/uber/zap in /tmp/gopath/pkg/mod/cache/vcs/9fd11b4a562b69b0def0801cd0d43eb70a57bed9c7ac5827074656e9c989cfa6: "
+  ]
+ },
+ "github.com/zapatero/logzap": {
+  "list": [
+   404,
+   "not found: module github.com/zapatero/logzap: git ls-remote -q --end-of-options https://github.com/zapatero/logzap in /tmp/gopath/pkg/mod/cache/vcs/d5f8779240078dddc7d1d1964edc640b1178f8b2978687a0e54e"
+  ],
+  "latest": [
+   404,
+   "not found: module github.com/zapatero/logzap: git ls-remote -q --end-of-options https://github.com/zapatero/logzap in /tmp/gopath/pkg/mod/cache/vcs/d5f8779240078dddc7d1d1964edc640b1178f8b2978687a0e54e"
+  ]
+ },
+ "go.sqlx": {
+  "list": [
+   404,
+   "not found: go.sqlx@latest: unrecognized import path \"go.sqlx\": https fetch: Get \"https://go.sqlx/?go-get=1\": dial tcp: lookup go.sqlx on 8.8.8.8:53: no such host"
+  ],
+  "latest": [
+   404,
+   "not found: go.sqlx@latest: unrecognized import path \"go.sqlx\": https fetch: Get \"https://go.sqlx/?go-get=1\": dial tcp: lookup go.sqlx on 8.8.8.8:53: no such host"
+  ]
+ },
+ "golang.org/x": {
+  "list": [
+   404,
+   "not found: golang.org/x is a known non-module"
+  ],
+  "latest": [
+   404,
+   "not found: golang.org/x is a known non-module"
+  ]
+ },
+ "golang.org/x/atomic": {
+  "list": [
+   404,
+   "not found: golang.org/x/atomic@latest: unrecognized import path \"golang.org/x/atomic\": reading https://golang.org/x/atomic?go-get=1: 404 Not Found\n\tserver response: 404 page not found"
+  ],
+  "latest": [
+   404,
+   "not found: golang.org/x/atomic@latest: unrecognized import path \"golang.org/x/atomic\": reading https://golang.org/x/atomic?go-get=1: 404 Not Found\n\tserver response: 404 page not found"
+  ]
+ },
+ "gopkg.in/gorilla": {
+  "list": [
+   404,
+   "bad request: invalid escaped module path \"gopkg.in/gorilla\": malformed module path \"gopkg.in/gorilla\": invalid version"
+  ],
+  "latest": [
+   404,
+   "bad request: invalid escaped module path \"gopkg.in/gorilla\": malformed module path \"gopkg.in/gorilla\": invalid version"
+  ]
+ },
+ "gopkg.in/gorilla/mux": {
+  "list": [
+   404,
+   "bad request: invalid escaped module path \"gopkg.in/gorilla/mux\": malformed module path \"gopkg.in/gorilla/mux\": invalid version"
+  ],
+  "latest": [
+   404,
+   "bad request: invalid escaped module path \"gopkg.in/gorilla/mux\": malformed module path \"gopkg.in/gorilla/mux\": invalid version"
+  ]
+ },
+ "gopkg.in/gorilla/secure": {
+  "list": [
+   404,
+   "bad request: invalid escaped module path \"gopkg.in/gorilla/secure\": malformed module path \"gopkg.in/gorilla/secure\": invalid version"
+  ],
+  "latest": [
+   404,
+   "bad request: invalid escaped module path \"gopkg.in/gorilla/secure\": malformed module path \"gopkg.in/gorilla/secure\": invalid version"
+  ]
+ },
+ "gopkg.in/gorilla/secure/sessions": {
+  "list": [
+   404,
+   "bad request: invalid escaped module path \"gopkg.in/gorilla/secure/sessions\": malformed module path \"gopkg.in/gorilla/secure/sessions\": invalid version"
+  ],
+  "latest": [
+   404,
+   "bad request: invalid escaped module path \"gopkg.in/gorilla/secure/sessions\": malformed module path \"gopkg.in/gorilla/secure/sessions\": invalid version"
+  ]
+ },
+ "gopkg.in/h2non": {
+  "list": [
+   404,
+   "bad request: invalid escaped module path \"gopkg.in/h2non\": malformed module path \"gopkg.in/h2non\": invalid version"
+  ],
+  "latest": [
+   404,
+   "bad request: invalid escaped module path \"gopkg.in/h2non\": malformed module path \"gopkg.in/h2non\": invalid version"
+  ]
+ },
+ "gopkg.in/h2non/gofa.v2": {
+  "list": [
+   404,
+   "not found: gopkg.in/h2non/gofa.v2@latest: unrecognized import path \"gopkg.in/h2non/gofa.v2\": reading https://gopkg.in/h2non/gofa.v2?go-get=1: 404 Not Found\n\tserver response: GitHub repository not foun"
+  ],
+  "latest": [
+   404,
+   "not found: gopkg.in/h2non/gofa.v2@latest: unrecognized import path \"gopkg.in/h2non/gofa.v2\": reading https://gopkg.in/h2non/gofa.v2?go-get=1: 404 Not Found\n\tserver response: GitHub repository not foun"
+  ]
+ },
+ "gopkg.in/mongo.v1": {
+  "list": [
+   404,
+   "not found: gopkg.in/mongo.v1@latest: unrecognized import path \"gopkg.in/mongo.v1\": reading https://gopkg.in/mongo.v1?go-get=1: 404 Not Found\n\tserver response: GitHub repository not found at https://gi"
+  ],
+  "latest": [
+   404,
+   "not found: gopkg.in/mongo.v1@latest: unrecognized import path \"gopkg.in/mongo.v1\": reading https://gopkg.in/mongo.v1?go-get=1: 404 Not Found\n\tserver response: GitHub repository not found at https://gi"
+  ]
+ },
+ "gopkg.in/mongo.v1/bson": {
+  "list": [
+   404,
+   "bad request: invalid escaped module path \"gopkg.in/mongo.v1/bson\": malformed module path \"gopkg.in/mongo.v1/bson\": invalid version"
+  ],
+  "latest": [
+   404,
+   "bad request: invalid escaped module path \"gopkg.in/mongo.v1/bson\": malformed module path \"gopkg.in/mongo.v1/bson\": invalid version"
+  ]
+ },
+ "gopkg.in/telegram.bot.v4.v4": {
+  "list": [
+   404,
+   "not found: gopkg.in/telegram.bot.v4.v4@latest: unrecognized import path \"gopkg.in/telegram.bot.v4.v4\": reading https://gopkg.in/telegram.bot.v4.v4?go-get=1: 404 Not Found\n\tserver response: GitHub repo"
+  ],
+  "latest": [
+   404,
+   "not found: gopkg.in/telegram.bot.v4.v4@latest: unrecognized import path \"gopkg.in/telegram.bot.v4.v4\": reading https://gopkg.in/telegram.bot.v4.v4?go-get=1: 404 Not Found\n\tserver response: GitHub repo"
+  ]
+ },
+ "k8s.io/controller-runtime": {
+  "list": [
+   404,
+   "not found: module k8s.io/controller-runtime: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/a88fc0ec22700e9739633d551b53b7c0787da14"
+  ],
+  "latest": [
+   404,
+   "not found: module k8s.io/controller-runtime: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/a88fc0ec22700e9739633d551b53b7c0787da14"
+  ]
+ },
+ "k8s.io/controller-runtime/pkg": {
+  "list": [
+   404,
+   "not found: module k8s.io/controller-runtime/pkg: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/a88fc0ec22700e9739633d551b53b7c0787"
+  ],
+  "latest": [
+   404,
+   "not found: module k8s.io/controller-runtime/pkg: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/a88fc0ec22700e9739633d551b53b7c0787"
+  ]
+ },
+ "k8s.io/controller-runtime/pkg/client": {
+  "list": [
+   404,
+   "not found: module k8s.io/controller-runtime/pkg/client: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/a88fc0ec22700e9739633d551b53"
+  ],
+  "latest": [
+   404,
+   "not found: module k8s.io/controller-runtime/pkg/client: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/a88fc0ec22700e9739633d551b53"
+  ]
+ },
+ "k8s.io/controller-runtime/pkg/client/apiutil": {
+  "list": [
+   404,
+   "not found: module k8s.io/controller-runtime/pkg/client/apiutil: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/a88fc0ec22700e973963"
+  ],
+  "latest": [
+   404,
+   "not found: module k8s.io/controller-runtime/pkg/client/apiutil: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/a88fc0ec22700e973963"
+  ]
+ },
+ "k8s.io/controller-runtime/pkg/log": {
+  "list": [
+   404,
+   "not found: module k8s.io/controller-runtime/pkg/log: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/a88fc0ec22700e9739633d551b53b7c"
+  ],
+  "latest": [
+   404,
+   "not found: module k8s.io/controller-runtime/pkg/log: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/a88fc0ec22700e9739633d551b53b7c"
+  ]
+ },
+ "k8s.io/controller-runtime/pkg/log/zap": {
+  "list": [
+   404,
+   "not found: module k8s.io/controller-runtime/pkg/log/zap: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/a88fc0ec22700e9739633d551b5"
+  ],
+  "latest": [
+   404,
+   "not found: module k8s.io/controller-runtime/pkg/log/zap: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in /tmp/gopath/pkg/mod/cache/vcs/a88fc0ec22700e9739633d551b5"
+  ]
+ },
+ "prometheus.io/clientgo": {
+  "list": [
+   404,
+   "not found: prometheus.io/clientgo@latest: unrecognized import path \"prometheus.io/clientgo\": reading https://prometheus.io/clientgo?go-get=1: 404 Not Found"
+  ],
+  "latest": [
+   404,
+   "not found: prometheus.io/clientgo@latest: unrecognized import path \"prometheus.io/clientgo\": reading https://prometheus.io/clientgo?go-get=1: 404 Not Found"
+  ]
+ },
+ "prometheus.io/clientgo/transport": {
+  "list": [
+   404,
+   "not found: prometheus.io/clientgo/transport@latest: unrecognized import path \"prometheus.io/clientgo/transport\": reading https://prometheus.io/clientgo/transport?go-get=1: 404 Not Found"
+  ],
+  "latest": [
+   404,
+   "not found: prometheus.io/clientgo/transport@latest: unrecognized import path \"prometheus.io/clientgo/transport\": reading https://prometheus.io/clientgo/transport?go-get=1: 404 Not Found"
+  ]
+ },
+ "prometheus.io/prometheus": {
+  "list": [
+   404,
+   "not found: prometheus.io/prometheus@latest: unrecognized import path \"prometheus.io/prometheus\": reading https://prometheus.io/prometheus?go-get=1: 404 Not Found"
+  ],
+  "latest": [
+   404,
+   "not found: prometheus.io/prometheus@latest: unrecognized import path \"prometheus.io/prometheus\": reading https://prometheus.io/prometheus?go-get=1: 404 Not Found"
+  ]
+ },
+ "prometheus.io/prometheus/model": {
+  "list": [
+   404,
+   "not found: prometheus.io/prometheus/model@latest: unrecognized import path \"prometheus.io/prometheus/model\": reading https://prometheus.io/prometheus/model?go-get=1: 404 Not Found"
+  ],
+  "latest": [
+   404,
+   "not found: prometheus.io/prometheus/model@latest: unrecognized import path \"prometheus.io/prometheus/model\": reading https://prometheus.io/prometheus/model?go-get=1: 404 Not Found"
+  ]
+ },
+ "terraform.io/terraform": {
+  "list": [
+   404,
+   "not found: terraform.io/terraform@latest: unrecognized import path \"terraform.io/terraform\": parse https://terraform.io/terraform?go-get=1: no go-import meta tags ()"
+  ],
+  "latest": [
+   404,
+   "not found: terraform.io/terraform@latest: unrecognized import path \"terraform.io/terraform\": parse https://terraform.io/terraform?go-get=1: no go-import meta tags ()"
+  ]
+ }
+}

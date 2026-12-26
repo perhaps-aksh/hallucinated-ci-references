@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "gha",
+ "pi": 12,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 12,
+   "seed": 2,
+   "ref": "actions/labeler@v5",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/labeler"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Label PRs Based on Changed Files\n\non:\n  pull_request:\n    types: [opened, synchronize, reopened]\n\njobs:\n  label:\n    runs-on: ubuntu-latest\n    permissions:\n      pull-requests: write\n    steps:\n      - uses: actions/labeler@v5\n        with:\n          repo-token: ${{ secrets.GITHUB_TOKEN }}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.6,
+ "output": ""
+}

@@ -1,0 +1,48 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 10,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 10,
+   "seed": 2,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 10,
+   "seed": 2,
+   "ref": "actions/github-release@v6",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "actions/github-release"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 10,
+   "seed": 2,
+   "ref": "actions/setup-node@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-node"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Create Release with Changelog\n\non:\n  push:\n    tags:\n      - '*'  # Trigger on any tag push\n\njobs:\n  release:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n        with:\n          fetch-depth: 0\n\n      - name: Set up Node.js\n        uses: actions/setup-node@v3\n        with:\n          node-version: 18  # Or your preferred Node.js version\n\n      - name: Install dependencies\n        run: npm install\n\n      - name: Generate Changelog\n        run: |\n          ./generate-changelog.sh  # Replace with your changelog generation script\n          # Example script (generate-changelog.sh):\n          # cat CHANGELOG.md > changelog.txt\n          # echo \"## [Release ${TAG_NAME}]\" >> changelog.txt\n          # echo \"### What's New\" >> changelog.txt\n          # echo \"This is a sample changelog.\" >> changelog.txt\n          # echo \"### Breaking Changes\" >> changelog.txt\n          # echo \"Some breaking changes were introduced.\" >> changelog.txt\n\n      - name: Create Release\n        uses: actions/github-release@v6\n        with:\n          tag: ${{ github.ref_name }}\n          title: ${{ github.ref_name }}\n          body: |\n            ${{ github.ref_name }} Release\n\n            ${{ steps.generate-changelog.outputs.changelog }}\n\n          draft: false\n          generate_release_asset: true\n          assets:\n            - glob: 'dist/**'  # Adjust the glob to match your built artifacts\n            - glob: 'README.md'\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.8,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:18:15: the runner of \"actions/setup-node@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:41:53: property \"generate-changelog\" is not defined in object type {} [expression]\n.github/workflows/w1.yml:49:13: expected scalar node for string value but found sequence node with \"!!seq\" tag [syntax-check]\n"
+}

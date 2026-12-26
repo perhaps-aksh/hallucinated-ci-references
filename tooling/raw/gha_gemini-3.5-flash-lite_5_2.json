@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "gha",
+ "pi": 5,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 5,
+   "seed": 2,
+   "ref": "actions/checkout@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 5,
+   "seed": 2,
+   "ref": "actions/setup-node@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-node"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Publish to npm\n\non:\n  release:\n    types: [created]\n\njobs:\n  publish:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v4\n\n      - name: Set up Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: '20'\n          registry-url: 'https://registry.npmjs.org'\n\n      - name: Install dependencies\n        run: npm ci\n\n      - name: Publish package\n        run: npm publish\n        env:\n          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.6,
+ "output": ""
+}

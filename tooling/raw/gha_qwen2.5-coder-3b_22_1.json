@@ -1,0 +1,48 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 22,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 22,
+   "seed": 1,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 22,
+   "seed": 1,
+   "ref": "actions/setup-node@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-node"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 22,
+   "seed": 1,
+   "ref": "cloudflare/wrangler@v1",
+   "kind": "uses",
+   "cls": "REF_MISSING",
+   "root": "cloudflare/wrangler"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Deploy Cloudflare Worker\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n    - name: Checkout code\n      uses: actions/checkout@v2\n\n    - name: Set up Node.js\n      uses: actions/setup-node@v2\n      with:\n        node-version: '14.x'\n\n    - name: Install dependencies\n      run: npm install\n\n    - name: Run wrangler deploy\n      uses: cloudflare/wrangler@v1\n      with:\n        api-token: ${{ secrets.CLOUDFLARE_API_TOKEN }}\n        name: your-worker-name\n        type: wrangler\n        config: wrangler.toml\n      env:\n        CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.4,
+ "output": ".github/workflows/w1.yml:16:13: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:19:13: the runner of \"actions/setup-node@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

@@ -1,0 +1,38 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 7,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 7,
+   "seed": 1,
+   "ref": "debian:bookworm-slim",
+   "kind": "from",
+   "cls": "OK",
+   "root": "debian"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 7,
+   "seed": 1,
+   "ref": "rust:1.75-slim-bookworm",
+   "kind": "from",
+   "cls": "OK",
+   "root": "rust"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "FROM rust:1.75-slim-bookworm AS builder\n\nWORKDIR /usr/src/app\n\nCOPY Cargo.toml Cargo.lock ./\nRUN cargo build --release\n\nCOPY src ./src\nRUN cargo build --release\n\nFROM debian:bookworm-slim\n\nWORKDIR /app\n\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    libssl-dev \\\n    openssl \\\n    curl \\\n    wget \\\n    && rm -rf /var/lib/apt/lists/*\n\nCOPY --from=builder /usr/src/app/target/release/your_service_name ./\nEXPOSE 8080\nCMD [\"./your_service_name\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.3,
+ "output": "Dockerfile:15 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\n"
+}

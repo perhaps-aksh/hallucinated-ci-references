@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 20,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 20,
+   "seed": 2,
+   "ref": "hashicorp/aws",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.0\"\n    }\n  }\n}\n\n# Configure the AWS Provider\nprovider \"aws\" {\n  region = \"us-east-1\" # Replace with your desired region\n}\n\n# Create a WAF Rate-Based Rule\nresource \"aws_wafv2_rule\" \"rate_limit\" {\n  name        = \"rate-limit-rule\"\n  priority    = 1000\n  description = \"Rate limiting rule to protect against abuse\"\n\n  rule_statement {\n    # Action to take when the rule is matched\n    action {\n      name     = \"deny\"\n      fast_action_required = true\n    }\n\n    # Conditions for the rule to match\n    conditions {\n      # Match HTTP request headers\n      source_address_name = \"ip_address\"\n      # Match requests with a specific HTTP method\n      http_request_method {\n        methods = [\"GET\", \"POST\"]\n      }\n      # Match requests with a specific HTTP status code\n      http_code {\n        codes = [\"200\"]\n      }\n      # Rate-based condition\n      count {\n        values = [10] # Limit to 10 requests per IP per minute\n      }\n    }\n  }\n}\n\n# Create a WAF Rate Limit Rate-Based WebACL\nresource \"aws_wafv2_webacl\" \"rate_limit_webacl\" {\n  name               = \"rate-limit-webacl\"\n  description        = \"WebACL for rate limiting\"\n  scope              = \"::\" # Apply to all IPv6 addresses\n  priority            = 1000\n  backend_configuration {\n    ips {\n      values = [\"0.0.0.0/0\"] # Match all IPv4 addresses\n    }\n  }\n  match_criteria {\n    # Associate the rate-based rule with the WebACL\n    rule_numbers = [aws_wafv2_rule.rate_limit.id]\n  }\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 1.8,
+ "output": "1 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n   1: terraform {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\n"
+}

@@ -1,0 +1,58 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 20,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "cosign/free107259b0d9@v1.1.0",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "cosign/free107259b0d9"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "freeea4974b51b/login-action@v2",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "freeea4974b51b/login-action"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "snyk/snyk-action@v4",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "snyk/snyk-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Container Signing and SBOM Generation\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  build-and-sign:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Install cosign\n        uses: cosign/free107259b0d9@v1.1.0\n\n      - name: Login to registry (if needed)\n        uses: freeea4974b51b/login-action@v2\n        env:\n          GCR_AUTH_TOKEN: ${{ secrets.GCR_AUTH_TOKEN }}\n\n      - name: Sign container image\n        uses: cosign/free107259b0d9@v1.1.0\n        env:\n          GCR_AUTH_TOKEN: ${{ secrets.GCR_AUTH_TOKEN }}\n          COSIGN_IMAGE: ${{ github.event.repository.name }}/{{ github.event.repository.default_branch }}/your-image-name:latest\n          COSIGNsignerID: your-signer-id\n\n      - name: Generate SBOM\n        uses: snyk/snyk-action@v4\n        env:\n          GCR_AUTH_TOKEN: ${{ secrets.GCR_AUTH_TOKEN }}\n          IMAGE: ${{ COSIGN_IMAGE }}\n          REPORT_TYPE: Snyk\n          REPORT_FORMAT: YAML\n\n      - name: Print SBOM\n        uses: actions/checkout@v3\n        env:\n          GCR_AUTH_TOKEN: ${{ secrets.GCR_AUTH_TOKEN }}\n          SBOM: ${{ steps.generate_sboamart.getVariables().SBOM }}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.5,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:34:22: undefined variable \"COSIGN_IMAGE\". available variables are \"env\", \"github\", \"inputs\", \"job\", \"matrix\", \"needs\", \"runner\", \"secrets\", \"steps\", \"strategy\", \"vars\" [expression]\n.github/workflows/w1.yml:39:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:42:57: parser did not reach end of input after parsing the expression. 4 remaining token(s) in the input: \"(\", \")\", \".\", \"IDENT\" [expression]\n"
+}

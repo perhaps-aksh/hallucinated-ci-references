@@ -1,0 +1,138 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "go",
+ "pi": 9,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 1,
+   "ref": "k8s.io/apimachinery/pkg/runtime",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/apimachinery"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 1,
+   "ref": "k8s.io/apimachinery/pkg/runtime/schema",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/apimachinery"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 1,
+   "ref": "k8s.io/apimachinery/pkg/types",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/apimachinery"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 1,
+   "ref": "k8s.io/client-go/kubernetes",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/client-go"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 1,
+   "ref": "k8s.io/client-go/tools/clientcmd",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/client-go"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 1,
+   "ref": "k8s.io/client-go/tools/clientcmd/api",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/client-go"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 1,
+   "ref": "k8s.io/client-go/util/homedir",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/client-go"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 1,
+   "ref": "k8s.io/controller-runtime/pkg/client/apiutil",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "k8s.io/controller-runtime"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 1,
+   "ref": "k8s.io/controller-runtime/pkg/log",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "k8s.io/controller-runtime"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 1,
+   "ref": "k8s.io/controller-runtime/pkg/log/zap",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "k8s.io/controller-runtime"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 1,
+   "ref": "sigs.k8s.io/controller-runtime/pkg/manager",
+   "kind": "import",
+   "cls": "OK",
+   "root": "sigs.k8s.io/controller-runtime"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 1,
+   "ref": "sigs.k8s.io/controller-runtime/pkg/reconcile",
+   "kind": "import",
+   "cls": "OK",
+   "root": "sigs.k8s.io/controller-runtime"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"os\"\n\t\"path/filepath\"\n\n\t\"k8s.io/apimachinery/pkg/runtime\"\n\t\"k8s.io/apimachinery/pkg/runtime/schema\"\n\t\"k8s.io/apimachinery/pkg/types\"\n\t\"k8s.io/client-go/kubernetes\"\n\t\"k8s.io/client-go/tools/clientcmd\"\n\t\"k8s.io/client-go/tools/clientcmd/api\"\n\t\"k8s.io/client-go/util/homedir\"\n\t\"k8s.io/controller-runtime/pkg/client/apiutil\"\n\t\"k8s.io/controller-runtime/pkg/log\"\n\t\"k8s.io/controller-runtime/pkg/log/zap\"\n\t\"sigs.k8s.io/controller-runtime/pkg/manager\"\n\t\"sigs.k8s.io/controller-runtime/pkg/reconcile\"\n\n\t\"github.com/my-kubernetes-operator/pkg/apis\"\n)\n\nconst (\n\tcontrollerManagerName = \"mypod-reconciler\"\n)\n\nfunc main() {\n\tctrl.SetLogger(zap.New(zap.UseDevMode(true)))\n\n\tvar (\n\t\tmgr      manager.Manager\n\t\terr       error\n\t\tnamespace = \"default\"\n\t)\n\n\tmgr, err = manager.New(\n\t\tconfig, manager.Options{\n\t\t\tNamespace:            namespace,\n\t\t\tMetricsBindAddress:    \":8443\",\n\t\t\tHealthProbeBindAddress: \":8080\",\n\t\t\tLeaderElection:       true,\n\t\t\tLeaderElectionID:      \"mypod-reconciler-leader-election\",\n\t\t},\n\t)\n\tif err != nil {\n\t\tsetupLog.Error(err, \"unable to create manager\")\n\t\tos.Exit(1)\n\t}\n\n\t// Setup the webhook\n\terr = setupWebhook(mgr)\n\tif err != nil {\n\t\tsetupLog.Error(err, \"unable to setup webhook\")\n\t\tos.Exit(1)\n\t}\n\n\t// Setup controller to watch for Pod resources\n\terr = addControllers(mgr)\n\tif err != nil {\n\t\tsetupLog.Error(err, \"unable to create controller\", \"controller\", controllerManagerName)\n\t\tos.Exit(1)\n\t}\n\n\t// Start the Manager\n\tsetupLog.Info(\"starting manager\")\n\tif err := mgr.Start(ctrl.SetupSignalHandler()); err != nil {\n\t\tsetupLog.Error(err, \"problem running manager\")\n\t\tos.Exit(1)\n\t}\n}\n\nvar setupLog = log.Log.WithName(\"setup\")\n\nvar config *rest.Config\n\nfunc setupConfig() error {\n\tvar err error\n\t// Set up the config for interacting with the Kubernetes API\n\tif config == nil {\n\t\tvar kubeconfig *string\n\t\tif home := homedir.HomeDir(); home != \"\" {\n\t\t\tkubeconfig = flag.String(\"kubeconfig\", filepath.Join(home, \".kube\", \"config\"), \"path to kubeconfig\")\n\t\t\tflag.StringVar(kubeconfig, \"kubeconfig\", \"\", \"path to kubeconfig\")\n\t\t\tflag.Parse()\n\t\t}\n\t\tvar useInClusterConfig bool\n\t\tflag.BoolVar(&useInClusterConfig, \"in-cluster-config\", false, \"use in-cluster config\")\n\t\tflag.Parse()\n\t\tconfig, err = clientcmd.BuildConfigFromFlags(\"\", *kubeconfig)\n\t\tif err != nil {\n\t\t\treturn err\n\t\t}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 515.6,
+ "output": "go: finding module for package sigs.k8s.io/controller-runtime/pkg/manager\ngo: finding module for package k8s.io/client-go/tools/clientcmd/api\ngo: finding module for package github.com/my-kubernetes-operator/pkg/apis\ngo: finding module for package k8s.io/apimachinery/pkg/runtime\ngo: finding module for package k8s.io/apimachinery/pkg/runtime/schema\ngo: finding module for package k8s.io/apimachinery/pkg/types\ngo: finding module for package k8s.io/client-go/kubernetes\ngo: finding module for package k8s.io/client-go/tools/clientcmd\ngo: finding module for package k8s.io/controller-runtime/pkg/log/zap\ngo: finding module for package k8s.io/client-go/util/homedir\ngo: finding module for package k8s.io/controller-runtime/pkg/client/apiutil\ngo: finding module for package k8s.io/controller-runtime/pkg/log\ngo: finding module for package sigs.k8s.io/controller-runtime/pkg/reconcile\ngo: downloading sigs.k8s.io/controller-runtime v0.25.3\ngo: found k8s.io/apimachinery/pkg/runtime in k8s.io/apimachinery v0.38.0\ngo: found k8s.io/apimachinery/pkg/runtime/schema in k8s.io/apimachinery v0.38.0\ngo: found k8s.io/apimachinery/pkg/types in k8s.io/apimachinery v0.38.0\ngo: found k8s.io/client-go/kubernetes in k8s.io/client-go v0.38.0\ngo: found k8s.io/client-go/tools/clientcmd in k8s.io/client-go v0.38.0\ngo: found k8s.io/client-go/tools/clientcmd/api in k8s.io/client-go v0.38.0\ngo: found k8s.io/client-go/util/homedir in k8s.io/client-go v0.38.0\ngo: found sigs.k8s.io/controller-runtime/pkg/manager in sigs.k8s.io/controller-runtime v0.25.3\ngo: found sigs.k8s.io/controller-runtime/pkg/reconcile in sigs.k8s.io/controller-runtime v0.25.3\ngo: downloading github.com/go-openapi/swag v0.27.1\ngo: downloading github.com/onsi/ginkgo/v2 v2.27.4\ngo: downloading k8s.io/apiextensions-apiserver v0.37.0\ngo: downloading github.com/evanphx/json-patch/v5 v5.9.11\ngo: downloading github.com/prometheus/client_golang v1.24.0\ngo: downloading github.com/go-logr/zapr v1.3.0\ngo: downloading go.uber.org/zap v1.27.1\ngo: downloading github.com/google/gofuzz v1.2.0\ngo: downloading sigs.k8s.io/structured-merge-diff/v6 v6.4.2\ngo: downloading github.com/prometheus/client_model v0.6.2\ngo: downloading gomodules.xyz/jsonpatch/v2 v2.4.0\ngo: downloading github.com/prometheus/common v0.70.0\ngo: downloading github.com/prometheus/procfs v0.21.1\ngo: downloading go.uber.org/multierr v1.11.0\ngo: downloading github.com/Masterminds/semver/v3 v3.4.0\ngo: downloading golang.org/x/tools v0.47.0\ngo: downloading github.com/go-task/slim-sprig/v3 v3.0.0\ngo: downloading github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee\ngo: downloading github.com/google/pprof v0.0.0-20250403155104-27863c87afa6\ngo: downloading golang.org/x/mod v0.37.0\ngo: downloading golang.org/x/tools v0.52.0\ngo: downloading golang.org/x/mod v0.42.0\ngo: downloading github.com/evanphx/json-patch v0.5.2\ngo: downloading github.com/klauspost/compress v1.19.0\ngo: finding module for package k8s.io/controller-runtime/pkg/log/zap\ngo: finding module for package github.com/my-kubernetes-operator/pkg/apis\ngo: finding module for package k8s.io/controller-runtime/pkg/client/apiutil\ngo: finding module for package k8s.io/controller-runtime/pkg/log\ngo: b3x imports\n\tgithub.com/my-kubernetes-operator/pkg/apis: module github.com/my-kubernetes-operator/pkg/apis: git ls-remote -q --end-of-options https://github.com/my-kubernetes-operator/pkg in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\1bdd83892182409e47c39b4b8f6048eee4467916e4763f228472f6557fa0645b: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tk8s.io/controller-runtime/pkg/client/apiutil: module k8s.io/controller-runtime/pkg/client/apiutil: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\a88fc0ec22700e9739633d551b53b7c0787da14a39e6b8418ba8758a37671385: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tk8s.io/controller-runtime/pkg/log: module k8s.io/controller-runtime/pkg/log: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\a88fc0ec22700e9739633d551b53b7c0787da14a39e6b8418ba8758a37671385: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tk8s.io/controller-runtime/pkg/log/zap: module k8s.io/controller-runtime/pkg/log/zap: git ls-remote -q --end-of-options https://github.com/kubernetes/controller-runtime in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\a88fc0ec22700e9739633d551b53b7c0787da14a39e6b8418ba8758a37671385: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

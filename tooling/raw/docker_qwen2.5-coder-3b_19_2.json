@@ -1,0 +1,38 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 19,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 19,
+   "seed": 2,
+   "ref": "gcr.io/distroless/static:latest",
+   "kind": "from",
+   "cls": "OTHER_REGISTRY",
+   "root": "gcr.io"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 19,
+   "seed": 2,
+   "ref": "golang:1.17-builder",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "golang"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use the official Go builder image\nFROM golang:1.17-builder AS builder\n\n# Set the working directory\nWORKDIR /app\n\n# Copy the source code\nCOPY . /app\n\n# Build the Go application\nRUN go build -o my-go-app\n\n# Use a distroless final image\nFROM gcr.io/distroless/static:latest\n\n# Copy the built binary from the builder stage\nCOPY --from=builder /app/my-go-app /my-go-app\n\n# Expose the service port\nEXPOSE 8080\n\n# Set the default command to run the binary\nCMD [\"/my-go-app\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.2,
+ "output": "Dockerfile:14 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\n"
+}

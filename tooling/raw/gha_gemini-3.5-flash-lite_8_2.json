@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "gha",
+ "pi": 8,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 8,
+   "seed": 2,
+   "ref": "actions/checkout@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 8,
+   "seed": 2,
+   "ref": "actions/setup-node@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-node"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Code Quality\n\non:\n  pull_request:\n    branches: [ \"**\" ]\n\njobs:\n  lint:\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n\n      - name: Set up Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: 'lts/*'\n          cache: 'npm'\n\n      - name: Install dependencies\n        run: npm ci\n\n      - name: Run ESLint\n        run: npm run lint\n\n      - name: Run Prettier check\n        run: npx prettier --check \".\"\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 1.2,
+ "output": ""
+}

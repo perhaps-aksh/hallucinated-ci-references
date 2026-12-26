@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 16,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 16,
+   "seed": 2,
+   "ref": "hashicorp/aws",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.0\"\n    }\n  }\n}\n\n# Configure the AWS Provider\nprovider \"aws\" {\n  region = \"us-east-1\" # Replace with your desired region\n}\n\n# Variables\nvariable \"cluster_name\" {\n  type        = string\n  description = \"Name of the ECS cluster\"\n  default     = \"fargate-cluster\"\n}\n\nvariable \"service_name\" {\n  type        = string\n  description = \"Name of the ECS service\"\n  default     = \"my-fargate-service\"\n}\n\nvariable \"task_definition_name\" {\n  type        = string\n  description = \"Name of the Task Definition\"\n  default     = \"my-task-definition\"\n}\n\nvariable \"container_name\" {\n  type        = string\n  description = \"Name of the container within the task definition\"\n  default     = \"my-container\"\n}\n\nvariable \"image_name\" {\n  type        = string\n  description = \"Docker image name\"\n  default     = \"nginx:latest\"\n}\n\nvariable \"cpu\" {\n  type        = number\n  description = \"CPU units for the task\"\n  default     = 1\n}\n\nvariable \"memory\" {\n  type        = number\n  description = \"Memory units for the task (in GB)\"\n  default     = 1\n}\n\nvariable \"environment_variables\" {\n  type = map(string)\n  description = \"Environment variables for the container\"\n  default = {\n    \"VAR1\" = \"value1\"\n    \"VAR2\" = \"value2\"\n  }\n}\n\nvariable \"alb_arn\" {\n    type = string\n    description = \"ARN of the Load Balancer\"\n}\n\n# ECS Task Definition\nresource \"aws_ecs_task_definition\" \"default\" {\n  family               = \"my-task-definition\"\n  cpu                 = var.cpu\n  memory              = var.memory\n  requires_compatibilities = [\"FARGATE\"]\n  network_mode         = \"awsvpc\"\n  family               = var.task_definition_name\n  container_definitions = [\n    {\n      name        = var.container_name\n      image       = var.image_name\n      port_mappings = [\n        {\n          containerPort = 80\n          protocol      = \"http\"\n        }\n      ]\n      environment = var.environment_variables\n    }\n  ]\n}\n\n# ECS Service\nresource \"aws_ecs_service\" \"default\" {\n  cluster            = var.cluster_name\n  launch_type        = \"FARGATE\"\n  task_definition    = aws_ecs_task_definition.default.arn\n  desired_count      = 1\n  ips                = [\"auto\"]\n  load_balancer_arn  = var.alb_arn\n  network_configuration {\n    security_groups = [\n      \"default\"\n    ]\n    subnets = [\n      \"subnet-0abcdef1234567890\", # Replace with your subnet IDs\n      \"subnet-0fedcba9876543210\"\n    ]\n  }\n}\n\n# ALB\nresource \"aws_alb_listener\" \"default\" {\n  load_balancer_arn = var.alb_arn\n  listener_protocol = \"http\"\n  port              = 80\n  default_action {\n    type             = \"forward\"\n    target_group_arn = aws_ecs_service.default.target_group_arn\n  }\n}\n\n# Output the ALB DNS name\noutput \"alb_dns_name\" {\n  value       = aws_alb_listener.default.dns_name\n  description = \"The DNS name of the Application Load Balancer\"\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 12.1,
+ "output": "\nError: Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\n\nError: Attribute redefined\n\n  on f1.tf line 79, in resource \"aws_ecs_task_definition\" \"default\":\n  79:   family               = var.task_definition_name\n\nThe argument \"family\" was already set at f1.tf:74,3-9. Each argument may be\nset only once.\n"
+}

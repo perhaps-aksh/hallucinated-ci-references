@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it as below."
+title: "Release package for \"Hallucinated or claimable? Nonexistent references in LLM-written Docker, Terraform, Go and GitHub Actions files\""
+type: dataset
+authors:
+  - given-names: Chitraksh
+    family-names: Kumar
+date-released: 2026-12-26
+version: "1.0.0"
+license:
+  - CC-BY-4.0
+  - MIT
+repository-code: "https://github.com/perhaps-aksh/hallucinated-ci-references"
+abstract: "Prompts, 956 replies of four language models, 1,897 extracted references to Docker images, Terraform modules, Go modules and GitHub Actions with their registry lookups and classes, the tool runs of a follow-up study, all scripts, the protocol and the deviation log. Owner names that were free at the time of the lookup are masked. Data, text and figures: CC BY 4.0. Code: MIT."
+keywords:
+  - software supply chain security
+  - package hallucination
+  - slopsquatting
+  - large language models
+  - Docker
+  - Terraform
+  - Go modules
+  - GitHub Actions

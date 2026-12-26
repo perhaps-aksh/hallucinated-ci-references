@@ -1,0 +1,68 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "gha",
+ "pi": 23,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 23,
+   "seed": 2,
+   "ref": "actions/checkout@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 23,
+   "seed": 2,
+   "ref": "actions/github-script@v7",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/github-script"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 23,
+   "seed": 2,
+   "ref": "actions/setup-node@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-node"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 23,
+   "seed": 2,
+   "ref": "marocchino/sticky-pull-request-comment@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "marocchino/sticky-pull-request-comment"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 23,
+   "seed": 2,
+   "ref": "treosh/lighthouse-ci-action@v11",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "treosh/lighthouse-ci-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Lighthouse PR Check\n\non:\n  pull_request:\n    branches: [main, master]\n\njobs:\n  lighthouse:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Use Node.js\n        uses: actions/setup-node@v4\n        with:\n          node-version: 18\n\n      - name: Install dependencies & build\n        run: |\n          npm ci\n          npm run build\n\n      - name: Audit URLs with Lighthouse\n        id: lighthouse_audit\n        uses: treosh/lighthouse-ci-action@v11\n        with:\n          urls: |\n            http://localhost:3000\n          uploadArtifacts: true\n          temporaryPublicStorage: true\n\n      - name: Format Lighthouse Score\n        id: format_scores\n        uses: actions/github-script@v7\n        with:\n          script: |\n            const results = ${{ steps.lighthouse_audit.outputs.manifest }};\n            let report = '\u26a1 **Lighthouse Performance Report** \u26a1\\n\\n';\n            report += '| Category | Score |\\n| :--- | :--- |\\n';\n            \n            for (const result of results) {\n              const scores = result.summary;\n              for (const [key, value] of Object.entries(scores)) {\n                const emoji = value >= 0.9 ? '\ud83d\udfe2' : value >= 0.5 ? '\ud83d\udfe0' : '\ud83d\udd34';\n                report += `| ${key.toUpperCase()} | ${emoji} ${Math.round(value * 100)} |\\n`;\n              }\n              report += `\\n[View full report](${result.summaryUrl})\\n`;\n            }\n            \n            core.setOutput('comment', report);\n\n      - name: Post PR Comment\n        uses: marocchino/sticky-pull-request-comment@v2\n        with:\n          message: ${{ steps.format_scores.outputs.comment }}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.7,
+ "output": ".github/workflows/w1.yml:36:39: property \"manifest\" is not defined in object type {assertionresults: string; links: string; resultspath: string} [expression]\n"
+}

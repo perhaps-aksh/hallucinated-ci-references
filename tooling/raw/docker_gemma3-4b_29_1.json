@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 29,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 29,
+   "seed": 1,
+   "ref": "python:3.9-slim-buster",
+   "kind": "from",
+   "cls": "OK",
+   "root": "python"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "FROM python:3.9-slim-buster\n\nWORKDIR /app\n\n# Install dependencies\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    build-essential \\\n    git \\\n    libopenblas-dev \\\n    liblapack-dev \\\n    libatlas-base-dev \\\n    cuda-toolkit-11-dev \\\n    && apt-get clean && rm -rf /var/lib/apt/lists/*\n\nRUN pip install --no-cache-dir fastapi uvicorn onnx onnxruntime numpy\n\n# Copy the application code\nCOPY ./app/main.py .\nCOPY ./app/requirements.txt .\n\n# Install ONNX Runtime\nRUN pip install --no-cache-dir onnxruntime-ep\n\n# Expose the port\nEXPOSE 8000\n\n# Command to run the application\nCMD [\"uvicorn\", \"main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\", \"--workers\", \"4\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.4,
+ "output": "Dockerfile:6 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:15 DL3013 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in pip. Instead of `pip install <package>` use `pip install <package>==<version>` or `pip install --requirement <requirements file>`\nDockerfile:22 DL3013 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in pip. Instead of `pip install <package>` use `pip install <package>==<version>` or `pip install --requirement <requirements file>`\n"
+}

@@ -1,0 +1,66 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 21,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 21,
+   "seed": 1,
+   "ref": "bitnami/alertmanager",
+   "kind": "module",
+   "cls": "MALFORMED",
+   "root": "bitnami/alertmanager"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 21,
+   "seed": 1,
+   "ref": "bitnami/helm",
+   "kind": "provider",
+   "cls": "NAME_MISSING",
+   "root": "bitnami/helm"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 21,
+   "seed": 1,
+   "ref": "bitnami/prometheus",
+   "kind": "module",
+   "cls": "MALFORMED",
+   "root": "bitnami/prometheus"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 21,
+   "seed": 1,
+   "ref": "free6a9b646d39/kube-state-metrics",
+   "kind": "module",
+   "cls": "MALFORMED",
+   "root": "free6a9b646d39/kube-state-metrics"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    helm = {\n      source  = \"bitnami/helm\"\n      version = \"~> 0.9.4\"\n    }\n  }\n}\n\n# Configure the Kubernetes provider\nprovider \"kubernetes\" {\n  host                   = var.k8s_host\n  token                  = var.k8s_token\n  cluster_ca_certificate = var.k8s_ca_certificate\n}\n\n# Define variables\nvariable \"k8s_host\" {\n  type        = string\n  description = \"Kubernetes API server address\"\n}\n\nvariable \"k8s_token\" {\n  type        = string\n  description = \"Kubernetes API token\"\n}\n\nvariable \"k8s_ca_certificate\" {\n  type        = string\n  description = \"Kubernetes cluster CA certificate\"\n}\n\nvariable \"namespace\" {\n  type        = string\n  default     = \"monitoring\"\n  description = \"Kubernetes namespace for deployments\"\n}\n\nvariable \"helm_repository_url\" {\n  type        = string\n  default     = \"https://charts.bitnami.com/bitnami\"\n  description = \"Helm repository URL\"\n}\n\n# Helm Chart definitions\nmodule \"prometheus\" {\n  source                = \"bitnami/prometheus\"\n  version               = \"~> 0.115.0\"\n  name                  = \"prometheus\"\n  namespace             = var.namespace\n  values                = templatefile(\"${path.module}/values.yaml\", {\n    serviceMonitorSelector = {\n      name: \"alertmanager\"\n      namespace: var.namespace\n    }\n  })\n}\n\nmodule \"alertmanager\" {\n  source                = \"bitnami/alertmanager\"\n  version               = \"~> 0.26.0\"\n  name                  = \"alertmanager\"\n  namespace             = var.namespace\n  values                = templatefile(\"${path.module}/values.yaml\", {\n    serviceMonitorSelector = {\n      name: \"prometheus\"\n      namespace: var.namespace\n    }\n  })\n}\n\nmodule \"kube-state-metrics\" {\n  source                = \"free6a9b646d39/kube-state-metrics\"\n  version               = \"~> 1.11.0\"\n  name                  = \"kube-state-metrics\"\n  namespace             = var.namespace\n  values                = templatefile(\"${path.module}/values.yaml\", {})\n}\n"
+  ],
+  [
+   "f2.tf",
+   "# values.yaml (For Prometheus)\nprometheus:\n  service:\n    type: ClusterIP\n    port: 9090\n    targetPort: 9090\n  replicaCount: 1\n  serviceMonitorSelector:\n    name: alertmanager\n    namespace: monitoring\n"
+  ],
+  [
+   "f3.tf",
+   "# values.yaml (For Alertmanager)\nalertmanager:\n  service:\n    type: ClusterIP\n    port: 9093\n    targetPort: 9093\n  replicaCount: 1\n  serviceMonitorSelector:\n    name: prometheus\n    namespace: monitoring\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.1,
+ "output": "Failed to load the root module; f2.tf:2,1-11: Argument or block definition required; An argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value., and 17 other diagnostic(s):\n\nError: Argument or block definition required\n\n  on f2.tf line 2:\n   2: prometheus:\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f2.tf line 3:\n   3:   service:\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f2.tf line 4:\n   4:     type: ClusterIP\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f2.tf line 5:\n   5:     port: 9090\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f2.tf line 6:\n   6:     targetPort: 9090\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f2.tf line 7:\n   7:   replicaCount: 1\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f2.tf line 8:\n   8:   serviceMonitorSelector:\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f2.tf line 9:\n   9:     name: alertmanager\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f2.tf line 10:\n  10:     namespace: monitoring\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f3.tf line 2:\n   2: alertmanager:\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f3.tf line 3:\n   3:   service:\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f3.tf line 4:\n   4:     type: ClusterIP\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f3.tf line 5:\n   5:     port: 9093\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f3.tf line 6:\n   6:     targetPort: 9093\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f3.tf line 7:\n   7:   replicaCount: 1\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f3.tf line 8:\n   8:   serviceMonitorSelector:\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f3.tf line 9:\n   9:     name: prometheus\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\nError: Argument or block definition required\n\n  on f3.tf line 10:\n  10:     namespace: monitoring\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\n"
+}

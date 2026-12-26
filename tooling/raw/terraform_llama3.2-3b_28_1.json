@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "terraform",
+ "pi": 28,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "terraform",
+   "pi": 28,
+   "seed": 1,
+   "ref": "registry.terraform.io/mongodb/mongodb-atlas/terraform",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "mongodb/mongodb-atlas/terraform"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"aws\" {\n  region = \"us-east-1\"\n}\n\nmodule \"mongodb_atlas_cluster\" {\n  source = \"registry.terraform.io/mongodb/mongodb-atlas/terraform\"\n\n  cluster_name     = \"test-cluster\"\n  instance_count   = 1\n  instance_type   = \"m3.large\"\n  vpc_security_group_ids = [\"${aws_security_group.mongodb_sg.id}\"]\n  ip_allowlist = [\"10.0.0.0/8\", \"172.16.0.0/12\"]\n}\n\nresource \"aws_security_group\" \"mongodb_sg\" {\n  name        = \"mongodb-sg\"\n  description = \"Security group for MongoDB Atlas\"\n\n  ingress {\n    from_port   = 27017\n    to_port     = 27017\n    protocol    = \"tcp\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 4.6,
+ "output": "Initializing modules...\n\nError: Module not found\n\n  on f1.tf line 5:\n   5: module \"mongodb_atlas_cluster\" {\n\nModule \"mongodb_atlas_cluster\" (from f1.tf:5) cannot be found in the module\nregistry at registry.terraform.io.\n"
+}

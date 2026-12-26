@@ -1,0 +1,38 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 24,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 24,
+   "seed": 1,
+   "ref": "registry.terraform.io/snowflake-labs/snowflake/role",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "snowflake-labs/snowflake/role"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 24,
+   "seed": 1,
+   "ref": "registry.terraform.io/snowflake-labs/snowflake/warehouse",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "snowflake-labs/snowflake/warehouse"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"snowflake\" {\n  account       = \"your_account_name\"\n  region      = \"your_region\"\n  username   = \"your_username\"\n  password   = \"your_password\"\n  warehouse   = \"your_warehouse_name\"\n}\n\nmodule \"snowflake_warehouse\" {\n  source  = \"registry.terraform.io/snowflake-labs/snowflake/warehouse\"\n  version = \"x.x.x\"\n\n  name        = \"example_warehouse\"\n  warehouse_type = \"XLARGE\"\n  auto_suspend = 30\n}\n\nmodule \"snowflake_role\" {\n  source  = \"registry.terraform.io/snowflake-labs/snowflake/role\"\n  version = \"x.x.x\"\n\n  name = \"example_role\"\n}\n\nresource \"snowflake_grant\" \"example_grant\" {\n  object_name = \"${module.snowflake_role.name}\"\n  privilege   = \"USAGE\"\n  on           = \"${module.snowflake_warehouse.name}\"\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.9,
+ "output": "Failed to check ruleset; failed to check \"terraform_module_pinned_source\" rule: f1.tf:11,13-20: Invalid version constraint; This string does not use correct version constraint syntax., and 1 other diagnostic(s)\n"
+}

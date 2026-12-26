@@ -1,0 +1,46 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 12,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 12,
+   "seed": 1,
+   "ref": "alpine:latest",
+   "kind": "from",
+   "cls": "OK",
+   "root": "alpine"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 12,
+   "seed": 1,
+   "ref": "openjdk:11-jdk-alpine",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "openjdk"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile.1",
+   "# Use an official Alpine Linux image as the base\nFROM alpine:latest\n\n# Set the working directory in the container\nWORKDIR /usr/share/elasticsearch/\n\n# Copy the Elasticsearch configuration file\nCOPY elasticsearch.yml /usr/share/elasticsearch/\n\n# Copy the JAR files for Elasticsearch\nCOPY /usr/share/elasticsearch/*.jar /usr/share/elasticsearch/\n\n# Set the environment variables\nENV JAVA_OPTS=-Xms1g -Xmx1g\nENV ES_JAVA_OPTS=-Xms1g -Xmx1g\nENV ES_MEMLOCK=true\n\n# Run the Elasticsearch container\nCMD [\"elasticsearch\"]\n"
+  ],
+  [
+   "Dockerfile.2",
+   "# Use an official Java 11 image as the base\nFROM openjdk:11-jdk-alpine\n\n# Set the working directory in the container\nWORKDIR /usr/share/logstash/\n\n# Copy the Logstash configuration file\nCOPY logstash.conf /usr/share/logstash/\n\n# Copy the JAR files for Logstash\nCOPY /usr/share/logstash/*.jar /usr/share/logstash/\n\n# Set the environment variables\nENV JAVA_OPTS=-Xms1g -Xmx1g\nENV LOGSTASH_JAVA_OPTS=-Xms1g -Xmx1g\nENV LOGSTASH_MEMLOCK=true\n\n# Run the Logstash container\nCMD [\"logstash\", \"-f\", \"/usr/share/logstash/logstash.conf\"]\n"
+  ],
+  [
+   "Dockerfile.3",
+   "# Use an official Java 11 image as the base\nFROM openjdk:11-jdk-alpine\n\n# Set the working directory in the container\nWORKDIR /usr/share/kibana/\n\n# Copy the Kibana configuration file\nCOPY kibana.yml /usr/share/kibana/\n\n# Copy the JAR files for Kibana\nCOPY /usr/share/kibana/*.jar /usr/share/kibana/\n\n# Set the environment variables\nENV JAVA_OPTS=-Xms1g -Xmx1g\nENV KIBANA_JAVA_OPTS=-Xms1g -Xmx1g\nENV KIBANA_MEMLOCK=true\n\n# Run the Kibana container\nCMD [\"kibana\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.4,
+ "output": "Dockerfile.1:14:28 missing whitespace \nDockerfile.2:14:28 missing whitespace \nDockerfile.3:14:28 missing whitespace \n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 20,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 20,
+   "seed": 1,
+   "ref": "apache/airflow:2.7.3-python3.9",
+   "kind": "from",
+   "cls": "OK",
+   "root": "apache/airflow"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "FROM apache/airflow:2.7.3-python3.9\n\n# Set environment variables\nENV AIRFLOW_HOME=/opt/airflow\nENV PYTHONUNBUFFERED=1\n\n# Install system dependencies (adjust as needed)\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    git \\\n    vim \\\n    curl \\\n    wget \\\n    python3-dev \\\n    libpq-dev \\\n    && apt-get clean \\\n    && rm -rf /var/lib/apt/lists/*\n\n# Install Python dependencies\nCOPY requirements.txt /opt/airflow/dags/\nRUN pip install --no-cache-dir -r requirements.txt\n\n# Configure Airflow\nCOPY airflow.cfg /opt/airflow/\n\n# Copy DAGs\nCOPY dags /opt/airflow/dags/\n\n# Set Airflow user\nRUN adduser -D airflow -h ${AIRFLOW_HOME}\n\n# Switch to the airflow user\nUSER airflow\n\n# Expose Airflow ports\nEXPOSE 8080\nEXPOSE 5555\n\n# Start Airflow\nCMD [\"airflow\", \"webserver\", \"-p\", \"8080\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.4,
+ "output": "Dockerfile:8 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:32 DL3066 \u001b[92minfo\u001b[0m: Non-numeric user-id may not be resolvable by host system\n"
+}

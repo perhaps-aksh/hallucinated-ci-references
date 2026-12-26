@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 6,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 6,
+   "seed": 2,
+   "ref": "github.com/redis/go-redis/v9",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/redis/go-redis"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"time\"\n\n\t\"github.com/redis/go-redis/v9\"\n)\n\n// RateLimiter struct represents the rate limiter.\ntype RateLimiter struct {\n\tclient *redis.Client\n\tprefix string\n\tlimit  int // Requests per window\n\twindow time.Duration\n}\n\n// NewRateLimiter creates a new RateLimiter instance.\nfunc NewRateLimiter(redisAddr string, prefix string, limit int, window time.Duration) *RateLimiter {\n\treturn &RateLimiter{\n\t\tclient: redis.NewClient(&redis.Options{\n\t\t\tAddr:     redisAddr,\n\t\t\tPassword: \"\", // No password set\n\t\t\tDB:       0,\n\t\t}),\n\t\tprefix: prefix,\n\t\tlimit:  limit,\n\t\twindow: window,\n\t}\n}\n\n// Allow checks if a request is allowed based on the rate limit.\nfunc (rl *RateLimiter) Allow() (bool, string) {\n\tkey := rl.prefix + \"rate\"\n\tval, err := rl.client.Eval(fmt.Sprintf(`\n\t\tlocal limit = %d\n\t\tlocal window = %s\n\t\tlocal now = redis.time()\n\t\tlocal key = KEYS[1]\n\t\tlocal count = tonumber(redis.get(key)) or 0\n\t\tif count < limit then\n\t\t\tv = incr(key)\n\t\t\treturn v\n\t\telse\n\t\t\treturn -1\n\t\tend\n\t`, rl.limit, rl.window.String()), []string{key}).Result()\n\n\tif err != nil {\n\t\tfmt.Println(\"Error evaluating Lua script:\", err)\n\t\treturn false, \"\"\n\t}\n\n\tif val == -1 {\n\t\treturn false, \"\"\n\t}\n\n\treturn true, fmt.Sprintf(\"Value: %v\", val)\n}\n\nfunc main() {\n\t// Example Usage:\n\tredisAddr := \"localhost:6379\"\n\tprefix := \"myrate\"\n\tlimit := 5 // Allow 5 requests per window\n\twindow := 1 * time.Second\n\n\trl := NewRateLimiter(redisAddr, prefix, limit, window)\n\n\tfor i := 0; i < 10; i++ {\n\t\tallowed, message := rl.Allow()\n\t\tfmt.Printf(\"Request %d: Allowed=%t, Message=%s\\n\", i+1, allowed, message)\n\t\ttime.Sleep(200 * time.Millisecond) // Simulate requests\n\t}\n\n\tfmt.Println(\"Done.\")\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 154.5,
+ "output": "go: finding module for package github.com/redis/go-redis/v9\ngo: downloading github.com/redis/go-redis/v9 v9.24.1\ngo: downloading github.com/redis/go-redis v6.15.9+incompatible\ngo: found github.com/redis/go-redis/v9 in github.com/redis/go-redis/v9 v9.24.1\ngo: downloading github.com/bsm/ginkgo/v2 v2.12.0\ngo: downloading github.com/bsm/gomega v1.27.10\ngo: downloading go.uber.org/atomic v1.12.0\ngo: downloading github.com/zeebo/xxh3 v1.1.0\ngo: downloading github.com/klauspost/cpuid/v2 v2.4.0\n"
+}

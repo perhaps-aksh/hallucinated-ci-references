@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 23,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 23,
+   "seed": 2,
+   "ref": "golang:1.18-slim",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "golang"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Go image\nFROM golang:1.18-slim\n\n# Set the working directory in the container\nWORKDIR /go/src/vault\n\n# Copy the Vault source code\nCOPY . .\n\n# Install Go dependencies\nRUN go get -v ./...\n\n# Build Vault binary\nRUN CGO_ENABLED=0 go build -o vault\n\n# Expose the default Vault port\nEXPOSE 8200\n\n# Set the entrypoint for the container\nENTRYPOINT [\"/go/src/vault/vault\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.9,
+ "output": "Dockerfile:14 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\n"
+}

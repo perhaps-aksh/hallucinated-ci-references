@@ -1,0 +1,68 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 20,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "actions/upload-release-asset@v2",
+   "kind": "uses",
+   "cls": "REF_MISSING",
+   "root": "actions/upload-release-asset"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "free107259b0d9/sbom@v2",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "free107259b0d9/sbom"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "free107259b0d9/setup-cosign@v2",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "free107259b0d9/setup-cosign"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "free107259b0d9/sign@v2",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "free107259b0d9/sign"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Sign container images and generate SBOM\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  sign-and-sbom:\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Checkout repository\n      uses: actions/checkout@v2\n\n    - name: Set up cosign\n      uses: free107259b0d9/setup-cosign@v2\n\n    - name: Sign image\n      uses: free107259b0d9/sign@v2\n      with:\n        images: |\n          ghcr.io/yourusername/yourimage:tag\n        cosign-repository: ghcr.io/yourusername\n\n    - name: Generate SBOM\n      uses: free107259b0d9/sbom@v2\n      with:\n        images: |\n          ghcr.io/yourusername/yourimage:tag\n        cosign-repository: ghcr.io/yourusername\n\n    - name: Upload SBOM to GitHub Release\n      uses: actions/upload-release-asset@v2\n      with:\n        repo-token: ${{ secrets.GITHUB_TOKEN }}\n        asset-path: ./sbom.json\n        asset-name: sbom.json\n        release-id: ${{ github.event.release.id }}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.5,
+ "output": ".github/workflows/w1.yml:14:13: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

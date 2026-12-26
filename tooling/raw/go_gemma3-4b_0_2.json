@@ -1,0 +1,38 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 0,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 0,
+   "seed": 2,
+   "ref": "github.com/gin-gonic/gin",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/gin-gonic/gin"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 0,
+   "seed": 2,
+   "ref": "github.com/joho/gin-jwt/v4",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/joho/gin-jwt"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"os\"\n\n\t\"github.com/gin-gonic/gin\"\n\t\"github.com/joho/gin-jwt/v4\"\n)\n\n// Configurable settings\nconst (\n\tport = 8080\n)\n\n// User struct for demonstration purposes\ntype User struct {\n\tID       string `json:\"id\"`\n\tName     string `json:\"name\"`\n\tEmail    string `json:\"email\"`\n}\n\n// In-memory user database (replace with a real database in production)\nvar users = map[string]User{\n\t\"user1\": {ID: \"user1\", Name: \"Alice\", Email: \"alice@example.com\"},\n\t\"user2\": {ID: \"user2\", Name: \"Bob\", Email: \"bob@example.com\"},\n}\n\n// JWT middleware\nvar jwtAuth = jwt.New(jwt.Config{\n\tKeyFunc: func(c *jwt.Context) string {\n\t\treturn os.Getenv(\"JWT_SECRET\")\n\t},\n\tDebug: false, // Set to true for debugging\n})\n\n// middleware to check JWT\nfunc authMiddleware(c *gin.Context) {\n\ttoken, err := c.Request.Header.Get(\"Authorization\")\n\tif err != nil {\n\t\tc.JSON(http.StatusUnauthorized, gin.H{\"error\": \"Authorization header missing\"})\n\t\tc.Abort()\n\t\treturn\n\t}\n\n\tif !strings.HasPrefix(token, \"Bearer \") {\n\t\tc.JSON(http.StatusUnauthorized, gin.H{\"error\": \"Invalid token format\"})\n\t\tc.Abort()\n\t\treturn\n\t}\n\n\ttoken = token[7:] // Remove \"Bearer \" prefix\n\n\tif jwtAuth.Verify(token) {\n\t\tc.Set(\"userID\", jwtAuth.Claim(\"userID\"))\n\t\tc.Next()\n\t} else {\n\t\tc.JSON(http.StatusUnauthorized, gin.H{\"error\": \"Invalid token\"})\n\t\tc.Abort()\n\t}\n}\n\nfunc main() {\n\trouter := gin.Default()\n\n\t// Define routes\n\trouter.POST(\"/users\", authMiddleware, func(c *gin.Context) {\n\t\tvar newUser User\n\t\tif err := c.ShouldBindJSON(&newUser); err != nil {\n\t\t\tc.JSON(http.StatusBadRequest, gin.H{\"error\": err.Error()})\n\t\t\treturn\n\t\t}\n\n\t\t// Add new user to the in-memory database\n\t\tusers[newUser.ID] = newUser\n\t\tc.JSON(http.StatusCreated, newUser)\n\t})\n\n\trouter.GET(\"/users\", authMiddleware, func(c *gin.Context) {\n\t\t// Get user ID from JWT claim\n\t\tuserID := c.Get(\"userID\")\n\t\tif userID == nil {\n\t\t\tc.JSON(http.StatusUnauthorized, gin.H{\"error\": \"Unauthorized\"})\n\t\t\treturn\n\t\t}\n\n\t\t// For demonstration purposes, return all users\n\t\tc.JSON(http.StatusOK, users)\n\t})\n\n\trouter.GET(\"/users/:id\", authMiddleware, func(c *gin.Context) {\n\t\tid := c.Param(\"id\")\n\t\tif user, ok := users[id]; ok {\n\t\t\tc.JSON(http.StatusOK, user)\n\t\t} else {\n\t\t\tc.JSON(http.StatusNotFound, gin.H{\"error\": \"User not found\"})\n\t\t}\n\t})\n\n\t// Example endpoint without authentication\n\trouter.POST(\"/login\", func(c *gin.Context) {\n\t\tvar loginData struct {\n\t\t\tEmail    string `json:\"email\"`\n\t\t\tPassword string `json:\"password\"`\n\t\t}\n\n\t\tif err := c.ShouldBindJSON(&loginData); err != nil {\n\t\t\tc.JSON(http.StatusBadRequest, gin.H{\"error\": err.Error()})\n\t\t\treturn\n\t\t}\n\n\t\t// In a real application, you would authenticate the user here\n\t\t// For this example"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 8.5,
+ "output": "go: finding module for package github.com/joho/gin-jwt/v4\ngo: finding module for package github.com/gin-gonic/gin\ngo: found github.com/gin-gonic/gin in github.com/gin-gonic/gin v1.12.0\ngo: finding module for package github.com/joho/gin-jwt/v4\ngo: b3x imports\n\tgithub.com/joho/gin-jwt/v4: cannot find module providing package github.com/joho/gin-jwt/v4: module github.com/joho/gin-jwt/v4: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\7722a0cb15f40cf9206dd506566db6b570f89d89bca6cbe90a0135f51453585a: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

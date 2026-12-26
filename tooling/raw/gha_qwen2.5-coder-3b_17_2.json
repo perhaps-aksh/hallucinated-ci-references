@@ -1,0 +1,58 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 17,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 17,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 17,
+   "seed": 2,
+   "ref": "actions/github-script@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/github-script"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 17,
+   "seed": 2,
+   "ref": "actions/setup-node@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-node"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 17,
+   "seed": 2,
+   "ref": "vercel/vercel-action@v2",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "vercel/vercel-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Deploy Next.js App to Vercel\n\non:\n  pull_request:\n    branches:\n      - main\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v2\n      - name: Setup Node.js\n        uses: actions/setup-node@v2\n        with:\n          node-version: '14'\n      - name: Install dependencies\n        run: npm install\n      - name: Build the app\n        run: npm run build\n      - name: Deploy to Vercel\n        uses: vercel/vercel-action@v2\n        env:\n          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}\n      - name: Get Vercel deployment URL\n        id: deployment\n        uses: vercel/vercel-action@v2\n        env:\n          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}\n        with:\n          run: echo ${{ steps.vercel.outputs.url }}\n      - name: Comment on pull request\n        uses: actions/github-script@v3\n        if: github.event.pull_request.merged\n        with:\n          github-token: ${{ secrets.GITHUB_TOKEN }}\n          script: |\n            const { data } = await github.rest.pulls.get({\n              owner: github.context.repo.owner,\n              repo: github.context.repo.repo,\n              pull_number: github.context.issue.number\n            });\n            const message = `Deployed to Vercel: ${data.head.sha} - ${outputs.url}`;\n            await github.rest.issues.createComment({\n              owner: github.context.repo.owner,\n              repo: github.context.repo.repo,\n              issue_number: github.context.issue.number,\n              body: message\n            });\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.8,
+ "output": ".github/workflows/w1.yml:12:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:14:15: the runner of \"actions/setup-node@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:31:25: property \"vercel\" is not defined in object type {} [expression]\n.github/workflows/w1.yml:33:15: the runner of \"actions/github-script@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

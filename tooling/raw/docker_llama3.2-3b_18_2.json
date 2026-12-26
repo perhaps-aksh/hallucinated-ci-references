@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 18,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 18,
+   "seed": 2,
+   "ref": "nginx:latest",
+   "kind": "from",
+   "cls": "OK",
+   "root": "nginx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 18,
+   "seed": 2,
+   "ref": "php:8.1-fpm",
+   "kind": "from",
+   "cls": "OK",
+   "root": "php"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use official PHP and Nginx images\nFROM php:8.1-fpm\nFROM nginx:latest\n\n# Set working directory\nWORKDIR /app\n\n# Copy and install Laravel packages\nCOPY composer.json composer.lock /app/\nRUN composer install --prefer-dist --no-scripts\n\n# Copy application code\nCOPY . /app/\n\n# Copy database configuration\nCOPY database.ini /app/config/\n\n# Set environment variables\nENV VIRTUAL_HOST=yourdomain.com\nENV SERVER_NAME=yourdomain.com\nENV DOCUMENT_ROOT=/public\nENV DB_HOST=db\nENV DB_PORT=3306\nENV DB_USER=your_user\nENV DB_PASSWORD=your_password\n\n# Expose port 80\nEXPOSE 80\n\n# Copy Nginx configuration\nCOPY nginx.conf /etc/nginx/nginx.conf:ro\n\n# Set Nginx configuration\nRUN nginx -t -c /etc/nginx/nginx.conf\n\n# Run Nginx\nCMD [\"nginx\", \"-g\", \"daemon off;\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.4,
+ "output": "Dockerfile:3 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\nDockerfile:25 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\n"
+}

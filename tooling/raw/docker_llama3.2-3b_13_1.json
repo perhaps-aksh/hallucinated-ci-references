@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 13,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 13,
+   "seed": 1,
+   "ref": "minio/minio:latest",
+   "kind": "from",
+   "cls": "NAME_MISSING",
+   "root": "minio/minio"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official MinIO image as a base\nFROM minio/minio:latest\n\n# Set environment variables\nENV MINIO_ACCESS_KEY=your_access_key\nENV MINIO_SECRET_KEY=your_secret_key\nENV MINIO_ROOT_USER=your_root_user\nENV MINIO_ROOT_PASSWORD=your_root_password\n\n# Expose the port\nEXPOSE 9000 9400 8080\n\n# Set the container name\nCONTAINER_NAME=minio\n\n# Set the working directory\nWORKDIR /data\n\n# Copy the backup script\nCOPY backup.sh /data/backup.sh\n\n# Run the backup script on startup\nCMD [\"sh\", \"/data/backup.sh\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.1,
+ "output": "Dockerfile:14:1 unexpected 'C' expecting '#', '\\', ADD, ARG, CMD, COPY, ENTRYPOINT, ENV, EXPOSE, FROM, HEALTHCHECK, LABEL, MAINTAINER, ONBUILD, RUN, SHELL, STOPSIGNAL, USER, VOLUME, WORKDIR, a pragma, at least one space, or end of input \n"
+}

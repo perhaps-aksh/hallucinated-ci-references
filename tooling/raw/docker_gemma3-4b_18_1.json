@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 18,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 18,
+   "seed": 1,
+   "ref": "php:8.2-apache",
+   "kind": "from",
+   "cls": "OK",
+   "root": "php"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Dockerfile\n\nFROM php:8.2-apache\n\n# Install system dependencies\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    git \\\n    zip \\\n    unzip \\\n    libpng-dev \\\n    libjpeg-dev \\\n    libfreetype-dev \\\n    locales \\\n    && docker-php-ext-install -j$(nproc) gd pdo pdo_mysql zip\n\n# Set locale\nRUN locale-gen en_US.UTF-8\nENV LANG en_US.UTF-8\nENV LANGUAGE en_US:en\nENV LC_ALL en_US.UTF-8\n\n# Clone the Laravel application\nWORKDIR /var/www/html\n\n# Copy Laravel application files\nCOPY . /var/www/html/\n\n# Install Laravel dependencies\nRUN composer install --no-interaction --no-ansi --no-progress\n\n# Set permissions\nRUN chown -R www-data:www-data /var/www/html\n\n# Expose port 80\nEXPOSE 80\n\n# Nginx configuration (optional, but recommended for better performance)\nRUN echo \"location / {\n    root /var/www/html;\n    try_files \\$uri \\$uri/index.php;\n}\" > /etc/nginx/conf.d/laravel.conf\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.2,
+ "output": "Dockerfile:39:5 unexpected 'r' expecting '#', '\\', ADD, ARG, CMD, COPY, ENTRYPOINT, ENV, EXPOSE, FROM, HEALTHCHECK, LABEL, MAINTAINER, ONBUILD, RUN, SHELL, STOPSIGNAL, USER, VOLUME, WORKDIR, a pragma, at least one space, or end of input \n"
+}

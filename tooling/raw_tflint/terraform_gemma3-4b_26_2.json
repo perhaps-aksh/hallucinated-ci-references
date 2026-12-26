@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 26,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 26,
+   "seed": 2,
+   "ref": "auth0/terraform",
+   "kind": "provider",
+   "cls": "NAME_MISSING",
+   "root": "auth0/terraform"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    auth0 = {\n      source  = \"auth0/terraform\"\n      version = \"~> 3.0\"\n    }\n  }\n}\n\n# Configure Auth0 Provider\nprovider \"auth0\" {\n  client_id     = \"YOUR_CLIENT_ID\"\n  client_secret = \"YOUR_CLIENT_SECRET\"\n  # realm         = \"YOUR_REALM\"  # Optional, defaults to the client's realm\n}\n\n\n# Create an Auth0 Application\nresource \"auth0_application\" \"example\" {\n  name               = \"My Application\"\n  identifier         = \"my-app\"\n  domain             = \"https://my-app.example.com\"\n  callback_url       = \"https://my-app.example.com/callback\"\n  logo               = \"https://example.com/logo.png\" # Replace with your logo URL\n  user_fields        = [\"name\", \"email\"]\n  requirements {\n    username    = [\"email\"]\n    password    = true\n    feedback    = true\n    totp        = true\n  }\n}\n\n# Create an Auth0 Web App Connection\nresource \"auth0_web_app_connection\" \"example\" {\n  application_id = auth0_application.example.id\n  domain_name    = auth0_application.example.domain\n}\n\n\n\n# Output Auth0 Application Information\noutput \"auth0_application_id\" {\n  value = auth0_application.example.id\n}\n\noutput \"auth0_application_name\" {\n  value = auth0_application.example.name\n}\n\noutput \"auth0_application_domain\" {\n  value = auth0_application.example.domain\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 1.7,
+ "output": "1 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n   1: terraform {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\n"
+}

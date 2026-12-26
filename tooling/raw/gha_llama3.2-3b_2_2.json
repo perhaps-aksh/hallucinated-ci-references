@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 2,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 2,
+   "seed": 2,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Build and Run Clippy\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  build-and-clippy:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Install dependencies\n        run: |\n          sudo apt update && sudo apt install -y build-essential git\n          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\n\n      - name: Update Cargo\n        run: |\n          source $HOME/.cargo/env\n          cargo update\n\n      - name: Build and run Clippy\n        run: |\n         cargo build --release\n          cargo clippy -- -D warnings=none\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.6,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

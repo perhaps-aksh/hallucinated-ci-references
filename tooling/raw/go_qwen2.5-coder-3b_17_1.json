@@ -1,0 +1,38 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "go",
+ "pi": 17,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 17,
+   "seed": 1,
+   "ref": "github.com/nats-io/nats.go",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/nats-io/nats.go"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 17,
+   "seed": 1,
+   "ref": "github.com/nats-io/nats.go/jetstream",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/nats-io/nats.go"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\n\t\"github.com/nats-io/nats.go\"\n\t\"github.com/nats-io/nats.go/jetstream\"\n)\n\nfunc main() {\n\t// Connect to the NATS server\n nc, err := nats.Connect(\"nats://localhost:4222\")\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to connect to NATS server: %v\", err)\n\t}\n\tdefer nc.Close()\n\n\t// Create a JetStream context\n\tjs, err := jetstream.New(nc)\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to create JetStream context: %v\", err)\n\t}\n\n\t// Create a JetStream consumer on a specified stream\n\tconsumer, err := js.SubscribeStream(\"your-stream-name\", nil)\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to subscribe to stream: %v\", err)\n\t}\n\tdefer consumer.Unsubscribe()\n\n\t// Process messages from the JetStream consumer\n\tfor msg := range consumer.Chan() {\n\t\tfmt.Printf(\"Received message: %s\\n\", msg.Data)\n\t\t// Handle the message here\n\t\t// For example, log the message or process it\n\t}\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 7.9,
+ "output": "go: finding module for package github.com/nats-io/nats.go/jetstream\ngo: finding module for package github.com/nats-io/nats.go\ngo: found github.com/nats-io/nats.go in github.com/nats-io/nats.go v1.56.0\ngo: found github.com/nats-io/nats.go/jetstream in github.com/nats-io/nats.go v1.56.0\n"
+}

@@ -1,0 +1,48 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "go",
+ "pi": 12,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 12,
+   "seed": 2,
+   "ref": "go.uber.org/zap",
+   "kind": "import",
+   "cls": "OK",
+   "root": "go.uber.org/zap"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 12,
+   "seed": 2,
+   "ref": "go.uber.org/zap/zapcore",
+   "kind": "import",
+   "cls": "OK",
+   "root": "go.uber.org/zap"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 12,
+   "seed": 2,
+   "ref": "gopkg.in/natefinch/lumberjack.v2",
+   "kind": "import",
+   "cls": "OK",
+   "root": "gopkg.in/natefinch/lumberjack.v2"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n\t\"time\"\n\n\t\"go.uber.org/zap\"\n\t\"go.uber.org/zap/zapcore\"\n\t\"gopkg.in/natefinch/lumberjack.v2\"\n)\n\nvar logger *zap.Logger\n\nfunc init() {\n\tcores := []zapcore.Core{\n\t\tzapcore.NewCore(\n\t\t\tzapcore.NewJSONEncoder(zap.NewProductionEncoderConfig()),\n\t\t\tlumberjack.Logger{\n\t\t\t\tFilename:   \"app.log\",\n\t\t\t\tMaxSize:     100, // megabytes\n\t\t\t\tMaxAge:      30,  // days\n\t\t\t\tMaxBackups:  3,\n\t\t\t\tCompress:    true,\n\t\t\t},\n\t\t\tzap.NewAtomicLevelAt(zap.InfoLevel),\n\t\t),\n\t}\n\n\tlogger = zap.New(cores, zap.AddCaller(), zap.AddCallerSkip(1))\n}\n\nfunc main() {\n\tlogger.Info(\"This is a log message\", zap.String(\"key\", \"value\"))\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 45.7,
+ "output": "go: finding module for package gopkg.in/natefinch/lumberjack.v2\ngo: finding module for package go.uber.org/zap/zapcore\ngo: finding module for package go.uber.org/zap\ngo: found go.uber.org/zap in go.uber.org/zap v1.28.0\ngo: found go.uber.org/zap/zapcore in go.uber.org/zap v1.28.0\ngo: found gopkg.in/natefinch/lumberjack.v2 in gopkg.in/natefinch/lumberjack.v2 v2.2.1\n"
+}

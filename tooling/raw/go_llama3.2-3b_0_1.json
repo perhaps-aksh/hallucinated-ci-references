@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 0,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 0,
+   "seed": 1,
+   "ref": "github.com/gin-gonic/gin",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/gin-gonic/gin"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 0,
+   "seed": 1,
+   "ref": "github.com/gorilla/jwtf/v5",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/gorilla/jwtf"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "// main.go\n\npackage main\n\nimport (\n    \"context\"\n    \"encoding/json\"\n    \"fmt\"\n    \"log\"\n    \"net/http\"\n\n    \"github.com/gin-gonic/gin\"\n    \"github.com/gorilla/jwtf/v5\"\n)\n\ntype User struct {\n    ID     string `json:\"id\"`\n    Email  string `json:\"email\"`\n    Token  string `json:\"token\"`\n}\n\nvar secretKey = []byte(\"my-secret-key\")\n\nfunc main() {\n    gin.SetMode(gin.TestMode)\n\n    router := gin.Default()\n\n    // JWT authentication\n    router.GET(\"/token\", func(c *gin.Context) {\n        email := c.Query(\"email\")\n        if email == \"\" {\n            c.JSON(http.StatusBadRequest, gin.H{\"error\": \"email is required\"})\n            return\n        }\n\n        user := User{\n            ID:     \"1\",\n            Email:  email,\n            Token:  jwtf.NewWithClaims(\n                jwtf.SigningMethodHS256,\n                jwtf.Claim{\n                    \"email\": email,\n                },\n            ).Raw,\n\n        }\n\n        c.JSON(http.StatusCreated, gin.H{\"user\": user})\n    })\n\n    router.GET(\"/protected\", authenticate, func(c *gin.Context) {\n        c.JSON(http.StatusOK, gin.H{\"message\": \"Hello, World!\"})\n    })\n\n    router.POST(\"/users\", func(c *gin.Context) {\n        email := c.PostForm(\"email\")\n        if email == \"\" {\n            c.JSON(http.StatusBadRequest, gin.H{\"error\": \"email is required\"})\n            return\n        }\n\n        user := User{\n            ID:     \"1\",\n            Email:  email,\n        }\n\n        c.JSON(http.StatusCreated, gin.H{\"user\": user})\n    })\n\n    log.Fatal(router.Run(\":8080\"))\n}\n\nfunc authenticate(c *gin.Context) {\n    token, err := c.GetHeader(\"Authorization\")\n    if err != nil {\n        c.JSON(http.StatusUnauthorized, gin.H{\"error\": \"Invalid token\"})\n        return\n    }\n\n    token = token[len(\"Bearer \") :]\n\n   Claims, err := jwtf.ParseWithClaims(token, &User{}, func(token *jwtf.Token, claim jwtf.Claims) (interface{}, error) {\n        return claim.Get(\"email\"), nil\n    })\n\n    if err != nil {\n        c.JSON(http.StatusUnauthorized, gin.H{\"error\": \"Invalid token\"})\n        return\n    }\n\n    c.JSON(http.StatusOK, gin.H{\"message\": \"Hello, World!\"})\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 172.4,
+ "output": "go: finding module for package github.com/gorilla/jwtf/v5\ngo: finding module for package github.com/gin-gonic/gin\ngo: found github.com/gin-gonic/gin in github.com/gin-gonic/gin v1.12.0\ngo: finding module for package github.com/gorilla/jwtf/v5\ngo: b3x imports\n\tgithub.com/gorilla/jwtf/v5: cannot find module providing package github.com/gorilla/jwtf/v5: module github.com/gorilla/jwtf/v5: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\a0029ed43cefc29c43ba073cd63cbc8c2749b6e1cbef83de40d4418eb062dfc7: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

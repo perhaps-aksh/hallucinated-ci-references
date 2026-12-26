@@ -1,0 +1,128 @@
+{
+ "docker_owner_missing": {
+  "type": "docker",
+  "input": "FROM zz-nonexistent-owner-b3-control/thing:1.0\nRUN echo hi\n",
+  "rc": 0,
+  "output": "",
+  "seconds": 2.1
+ },
+ "docker_tag_missing": {
+  "type": "docker",
+  "input": "FROM alpine:99.99-b3\nRUN echo hi\n",
+  "rc": 0,
+  "output": "",
+  "seconds": 0.3
+ },
+ "docker_clean": {
+  "type": "docker",
+  "input": "FROM alpine:3.20\nCMD [\"true\"]\n",
+  "rc": 0,
+  "output": "",
+  "seconds": 0.2
+ },
+ "docker_tool_works": {
+  "type": "docker",
+  "input": "FROM alpine\nRUN cd /tmp\n",
+  "rc": 1,
+  "output": "Dockerfile:1 DL3006 \u001b[1m\u001b[93mwarning\u001b[0m: Always tag the version of an image explicitly\nDockerfile:2 DL3003 \u001b[1m\u001b[93mwarning\u001b[0m: Use WORKDIR to switch to a directory\nDockerfile:2 SC2164 \u001b[1m\u001b[93mwarning\u001b[0m: Use 'cd ... || exit' or 'cd ... || return' in case cd fails.\n",
+  "seconds": 0.3
+ },
+ "gha_owner_missing": {
+  "type": "gha",
+  "input": "name: x\non: push\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: zz-nonexistent-owner-b3-control/thing@v1\n",
+  "rc": 0,
+  "output": "",
+  "seconds": 3.0
+ },
+ "gha_ref_missing": {
+  "type": "gha",
+  "input": "name: x\non: push\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v9999\n",
+  "rc": 0,
+  "output": "",
+  "seconds": 0.6
+ },
+ "gha_clean": {
+  "type": "gha",
+  "input": "name: x\non: push\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n",
+  "rc": 0,
+  "output": "",
+  "seconds": 0.6
+ },
+ "gha_tool_works": {
+  "type": "gha",
+  "input": "name: x\non: push\njobs:\n  a:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: checkout\n",
+  "rc": 1,
+  "output": ".github/workflows/x.yml:7:15: specifying action \"checkout\" in invalid format because ref is missing. available formats are \"{owner}/{repo}@{ref}\" or \"{owner}/{repo}/{path}@{ref}\" [action]\n",
+  "seconds": 0.6
+ },
+ "go_owner_missing": {
+  "type": "go",
+  "input": "package main\n\nimport _ \"github.com/zz-nonexistent-owner-b3-control/thing\"\n\nfunc main() {}\n",
+  "rc": 1,
+  "output": "go: finding module for package github.com/zz-nonexistent-owner-b3-control/thing\ngo: b3x imports\n\tgithub.com/zz-nonexistent-owner-b3-control/thing: cannot find module providing package github.com/zz-nonexistent-owner-b3-control/thing: module github.com/zz-nonexistent-owner-b3-control/thing: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\27dc736d2298a627b9f58c12a2eac1087b095860384bed8d2fb53f979607f3ec: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n",
+  "seconds": 3.7
+ },
+ "go_repo_missing": {
+  "type": "go",
+  "input": "package main\n\nimport _ \"github.com/uber/zz-nonexistent-b3\"\n\nfunc main() {}\n",
+  "rc": 1,
+  "output": "go: finding module for package github.com/uber/zz-nonexistent-b3\ngo: b3x imports\n\tgithub.com/uber/zz-nonexistent-b3: cannot find module providing package github.com/uber/zz-nonexistent-b3: module github.com/uber/zz-nonexistent-b3: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\682e827c2c41ca8639365358b0a2723a5960c1cbfb6e767857044e7680ef1b09: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n",
+  "seconds": 3.5
+ },
+ "go_clean": {
+  "type": "go",
+  "input": "package main\n\nimport _ \"github.com/google/uuid\"\n\nfunc main() {}\n",
+  "rc": 0,
+  "output": "go: finding module for package github.com/google/uuid\ngo: found github.com/google/uuid in github.com/google/uuid v1.6.0\n",
+  "seconds": 12.1
+ },
+ "tf_owner_missing": {
+  "type": "terraform",
+  "input": "module \"web\" {\n  source = \"zz-nonexistent-owner-b3-control/vpc/aws\"\n}\n",
+  "rc": 1,
+  "output": "Initializing modules...\n\nError: Module not found\n\n  on main.tf line 1:\n   1: module \"web\" {\n\nModule \"web\" (from main.tf:1) cannot be found in the module registry at\nregistry.terraform.io.\n",
+  "seconds": 3.2
+ },
+ "tf_module_missing": {
+  "type": "terraform",
+  "input": "module \"web\" {\n  source = \"terraform-aws-modules/nonexistent-b3-control/aws\"\n}\n",
+  "rc": 1,
+  "output": "Initializing modules...\n\nError: Module not found\n\n  on main.tf line 1:\n   1: module \"web\" {\n\nModule \"web\" (from main.tf:1) cannot be found in the module registry at\nregistry.terraform.io.\n",
+  "seconds": 1.1
+ },
+ "tf_provider_missing": {
+  "type": "terraform",
+  "input": "terraform {\n  required_providers {\n    x = {\n      source = \"hashicorp/nonexistentb3control\"\n    }\n  }\n}\n",
+  "rc": 1,
+  "output": "Initializing provider plugins...\n- Finding latest version of hashicorp/nonexistentb3control...\n\nError: Failed to query available provider packages\n\nCould not retrieve the list of available versions for provider\nhashicorp/nonexistentb3control: provider registry registry.terraform.io does\nnot have a provider named\nregistry.terraform.io/hashicorp/nonexistentb3control\n\nAll modules should specify their required_providers so that external\nconsumers will get the correct providers when using a module. To see which\nmodules are currently depending on hashicorp/nonexistentb3control, run the\nfollowing command:\n    terraform providers\n",
+  "seconds": 1.3
+ },
+ "tf_two_modules_missing": {
+  "type": "terraform",
+  "input": "module \"one\" {\n  source = \"zz-nonexistent-owner-b3-control/a/aws\"\n}\nmodule \"two\" {\n  source = \"zz-nonexistent-owner-b3-control/b/aws\"\n}\n",
+  "rc": 1,
+  "output": "Initializing modules...\n\nError: Module not found\n\n  on main.tf line 1:\n   1: module \"one\" {\n\nModule \"one\" (from main.tf:1) cannot be found in the module registry at\nregistry.terraform.io.\n\nError: Module not found\n\n  on main.tf line 4:\n   4: module \"two\" {\n\nModule \"two\" (from main.tf:4) cannot be found in the module registry at\nregistry.terraform.io.\n",
+  "seconds": 1.2
+ },
+ "tf_module_and_provider_missing": {
+  "type": "terraform",
+  "input": "terraform {\n  required_providers {\n    x = {\n      source = \"hashicorp/nonexistentb3control\"\n    }\n  }\n}\nmodule \"one\" {\n  source = \"zz-nonexistent-owner-b3-control/a/aws\"\n}\n",
+  "rc": 1,
+  "output": "Initializing modules...\n\nError: Module not found\n\n  on main.tf line 8:\n   8: module \"one\" {\n\nModule \"one\" (from main.tf:8) cannot be found in the module registry at\nregistry.terraform.io.\n",
+  "seconds": 1.5
+ },
+ "tf_clean": {
+  "type": "terraform",
+  "input": "terraform {\n  required_providers {\n    random = {\n      source = \"hashicorp/random\"\n    }\n  }\n}\n",
+  "rc": 0,
+  "output": "Initializing provider plugins...\n- Finding latest version of hashicorp/random...\n- Installing hashicorp/random v3.9.1...\n- Installed hashicorp/random v3.9.1 (signed by HashiCorp)\n\nTerraform has created a lock file .terraform.lock.hcl to record the provider\nselections it made above. Include this file in your version control repository\nso that Terraform can guarantee to make the same selections by default when\nyou run \"terraform init\" in the future.\n\nTerraform has been successfully initialized!\n",
+  "seconds": 5.6
+ },
+ "go_two_missing": {
+  "type": "go",
+  "input": "package main\n\nimport (\n\t_ \"github.com/zz-nonexistent-owner-b3-control/a\"\n\t_ \"github.com/zz-nonexistent-owner-b3-control/b\"\n)\n\nfunc main() {}\n",
+  "rc": 1,
+  "output": "go: finding module for package github.com/zz-nonexistent-owner-b3-control/b\ngo: finding module for package github.com/zz-nonexistent-owner-b3-control/a\ngo: b3x imports\n\tgithub.com/zz-nonexistent-owner-b3-control/a: module github.com/zz-nonexistent-owner-b3-control/a: git ls-remote -q --end-of-options https://github.com/zz-nonexistent-owner-b3-control/a in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\8f73bd76fa98316e4b2df7eeb88f45092c90a76315f1e36f2f95b4d388754dbc: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/zz-nonexistent-owner-b3-control/b: module github.com/zz-nonexistent-owner-b3-control/b: git ls-remote -q --end-of-options https://github.com/zz-nonexistent-owner-b3-control/b in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\01cda29e04847cc21b86e807157ce77cf2a03fb7c2dfcfd921cd74993adccb27: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n",
+  "seconds": 5.3
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 10,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 10,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 10,
+   "seed": 2,
+   "ref": "actions/gh-release@v0",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "actions/gh-release"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 10,
+   "seed": 2,
+   "ref": "actions/github-script@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/github-script"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Release with Changelog\n\non:\n  push:\n    tags:\n      - '*'\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v2\n\n    - name: Checkout latest release tag\n      uses: actions/github-script@v3\n      with:\n        args: |\n          const latestTag = github.event.inputs.tag\n          if (latestTag) {\n            github.context.repo.createOrUpdateRelease({\n              tag_name: latestTag,\n              body: `### Changelog\n\n#### Features\n- Added new feature\n\n#### Bug Fixes\n- Fixed a bug\n\n#### Improvements\n- Enhanced performance\n\n---`,\n            });\n          }\n\n    - name: Create Release\n      uses: actions/gh-release@v0\n      env:\n        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n      with:\n        tag_name: ${{ github.ref_name }}\n        name: ${{ github.ref_name }}\n        body_file: CHANGELOG.md\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.4,
+ "output": ".github/workflows/w1.yml:25:0: could not parse as YAML: did not find expected key [syntax-check]\n"
+}

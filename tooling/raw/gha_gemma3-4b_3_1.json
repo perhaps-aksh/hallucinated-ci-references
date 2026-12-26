@@ -1,0 +1,48 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 3,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 3,
+   "seed": 1,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 3,
+   "seed": 1,
+   "ref": "docker/login-remotely@v2",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "docker/login-remotely"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 3,
+   "seed": 1,
+   "ref": "docker/setup-docker@v2",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "docker/setup-docker"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Build and Push Docker Image\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  build-and-push:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Set up Docker CLI\n        uses: docker/setup-docker@v2\n\n      - name: Login to GitHub Container Registry\n        uses: docker/login-remotely@v2\n        with:\n          registry: ghcr.io\n          username: ${{ secrets.GHCR_USERNAME }}\n          password: ${{ secrets.GHCR_PASSWORD }}\n\n      - name: Build Docker image\n        run: docker build -t ghcr.io/your-github-username/your-repo-name:latest .\n\n      - name: Push Docker image\n        run: docker push ghcr.io/your-github-username/your-repo-name:latest\n\n      - name: Update tags (Optional - Adjust as needed)\n        run: |\n          # This is an example. Adjust the tag strategy as needed.\n          docker tag ghcr.io/your-github-username/your-repo-name:latest ghcr.io/your-github-username/your-repo-name:latest\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.5,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

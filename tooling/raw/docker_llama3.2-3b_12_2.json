@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 12,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 12,
+   "seed": 2,
+   "ref": "openjdk:8.0.292-0.1.2.1",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "openjdk"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Java image as a base\nFROM openjdk:8.0.292-0.1.2.1\n\n# Set the working directory to /app\nWORKDIR /app\n\n# Copy the elasticsearch configuration file into the container\nCOPY elasticsearch/config/elasticsearch.yml /etc/elasticsearch/elasticsearch.yml\n\n# Copy the Logstash configuration file into the container\nCOPY logstash/config/logstash.yml /etc/logstash/logstash.yml\n\n# Copy the Kibana configuration file into the container\nCOPY kibana/config/kibana.yml /etc/kibana/kibana.yml\n\n# Copy the data directories into the container\nCOPY elasticsearch/data /usr/share/elasticsearch/data\nCOPY logstash/data /usr/share/logstash/data\nCOPY kibana/data /usr/share/kibana/data\n\n# Set the environment variables for the application\nENV JAVA_OPTS -Xmx1g -Xms512m\nENV LS_JAVA_OPTS -Xmx1g -Xms512m\nENV KB_JAVA_OPTS -Xmx1g -Xms512m\n\n# Set the node name and discovery seed hosts for the Elasticsearch cluster\nENV node.name=node-1\nENV discovery.seed_hosts=[node-1]\n\n# Expose the port for the Elasticsearch server\nEXPOSE 9200\n\n# Start the Elasticsearch server\nCMD [\"elasticsearch\", \"-c\", \"/etc/elasticsearch/elasticsearch.yml\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.4,
+ "output": ""
+}

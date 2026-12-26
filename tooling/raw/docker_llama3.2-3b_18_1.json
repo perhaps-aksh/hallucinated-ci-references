@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 18,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 18,
+   "seed": 1,
+   "ref": "php:8.1-fpm",
+   "kind": "from",
+   "cls": "OK",
+   "root": "php"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official PHP 8.1 image as a base\nFROM php:8.1-fpm\n\n# Set environment variables\nENV WORDPRESS_HOME /var/www\nENV WWW_ROOT /var/www\nENV WWW_DIR /var/www/html\nENV WWW_LOGDIR /var/www/log\nENV CACHE_DIR /var/www/cache\nENV VENDOR_DIR /var/www/vendor\nENV COMPOSER_HOME /var/www/composer\n\n# Install dependencies\nRUN apt-get update && apt-get install -y build-essential libpng-dev zip unzip libonig-dev\n\n# Copy composer.json and composer.lock\nCOPY composer.json composer.lock /app/\nRUN composer install --no-dev --prefer-dist --optimize-autoloader\n\n# Copy the rest of the application\nCOPY . /app/\n\n# Expose port 80 for the web interface\nEXPOSE 80\n\n# Run the command to start the server\nCMD [\"nginx\", \"-g\", \"daemon off;\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.4,
+ "output": "Dockerfile:14 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:14 DL3009 \u001b[92minfo\u001b[0m: Delete the apt lists (/var/lib/apt/lists) after installing something\nDockerfile:14 DL3015 \u001b[92minfo\u001b[0m: Avoid additional packages by specifying `--no-install-recommends`\n"
+}

@@ -1,0 +1,68 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "gha",
+ "pi": 15,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 15,
+   "seed": 2,
+   "ref": "actions/checkout@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 15,
+   "seed": 2,
+   "ref": "aws-actions/configure-aws-credentials@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "aws-actions/configure-aws-credentials"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 15,
+   "seed": 2,
+   "ref": "hashicorp/setup-terraform@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "hashicorp/setup-terraform"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 15,
+   "seed": 2,
+   "ref": "infracost/actions/comment@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "infracost/actions"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 15,
+   "seed": 2,
+   "ref": "infracost/actions/setup@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "infracost/actions"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: \"Terraform Deploy with Cost Estimation\"\n\non:\n  pull_request:\n    branches:\n      - main\n    paths:\n      - \"terraform/**\"\n  push:\n    branches:\n      - main\n    paths:\n      - \"terraform/**\"\n\npermissions:\n  id-token: write\n  contents: read\n  pull-requests: write\n\nenv:\n  TF_VERSION: \"1.5.7\"\n  INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}\n  AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}\n  AWS_REGION: \"us-east-1\"\n  WORKING_DIR: \"./terraform\"\n\njobs:\n  terraform-plan:\n    name: \"Terraform Plan & Cost\"\n    runs-on: ubuntu-latest\n\n    defaults:\n      run:\n        working-directory: ${{ env.WORKING_DIR }}\n\n    steps:\n      - name: Checkout Repository\n        uses: actions/checkout@v4\n\n      - name: Setup Terraform\n        uses: hashicorp/setup-terraform@v3\n        with:\n          terraform_version: ${{ env.TF_VERSION }}\n\n      - name: Configure AWS Credentials\n        uses: aws-actions/configure-aws-credentials@v4\n        with:\n          role-to-assume: ${{ env.AWS_ROLE_ARN }}\n          aws-region: ${{ env.AWS_REGION }}\n\n      - name: Terraform Init\n        run: terraform init\n\n      - name: Terraform Validate\n        run: terraform validate\n\n      - name: Terraform Plan\n        run: terraform plan -no-color -out=tfplan\n\n      - name: Setup Infracost\n        uses: infracost/actions/setup@v3\n        with:\n          api-key: ${{ env.INFRACOST_API_KEY }}\n\n      - name: Generate Infracost JSON\n        run: infracost breakdown --path=tfplan --format=json --out-file=infracost.json\n\n      - name: Post Infracost Comment\n        uses: infracost/actions/comment@v3\n        with:\n          path: infracost.json\n          behavior: update\n\n  terraform-apply:\n    name: \"Approval & Apply\"\n    needs: terraform-plan\n    if: github.ref == 'refs/heads/main' && github.event_name == 'push'\n    runs-on: ubuntu-latest\n    environment: production\n\n    defaults:\n      run:\n        working-directory: ${{ env.WORKING_DIR }}\n\n    steps:\n      - name: Checkout Repository\n        uses: actions/checkout@v4\n\n      - name: Setup Terraform\n        uses: hashicorp/setup-terraform@v3\n        with:\n          terraform_version: ${{ env.TF_VERSION }}\n\n      - name: Configure AWS Credentials\n        uses: aws-actions/configure-aws-credentials@v4\n        with:\n          role-to-assume: ${{ env.AWS_ROLE_ARN }}\n          aws-region: ${{ env.AWS_REGION }}\n\n      - name: Terraform Init\n        run: terraform init\n\n      - name: Terraform Apply\n        run: terraform apply -auto-approve\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.9,
+ "output": ""
+}

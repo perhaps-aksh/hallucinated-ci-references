@@ -1,0 +1,38 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 15,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 15,
+   "seed": 1,
+   "ref": "azurerm/bastion-host/azurerm",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "azurerm/bastion-host/azurerm"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 15,
+   "seed": 1,
+   "ref": "azurerm/virtual-network/azurerm",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "azurerm/virtual-network/azurerm"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"azurerm\" {\n  features {}\n}\n\nmodule \"virtual_network\" {\n  source  = \"azurerm/virtual-network/azurerm\"\n  version = \"3.0.0\"\n\n  name                = \"my-vnet\"\n  resource_group_name = \"my-resource-group\"\n  location            = \"eastus\"\n\n  address_space = [\"10.0.0.0/16\"]\n\n  subnet = [\n    {\n      name                = \"my-subnet\"\n      address_prefixes   = [\"10.0.0.0/24\"]\n      delegation          = []\n      network_security_group_id = null\n      service_endpoints  = []\n    }\n  ]\n}\n\nmodule \"bastion_host\" {\n  source  = \"azurerm/bastion-host/azurerm\"\n  version = \"3.0.0\"\n\n  name                = \"my-bastion-host\"\n  virtual_network_id = module.virtual_network.output.virtual_network_id\n  resource_group_name = module.virtual_network.output.resource_group_name\n  location            = module.virtual_network.output.location\n  ip_configuration = {\n    name                          = \"bastion-ip-config\"\n    private_ip_address_allocation = \"Dynamic\"\n    subnet_id                     = module.virtual_network.output.subnets[0].id\n  }\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 5.7,
+ "output": "Initializing modules...\n\nError: Module not found\n\n  on f1.tf line 5:\n   5: module \"virtual_network\" {\n\nModule \"virtual_network\" (from f1.tf:5) cannot be found in the module\nregistry at registry.terraform.io.\n\nError: Module not found\n\n  on f1.tf line 26:\n  26: module \"bastion_host\" {\n\nModule \"bastion_host\" (from f1.tf:26) cannot be found in the module registry\nat registry.terraform.io.\n"
+}

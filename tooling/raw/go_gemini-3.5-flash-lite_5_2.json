@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "go",
+ "pi": 5,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "go",
+   "pi": 5,
+   "seed": 2,
+   "ref": "github.com/gocolly/colly",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/gocolly/colly"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"github.com/gocolly/colly\"\n)\n\nfunc main() {\n\t// Instantiate default collector\n\tc := colly.NewCollector(\n\t\t// Limit to specific domains to prevent scraping the whole internet\n\t\tcolly.AllowedDomains(\"news.ycombinator.com\", \"www.news.ycombinator.com\"),\n\t)\n\n\t// Print every time a request is made\n\tc.OnRequest(func(r *colly.Request) {\n\t\tfmt.Println(\"Visiting:\", r.URL.String())\n\t})\n\n\t// Extract data from the page (Hacker News titles and links)\n\tc.OnHTML(\".titleline > a\", func(e *colly.HTMLElement) {\n\t\ttitle := e.Text\n\t\tlink := e.Attr(\"href\")\n\t\tfmt.Printf(\"Title: %s\\nLink: %s\\n\\n\", title, link)\n\t})\n\n\t// Optional: Handle errors\n\tc.OnError(func(r *colly.Response, err error) {\n\t\tfmt.Printf(\"Request URL: %s failed with response: %v\\nError: %v\\n\", r.Request.URL, r, err)\n\t})\n\n\t// Start scraping on Hacker News\n\terr := c.Visit(\"https://news.ycombinator.com/\")\n\tif err != nil {\n\t\tfmt.Printf(\"Failed to visit target: %v\\n\", err)\n\t}\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 42.1,
+ "output": "go: finding module for package github.com/gocolly/colly\ngo: found github.com/gocolly/colly in github.com/gocolly/colly v1.2.0\ngo: finding module for package google.golang.org/appengine/urlfetch\ngo: finding module for package github.com/PuerkitoBio/goquery\ngo: finding module for package github.com/antchfx/htmlquery\ngo: finding module for package github.com/antchfx/xmlquery\ngo: finding module for package github.com/gobwas/glob\ngo: finding module for package github.com/kennygrant/sanitize\ngo: finding module for package github.com/saintfish/chardet\ngo: finding module for package github.com/temoto/robotstxt\ngo: finding module for package golang.org/x/net/html\ngo: finding module for package golang.org/x/net/html/charset\ngo: found github.com/PuerkitoBio/goquery in github.com/PuerkitoBio/goquery v1.14.0\ngo: found github.com/antchfx/htmlquery in github.com/antchfx/htmlquery v1.4.0\ngo: found github.com/antchfx/xmlquery in github.com/antchfx/xmlquery v1.6.0\ngo: found github.com/gobwas/glob in github.com/gobwas/glob v1.1.0\ngo: found github.com/kennygrant/sanitize in github.com/kennygrant/sanitize v1.2.4\ngo: found github.com/saintfish/chardet in github.com/saintfish/chardet v0.0.0-20230101081208-5e3ef4b5456d\ngo: found github.com/temoto/robotstxt in github.com/temoto/robotstxt v1.1.2\ngo: found golang.org/x/net/html in golang.org/x/net v0.65.0\ngo: found golang.org/x/net/html/charset in golang.org/x/net v0.65.0\ngo: found google.golang.org/appengine/urlfetch in google.golang.org/appengine v1.6.8\n"
+}

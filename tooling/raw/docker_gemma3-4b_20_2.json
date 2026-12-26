@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 20,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 20,
+   "seed": 2,
+   "ref": "apache/airflow:2.8.3-python3.9",
+   "kind": "from",
+   "cls": "OK",
+   "root": "apache/airflow"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "FROM apache/airflow:2.8.3-python3.9\n\n# Set environment variables\nENV AIRFLOW_HOME=/opt/airflow\nENV PYTHONUNBUFFERED=1\nENV AIRFLOW__CORE__DAGS_FOLDER=$AIRFLOW_HOME/dags\n\n# Install system dependencies\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    git \\\n    vim \\\n    curl \\\n    python3-dev \\\n    libffi-dev \\\n    build-essential \\\n    && apt-get clean && rm -rf /var/lib/apt/lists/*\n\n# Install Python dependencies\nRUN pip install --upgrade pip\nRUN pip install --no-cache-dir \\\n    apache-airflow-providers-common \\\n    apache-airflow-providers-http \\\n    apache-airflow-providers-amazon \\\n    apache-airflow-providers-postgres \\\n    apache-airflow-providers-mysql \\\n    apache-airflow-providers-redis \\\n    apache-airflow-providers-ssh \\\n    apache-airflow-providers-dataframe \\\n    apache-airflow-providers-numpy \\\n    apache-airflow-providers-celery \\\n    pandas \\\n    requests \\\n    psycopg2-binary\n\n# Copy DAGs\nCOPY dags/ /opt/airflow/dags/\n\n# Change ownership of DAGs folder\nRUN chown -R airflow:airflow /opt/airflow/dags/\n\n# Set default Airflow user\nUSER airflow\n\n# Expose Airflow ports\nEXPOSE 8080\nEXPOSE 5555\n\n# Start Airflow\nCMD [\"airflow\", \"webserver\", \"-p\", \"8080\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.9,
+ "output": "Dockerfile:9 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:19 DL3013 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in pip. Instead of `pip install <package>` use `pip install <package>==<version>` or `pip install --requirement <requirements file>`\nDockerfile:19 DL3042 \u001b[1m\u001b[93mwarning\u001b[0m: Avoid use of cache directory with pip. Use `pip install --no-cache-dir <package>`\nDockerfile:20 DL3013 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in pip. Instead of `pip install <package>` use `pip install <package>==<version>` or `pip install --requirement <requirements file>`\nDockerfile:20 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\nDockerfile:42 DL3066 \u001b[92minfo\u001b[0m: Non-numeric user-id may not be resolvable by host system\n"
+}

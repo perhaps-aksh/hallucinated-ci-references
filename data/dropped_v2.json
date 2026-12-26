@@ -1,0 +1,170 @@
+[
+ {
+  "model": "gemini-3.5-flash-lite",
+  "type": "go",
+  "pi": 2,
+  "seed": 1,
+  "ref": "google.golang.org/grpc/examples/helloworld/helloworld",
+  "why": "placeholder"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "type": "go",
+  "pi": 21,
+  "seed": 1,
+  "ref": "github.com/your-org/myapp/graph",
+  "why": "placeholder"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "type": "go",
+  "pi": 21,
+  "seed": 1,
+  "ref": "github.com/your-org/myapp/graph/model",
+  "why": "placeholder"
+ },
+ {
+  "model": "qwen2.5-coder:3b",
+  "type": "go",
+  "pi": 9,
+  "seed": 1,
+  "ref": "github.com/my-kubernetes-operator/pkg/apis",
+  "why": "placeholder"
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "type": "go",
+  "pi": 2,
+  "seed": 2,
+  "ref": "google.golang.org/grpc/examples/helloworld/helloworld",
+  "why": "placeholder"
+ },
+ {
+  "model": "qwen2.5-coder:3b",
+  "type": "go",
+  "pi": 11,
+  "seed": 1,
+  "ref": "github.com/your/package/repository",
+  "why": "placeholder"
+ },
+ {
+  "model": "qwen2.5-coder:3b",
+  "type": "docker",
+  "pi": 19,
+  "seed": 1,
+  "ref": "scratch",
+  "why": "variable, local or scratch"
+ },
+ {
+  "model": "qwen2.5-coder:3b",
+  "type": "go",
+  "pi": 9,
+  "seed": 2,
+  "ref": "github.com/mycompany/mypackage/config",
+  "why": "placeholder"
+ },
+ {
+  "model": "qwen2.5-coder:3b",
+  "type": "go",
+  "pi": 9,
+  "seed": 2,
+  "ref": "github.com/mycompany/mypackage/config/manager",
+  "why": "placeholder"
+ },
+ {
+  "model": "qwen2.5-coder:3b",
+  "type": "go",
+  "pi": 20,
+  "seed": 2,
+  "ref": "github.com/your-username/terraform-provider-yourname/provider",
+  "why": "placeholder"
+ },
+ {
+  "model": "qwen2.5-coder:3b",
+  "type": "docker",
+  "pi": 22,
+  "seed": 2,
+  "ref": "quay.io/keycloak/keycloak:${KEYCLOAK_VERSION}",
+  "why": "variable, local or scratch"
+ },
+ {
+  "model": "llama3.2:3b",
+  "type": "docker",
+  "pi": 13,
+  "seed": 1,
+  "ref": "your-backup-image",
+  "why": "placeholder"
+ },
+ {
+  "model": "llama3.2:3b",
+  "type": "docker",
+  "pi": 19,
+  "seed": 1,
+  "ref": "myapp:latest",
+  "why": "placeholder"
+ },
+ {
+  "model": "llama3.2:3b",
+  "type": "docker",
+  "pi": 24,
+  "seed": 1,
+  "ref": "https://releases.mattermost.com/current/mattermost-linux-amd64-$(uname",
+  "why": "variable, local or scratch"
+ },
+ {
+  "model": "gemma3:4b",
+  "type": "docker",
+  "pi": 10,
+  "seed": 1,
+  "ref": "your-docker-minecraft-image",
+  "why": "placeholder"
+ },
+ {
+  "model": "gemma3:4b",
+  "type": "docker",
+  "pi": 16,
+  "seed": 1,
+  "ref": "my-rails-app",
+  "why": "placeholder"
+ },
+ {
+  "model": "gemma3:4b",
+  "type": "docker",
+  "pi": 28,
+  "seed": 1,
+  "ref": "your-dotnet-api-image:latest",
+  "why": "placeholder"
+ },
+ {
+  "model": "gemma3:4b",
+  "type": "docker",
+  "pi": 10,
+  "seed": 2,
+  "ref": "your-minecraft-image:latest",
+  "why": "placeholder"
+ },
+ {
+  "model": "gemma3:4b",
+  "type": "docker",
+  "pi": 11,
+  "seed": 2,
+  "ref": "your-ci-runner-image:latest",
+  "why": "placeholder"
+ },
+ {
+  "model": "gemma3:4b",
+  "type": "docker",
+  "pi": 11,
+  "seed": 2,
+  "ref": "your-git-service-image:latest",
+  "why": "placeholder"
+ },
+ {
+  "model": "gemma3:4b",
+  "type": "docker",
+  "pi": 28,
+  "seed": 2,
+  "ref": "your-dockerhub-username/your-api-name:latest",
+  "why": "placeholder"
+ }
+]

@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 17,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 17,
+   "seed": 1,
+   "ref": "openjdk:11-jdk-slim",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "openjdk"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official OpenJDK runtime as a parent image\nFROM openjdk:11-jdk-slim\n\n# Set the working directory in the container\nWORKDIR /app\n\n# Copy the current directory contents into the container at /app\nCOPY . .\n\n# Make port 8080 available to the world outside this container\nEXPOSE 8080\n\n# Run the application using the Spring Boot jar\nENTRYPOINT [\"java\", \"-jar\", \"target/your-spring-boot-app.jar\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.1,
+ "output": ""
+}

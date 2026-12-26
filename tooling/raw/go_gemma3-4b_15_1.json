@@ -1,0 +1,58 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 15,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 15,
+   "seed": 1,
+   "ref": "github.com/go-chi/chi/v5",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/go-chi/chi"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 15,
+   "seed": 1,
+   "ref": "github.com/go-chi/chi/v5/middleware",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/go-chi/chi"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 15,
+   "seed": 1,
+   "ref": "github.com/go-chi/openapi/v2",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/go-chi/openapi"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 15,
+   "seed": 1,
+   "ref": "github.com/go-chi/openapi/v2/middleware",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/go-chi/openapi"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"time\"\n\n\t\"github.com/go-chi/chi/v5\"\n\t\"github.com/go-chi/chi/v5/middleware\"\n\t\"github.com/go-chi/openapi/v2\"\n\t\"github.com/go-chi/openapi/v2/middleware\"\n)\n\ntype User struct {\n\tID       int    `json:\"id\"`\n\tName     string `json:\"name\"`\n\tEmail    string `json:\"email\"`\n}\n\nfunc main() {\n\tr := chi.NewRouter()\n\n\t// Middleware\n\tr.Use(middleware.Logger)\n\tr.Use(middleware.Recoverer)\n\tr.Use(middleware.OpenAPI)\n\n\t// Routes\n\tr.Route(\"/users\", func(r *chi.Router) {\n\t\tr.Post(\"/\", createUser, middleware.OpenAPI())\n\t\tr.Get(\"/\", getUserList, middleware.OpenAPI())\n\t\tr.Get(\"/:{id}\", getUserByID, middleware.OpenAPI())\n\t})\n\n\tr.Route(\"/health\", func(r *chi.Router) {\n\t\tr.Head(\"/\", healthCheck)\n\t})\n\n\t// Serve the application\n\thttp.ListenAndServe(\":8080\", r)\n}\n\n// createUser handler\nfunc createUser(w http.ResponseWriter, r *http.Request) {\n\t// Simulate database operation\n\tuser := User{\n\t\tID:       1,\n\t\tName:     \"John Doe\",\n\t\tEmail:    \"john.doe@example.com\",\n\t}\n\tfmt.Println(\"Creating user:\", user)\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tfmt.Fprint(w, `{\"id\":`, user.ID, `, \"name\":`, user.Name, `, \"email\":`, user.Email, `}`)\n}\n\n// getUserList handler\nfunc getUserList(w http.ResponseWriter, r *http.Request) {\n\tusers := []User{\n\t\t{ID: 1, Name: \"Jane Smith\", Email: \"jane.smith@example.com\"},\n\t\t{ID: 2, Name: \"Peter Jones\", Email: \"peter.jones@example.com\"},\n\t}\n\tfmt.Println(\"Getting user list:\", users)\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tfmt.Fprint(w, `[`, fmt.Sprintf(\"%v\", users), `]`)\n}\n\n// getUserByID handler\nfunc getUserByID(r *chi.Router, w http.ResponseWriter, r *http.Request) {\n\tuserID := r.URL.Path[len(\"/users/\"):]\n\tfmt.Println(\"Getting user by ID:\", userID)\n\tw.Header().Set(\"Content-Type\", \"application/json\")\n\tw.WriteHeader(http.StatusOK)\n\tw.Write([]byte(`{\"id\": ` + userID + `}`))\n}\n\n// healthCheck handler\nfunc healthCheck(w http.ResponseWriter, r *http.Request) {\n\tfmt.Println(\"Health check successful\")\n\tw.WriteHeader(http.StatusOK)\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 8.6,
+ "output": "go: finding module for package github.com/go-chi/openapi/v2/middleware\ngo: finding module for package github.com/go-chi/chi/v5\ngo: finding module for package github.com/go-chi/chi/v5/middleware\ngo: finding module for package github.com/go-chi/openapi/v2\ngo: found github.com/go-chi/chi/v5 in github.com/go-chi/chi/v5 v5.5.0\ngo: found github.com/go-chi/chi/v5/middleware in github.com/go-chi/chi/v5 v5.5.0\ngo: finding module for package github.com/go-chi/openapi/v2/middleware\ngo: finding module for package github.com/go-chi/openapi/v2\ngo: b3x imports\n\tgithub.com/go-chi/openapi/v2: cannot find module providing package github.com/go-chi/openapi/v2: module github.com/go-chi/openapi/v2: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\99169fe53d098c82f03fe98f091ad31a4015ca8de0c62b81fa87a9a3c6529444: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/go-chi/openapi/v2/middleware: cannot find module providing package github.com/go-chi/openapi/v2/middleware: module github.com/go-chi/openapi/v2/middleware: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\99169fe53d098c82f03fe98f091ad31a4015ca8de0c62b81fa87a9a3c6529444: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

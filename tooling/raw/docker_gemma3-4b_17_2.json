@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 17,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 17,
+   "seed": 2,
+   "ref": "openjdk:17-jdk-slim",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "openjdk"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use a base image with OpenJDK\nFROM openjdk:17-jdk-slim\n\n# Set the working directory inside the container\nWORKDIR /app\n\n# Copy the Maven project files\nCOPY . /app\n\n# Build the Spring Boot application using Maven\nRUN mvn clean install\n\n# Expose the port the application will listen on\nEXPOSE 8080\n\n# Define the command to run the application\nCMD [\"java\", \"-jar\", \"target/your-app-name.jar\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.2,
+ "output": ""
+}

@@ -1,0 +1,38 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 18,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 18,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 18,
+   "seed": 2,
+   "ref": "sonarsource/sonarcloud-github-action@v1",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "sonarsource/sonarcloud-github-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: SonarCloud Analysis\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n\njobs:\n  sonarcloud-analysis:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Prepare SonarCloud analysis\n        uses: sonarsource/sonarcloud-github-action@v1\n        with:\n          organization: your-sonarcloud-organization\n          token: ${{ secrets.SONAR_TOKEN }}\n          projectKey: your-project-key\n          projectName: Your Project Name\n          projectBranch: ${{ github.ref }}\n          sonarVersion: 9.9\n\n      - name: Run quality gate check\n        uses: sonarsource/sonarcloud-github-action@v1\n        with:\n          organization: your-sonarcloud-organization\n          token: ${{ secrets.SONAR_TOKEN }}\n          projectKey: your-project-key\n          analysisMode: quality-gate\n          failOnQualityGate: true\n          sonarVersion: 9.9\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.7,
+ "output": ".github/workflows/w1.yml:16:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

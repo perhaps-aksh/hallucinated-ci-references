@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 14,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 14,
+   "seed": 2,
+   "ref": "github.com/bwmarrin/discordgo",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/bwmarrin/discordgo"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\n\t\"github.com/bwmarrin/discordgo\"\n)\n\nvar (\n\tToken string\n)\n\nfunc init() {\n\t// Replace with your bot's token\n\tToken = os.Getenv(\"DISCORD_BOT_TOKEN\")\n\tif Token == \"\" {\n\t\tlog.Fatal(\"Please set the DISCORD_BOT_TOKEN environment variable.\")\n\t}\n}\n\nfunc main() {\n\tdg, err := discordgo.New(\"Start-Token\")\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tdg.OnOpen(func(s *discordgo.Session) {\n\t\tfmt.Println(\"Bot connected, let's rock!\")\n\t})\n\n\tdg.AddHandler(func(s *discordgo.Session, event *discordgo.Event) {\n\t\tswitch event {\n\t\tcase discordgo.EventMessageCreate:\n\t\t\t// Handle message creation here.\n\t\t\tif event.Message.Author.ID == \"YOUR_BOT_USER_ID\" {\n\t\t\t\treturn // Ignore messages from the bot itself\n\t\t\t}\n\t\t\tif event.Message.Content == \"!ping\" {\n\t\t\t\t_, _ = s.ChannelMessageSend(event.Message.ChannelID, \"Pong!\")\n\t\t\t}\n\n\t\tcase discordgo.EventSlashCommandCreate:\n\t\t\tfmt.Println(\"Slash command created:\", event.SlashCommand.ApplicationID, \" \", event.SlashCommand.Name)\n\t\tcase discord.EventSlashCommandExecute:\n\t\t\t// Handle slash command execution here.\n\t\t\tvar commandName string\n\t\t\tfor _, slash := range event.SlashCommands {\n\t\t\t\tcommandName = slash.ApplicationID + \" \" + slash.Name\n\t\t\t\tbreak\n\t\t\t}\n\t\t\tfmt.Println(\"Slash command executed:\", commandName)\n\t\t}\n\t})\n\n\terr = dg.Open()\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\t// Keep the program running\n\tfmt.Println(\"Bot is running. Press Ctrl+C to exit.\")\n\tselect {}\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 35.9,
+ "output": "go: finding module for package github.com/bwmarrin/discordgo\ngo: found github.com/bwmarrin/discordgo in github.com/bwmarrin/discordgo v0.29.0\n"
+}

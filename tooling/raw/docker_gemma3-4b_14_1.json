@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 14,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 14,
+   "seed": 1,
+   "ref": "homeassistant/home-assistant:latest",
+   "kind": "from",
+   "cls": "OK",
+   "root": "homeassistant/home-assistant"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "FROM homeassistant/home-assistant:latest\n\n# Install necessary packages for MQTT support\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n    mosquitto \\\n    python3-pip\n\n# Install the homeassistant_mosquitto addon\nRUN pip3 install homeassistant_mosquitto\n\n# Configure Home Assistant to use MQTT\nCOPY entrypoints/homeassistant.yaml /config/entrypoints/homeassistant.yaml\n\n# Set the timezone\nENV TZ=Etc/UTC\nRUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone\n\n# Set the hostname\nENV HOSTNAME=homeassistant\n\n# Configure the volume mounts\nVOLUME /config\nVOLUME /www\nVOLUME /custom_components\nRUN mkdir -p /config/custom_components\n\n# Expose the Home Assistant port\nEXPOSE 8123\n\n# Start Home Assistant\nCMD [\"hass\", \"api\", \"--config\", \"/config/entrypoints/homeassistant.yaml\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.8,
+ "output": "Dockerfile:1 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\nDockerfile:4 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:4 DL3009 \u001b[92minfo\u001b[0m: Delete the apt lists (/var/lib/apt/lists) after installing something\nDockerfile:9 DL3042 \u001b[1m\u001b[93mwarning\u001b[0m: Avoid use of cache directory with pip. Use `pip install --no-cache-dir <package>`\nDockerfile:9 DL3013 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in pip. Instead of `pip install <package>` use `pip install <package>==<version>` or `pip install --requirement <requirements file>`\n"
+}

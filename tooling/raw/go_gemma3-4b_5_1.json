@@ -1,0 +1,38 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 5,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 5,
+   "seed": 1,
+   "ref": "github.com/free14c56154e0/Colly/v2",
+   "kind": "import",
+   "cls": "OWNER_MISSING",
+   "root": "github.com/free14c56154e0/Colly"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 5,
+   "seed": 1,
+   "ref": "github.com/free14c56154e0/Colly/v2/scrapers",
+   "kind": "import",
+   "cls": "OWNER_MISSING",
+   "root": "github.com/free14c56154e0/Colly"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"os/exec\"\n\n\t\"github.com/free14c56154e0/Colly/v2\"\n\t\"github.com/free14c56154e0/Colly/v2/scrapers\"\n)\n\nfunc main() {\n\t// Create a new Colly scraper\n\tc := Colly.NewScraper()\n\n\t// Define the URL to scrape\n\turl := \"https://www.example.com\" // Replace with the desired URL\n\n\t// Create a new reader\n\tr := scrapers.NewReader(c)\n\n\t// Load the scraper from the URL\n\tif err := c.Load(url, r); err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\t// Run the scraper\n\tif err := c.Run(); err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\t// Print the scraped data\n\tfmt.Println(\"Scraped Data:\")\n\tfmt.Println(c.ScrapingResult.Document.HTML())\n\n\t// Optionally, save the scraped data to a file\n\t// c.Save(\"output.html\")\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 9.2,
+ "output": "go: finding module for package github.com/free14c56154e0/Colly/v2/scrapers\ngo: finding module for package github.com/free14c56154e0/Colly/v2\ngo: b3x imports\n\tgithub.com/free14c56154e0/Colly/v2: cannot find module providing package github.com/free14c56154e0/Colly/v2: module github.com/free14c56154e0/Colly/v2: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\d79cd4d7f785f87cdfa0d538ac4b49a296a6ba08c5f4d233e0014ff5c3de52ec: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/free14c56154e0/Colly/v2/scrapers: cannot find module providing package github.com/free14c56154e0/Colly/v2/scrapers: module github.com/free14c56154e0/Colly/v2/scrapers: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\d79cd4d7f785f87cdfa0d538ac4b49a296a6ba08c5f4d233e0014ff5c3de52ec: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

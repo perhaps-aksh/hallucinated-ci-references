@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 2,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 2,
+   "seed": 1,
+   "ref": "php:8.0-fpm",
+   "kind": "from",
+   "cls": "OK",
+   "root": "php"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official PHP image as the parent image\nFROM php:8.0-fpm\n\n# Install necessary packages\nRUN apt-get update && apt-get install -y \\\n    mysql-client \\\n    unzip \\\n    && rm -rf /var/lib/apt/lists/*\n\n# Copy the WordPress files to the container\nCOPY . /var/www/html\n\n# Install WordPress\nRUN wget https://wordpress.org/latest.tar.gz \\\n    && tar -xzf latest.tar.gz \\\n    && mv wordpress/* /var/www/html/ \\\n    && rm -rf wordpress latest.tar.gz\n\n# Configure WordPress\nCOPY wp-config-sample.php /var/www/html/wp-config-sample.php\nENV DB_NAME wordpress\nENV DB_USER wordpress\nENV DB_PASSWORD wordpress\nENV DB_HOST mysql\nCOPY my.cnf /etc/mysql/conf.d/my.cnf\n\n# Expose the default WordPress port\nEXPOSE 80\n\n# Start Apache and PHP-FPM\nCMD [\"php-fpm\", \"-D\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.3,
+ "output": "Dockerfile:5 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:5 DL3015 \u001b[92minfo\u001b[0m: Avoid additional packages by specifying `--no-install-recommends`\nDockerfile:14 DL3047 \u001b[92minfo\u001b[0m: Avoid use of wget without progress bar. Use `wget --progress=dot:giga <url>`. Or consider using `-q` or `-nv` (shorthands for `--quiet` or `--no-verbose`).\nDockerfile:23 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\n"
+}

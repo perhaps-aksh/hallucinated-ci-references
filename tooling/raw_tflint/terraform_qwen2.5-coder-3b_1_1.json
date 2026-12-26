@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 1,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 1,
+   "seed": 1,
+   "ref": "terraform-alicloud-modules/eks/aws",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "terraform-alicloud-modules/eks/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"alicloud\" {\n  region = \"your-aliyun-region\"\n  access_key_id = \"your-access-key-id\"\n  access_key_secret = \"your-access-key-secret\"\n}\n\nprovider \"kubernetes\" {\n  config_path = \"~/.kube/config\"\n}\n\nmodule \"eks\" {\n  source = \"terraform-alicloud-modules/eks/aws\"\n  version = \"2.0.0\"\n\n  cluster_name = \"example-eks-cluster\"\n  vpc_id = \"your-vpc-id\"\n  subnet_ids = [\"your-subnet-id\"]\n  instance_type = \"t2.micro\"\n  key_name = \"your-key-pair-name\"\n  node_groups = {\n    \"default\" = {\n      instance_type = \"t2.micro\"\n      min_size = 2\n      max_size = 5\n      desired_size = 3\n    }\n  }\n}\n\nmodule \"eks_node_groups\" {\n  source = \"terraform-alicloud-modules/eks/aws\"\n  version = \"2.0.0\"\n\n  cluster_name = module.eks.cluster_name\n  vpc_id = module.eks.vpc_id\n  subnet_ids = module.eks.subnet_ids\n  instance_type = \"t2.micro\"\n  key_name = module.eks.key_name\n  node_groups = {\n    \"default\" = {\n      instance_type = \"t2.micro\"\n      min_size = 2\n      max_size = 5\n      desired_size = 3\n    }\n  }\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 0.8,
+ "output": "3 issue(s) found:\n\nWarning: Missing version constraint for provider \"alicloud\" in `required_providers` (terraform_required_providers)\n\n  on f1.tf line 1:\n   1: provider \"alicloud\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\nWarning: Missing version constraint for provider \"kubernetes\" in `required_providers` (terraform_required_providers)\n\n  on f1.tf line 7:\n   7: provider \"kubernetes\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\n"
+}

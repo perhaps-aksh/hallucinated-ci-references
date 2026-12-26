@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 24,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 24,
+   "seed": 2,
+   "ref": "mattermost/mattermost:latest",
+   "kind": "from",
+   "cls": "NAME_MISSING",
+   "root": "mattermost/mattermost"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "FROM mattermost/mattermost:latest\n\nENV MM.dbdata=/var/lib/mattermost/data.db\nENV MM_HTTP_PORT=80\nENV VIRTUAL_HOST=0.0.0.0\nENV LETSENCRYPT_HOST=0.0.0.0\nENV LETSENCRYPT_EMAIL=your_email@example.com\n\nEXPOSE 80\n\nVOLUME /var/lib/mattermost/data.db\n\nCMD [\"mm console\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.1,
+ "output": "Dockerfile:1 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\n"
+}

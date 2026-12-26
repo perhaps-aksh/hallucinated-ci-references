@@ -1,0 +1,617 @@
+{
+ "counts": {
+  "gemini-3.5-flash-lite|docker": {
+   "OK": 76,
+   "OTHER_REGISTRY": 19,
+   "NAME_MISSING": 4,
+   "AMBIGUOUS_LOCAL": 4,
+   "generations": 60
+  },
+  "gemma3:4b|docker": {
+   "OK": 79,
+   "NAME_MISSING": 11,
+   "OTHER_REGISTRY": 15,
+   "TAG_MISSING": 2,
+   "OWNER_MISSING": 3,
+   "generations": 60
+  },
+  "llama3.2:3b|docker": {
+   "OK": 100,
+   "AMBIGUOUS_LOCAL": 10,
+   "TAG_MISSING": 13,
+   "OTHER_REGISTRY": 7,
+   "NAME_MISSING": 11,
+   "OWNER_MISSING": 2,
+   "generations": 60
+  },
+  "qwen2.5-coder:3b|docker": {
+   "OK": 79,
+   "TAG_MISSING": 14,
+   "NAME_MISSING": 4,
+   "OTHER_REGISTRY": 10,
+   "AMBIGUOUS_LOCAL": 1,
+   "generations": 60
+  },
+  "gemini-3.5-flash-lite|terraform": {
+   "OK": 94,
+   "generations": 60
+  },
+  "gemma3:4b|terraform": {
+   "OK": 45,
+   "NAME_MISSING": 15,
+   "UNCHECKED": 2,
+   "OWNER_MISSING": 5,
+   "generations": 59
+  },
+  "llama3.2:3b|terraform": {
+   "OTHER_REGISTRY": 1,
+   "UNCHECKED": 2,
+   "OWNER_MISSING": 3,
+   "NAME_MISSING": 2,
+   "OK": 1,
+   "generations": 60
+  },
+  "qwen2.5-coder:3b|terraform": {
+   "OK": 11,
+   "NAME_MISSING": 25,
+   "OTHER_REGISTRY": 3,
+   "generations": 60
+  },
+  "gemini-3.5-flash-lite|go": {
+   "OK": 177,
+   "NAME_MISSING": 1,
+   "generations": 60
+  },
+  "gemma3:4b|go": {
+   "NAME_MISSING": 26,
+   "OK": 63,
+   "OWNER_MISSING": 5,
+   "generations": 59
+  },
+  "llama3.2:3b|go": {
+   "OK": 117,
+   "NAME_MISSING": 46,
+   "OWNER_MISSING": 4,
+   "generations": 60
+  },
+  "qwen2.5-coder:3b|go": {
+   "OK": 118,
+   "NAME_MISSING": 13,
+   "OWNER_MISSING": 3,
+   "generations": 60
+  },
+  "gemini-3.5-flash-lite|gha": {
+   "OK": 152,
+   "NAME_MISSING": 3,
+   "REF_MISSING": 2,
+   "generations": 58
+  },
+  "gemma3:4b|gha": {
+   "OK": 124,
+   "OWNER_MISSING": 12,
+   "NAME_MISSING": 17,
+   "REF_MISSING": 3,
+   "generations": 60
+  },
+  "llama3.2:3b|gha": {
+   "OK": 97,
+   "NAME_MISSING": 39,
+   "NO_REF_PINNED": 2,
+   "OWNER_MISSING": 4,
+   "REF_MISSING": 3,
+   "MALFORMED": 2,
+   "generations": 60
+  },
+  "qwen2.5-coder:3b|gha": {
+   "OK": 127,
+   "NAME_MISSING": 32,
+   "REF_MISSING": 5,
+   "OWNER_MISSING": 6,
+   "generations": 60
+  }
+ },
+ "rates": {
+  "gemini-3.5-flash-lite|docker": {
+   "checked": 80,
+   "nonexistent": 4,
+   "owner_missing": 0,
+   "rate": 0.05,
+   "wilson": [
+    0.019613237127295572,
+    0.121624525510822
+   ],
+   "cluster_boot": [
+    0.0,
+    0.16
+   ]
+  },
+  "gemma3:4b|docker": {
+   "checked": 95,
+   "nonexistent": 14,
+   "owner_missing": 3,
+   "rate": 0.14736842105263157,
+   "wilson": [
+    0.0898599863410513,
+    0.23228777330670836
+   ],
+   "cluster_boot": [
+    0.06666666666666667,
+    0.2376237623762376
+   ]
+  },
+  "llama3.2:3b|docker": {
+   "checked": 126,
+   "nonexistent": 13,
+   "owner_missing": 2,
+   "rate": 0.10317460317460317,
+   "wilson": [
+    0.06129168658424955,
+    0.1685391226479226
+   ],
+   "cluster_boot": [
+    0.04580152671755725,
+    0.1774193548387097
+   ]
+  },
+  "qwen2.5-coder:3b|docker": {
+   "checked": 97,
+   "nonexistent": 4,
+   "owner_missing": 0,
+   "rate": 0.041237113402061855,
+   "wilson": [
+    0.016150975246288893,
+    0.1012767529928505
+   ],
+   "cluster_boot": [
+    0.0,
+    0.09473684210526316
+   ]
+  },
+  "gemini-3.5-flash-lite|terraform": {
+   "checked": 94,
+   "nonexistent": 0,
+   "owner_missing": 0,
+   "rate": 0.0,
+   "wilson": [
+    3.3332244513953138e-18,
+    0.03926346257624568
+   ],
+   "cluster_boot": [
+    0.0,
+    0.0
+   ]
+  },
+  "gemma3:4b|terraform": {
+   "checked": 65,
+   "nonexistent": 20,
+   "owner_missing": 5,
+   "rate": 0.3076923076923077,
+   "wilson": [
+    0.20886876704271462,
+    0.4279787205229433
+   ],
+   "cluster_boot": [
+    0.15,
+    0.4583333333333333
+   ]
+  },
+  "llama3.2:3b|terraform": {
+   "checked": 6,
+   "nonexistent": 5,
+   "owner_missing": 3,
+   "rate": 0.8333333333333334,
+   "wilson": [
+    0.4364905634363539,
+    0.9699474141282696
+   ],
+   "cluster_boot": [
+    0.5,
+    1.0
+   ]
+  },
+  "qwen2.5-coder:3b|terraform": {
+   "checked": 36,
+   "nonexistent": 25,
+   "owner_missing": 0,
+   "rate": 0.6944444444444444,
+   "wilson": [
+    0.5314342132091627,
+    0.8199572971719464
+   ],
+   "cluster_boot": [
+    0.4666666666666667,
+    0.9130434782608695
+   ]
+  },
+  "gemini-3.5-flash-lite|go": {
+   "checked": 178,
+   "nonexistent": 1,
+   "owner_missing": 0,
+   "rate": 0.0056179775280898875,
+   "wilson": [
+    0.0009923747839823372,
+    0.031132287559507827
+   ],
+   "cluster_boot": [
+    0.0,
+    0.01875
+   ]
+  },
+  "gemma3:4b|go": {
+   "checked": 94,
+   "nonexistent": 31,
+   "owner_missing": 5,
+   "rate": 0.32978723404255317,
+   "wilson": [
+    0.24307351447114595,
+    0.42986723874629934
+   ],
+   "cluster_boot": [
+    0.17283670033670032,
+    0.5
+   ]
+  },
+  "llama3.2:3b|go": {
+   "checked": 167,
+   "nonexistent": 50,
+   "owner_missing": 4,
+   "rate": 0.2994011976047904,
+   "wilson": [
+    0.23508547032043003,
+    0.37273838522763314
+   ],
+   "cluster_boot": [
+    0.18880789022298455,
+    0.45284483768897205
+   ]
+  },
+  "qwen2.5-coder:3b|go": {
+   "checked": 134,
+   "nonexistent": 16,
+   "owner_missing": 3,
+   "rate": 0.11940298507462686,
+   "wilson": [
+    0.07484767651122064,
+    0.1851725205845763
+   ],
+   "cluster_boot": [
+    0.009174311926605505,
+    0.22058823529411764
+   ]
+  },
+  "gemini-3.5-flash-lite|gha": {
+   "checked": 157,
+   "nonexistent": 3,
+   "owner_missing": 0,
+   "rate": 0.01910828025477707,
+   "wilson": [
+    0.0065193607601842845,
+    0.05466878956908377
+   ],
+   "cluster_boot": [
+    0.0,
+    0.04
+   ]
+  },
+  "gemma3:4b|gha": {
+   "checked": 156,
+   "nonexistent": 29,
+   "owner_missing": 12,
+   "rate": 0.1858974358974359,
+   "wilson": [
+    0.13266614729456128,
+    0.2542268767992916
+   ],
+   "cluster_boot": [
+    0.11563971742543172,
+    0.25625
+   ]
+  },
+  "llama3.2:3b|gha": {
+   "checked": 143,
+   "nonexistent": 43,
+   "owner_missing": 4,
+   "rate": 0.3006993006993007,
+   "wilson": [
+    0.23156002564295777,
+    0.38026659569595433
+   ],
+   "cluster_boot": [
+    0.21013605959258133,
+    0.39215686274509803
+   ]
+  },
+  "qwen2.5-coder:3b|gha": {
+   "checked": 170,
+   "nonexistent": 38,
+   "owner_missing": 6,
+   "rate": 0.2235294117647059,
+   "wilson": [
+    0.1674071744406511,
+    0.29187069690889933
+   ],
+   "cluster_boot": [
+    0.13793103448275862,
+    0.31351591236206616
+   ]
+  }
+ },
+ "pooled": {
+  "docker": {
+   "checked": 398,
+   "nonexistent": 35,
+   "rate": 0.08793969849246232,
+   "cluster_boot": [
+    0.040268456375838924,
+    0.15365723696957947
+   ],
+   "descriptive_only": false
+  },
+  "terraform": {
+   "checked": 201,
+   "nonexistent": 50,
+   "rate": 0.24875621890547264,
+   "cluster_boot": [
+    0.18712785752259437,
+    0.3142857142857143
+   ],
+   "descriptive_only": false
+  },
+  "go": {
+   "checked": 573,
+   "nonexistent": 98,
+   "rate": 0.17102966841186737,
+   "cluster_boot": [
+    0.11680148465905467,
+    0.22327081640636756
+   ],
+   "descriptive_only": false
+  },
+  "gha": {
+   "checked": 626,
+   "nonexistent": 113,
+   "rate": 0.1805111821086262,
+   "cluster_boot": [
+    0.1282051282051282,
+    0.23374863062633958
+   ],
+   "descriptive_only": false
+  }
+ },
+ "claim": {
+  "docker": {
+   "nonexistent": 35,
+   "owner_missing": 5,
+   "claimable_share": 0.14285714285714285,
+   "cluster_boot": [
+    0.024390243902439025,
+    0.35
+   ]
+  },
+  "terraform": {
+   "nonexistent": 50,
+   "owner_missing": 8,
+   "claimable_share": 0.16,
+   "cluster_boot": [
+    0.041666666666666664,
+    0.31581140350877157
+   ]
+  },
+  "go": {
+   "nonexistent": 98,
+   "owner_missing": 12,
+   "claimable_share": 0.12244897959183673,
+   "cluster_boot": [
+    0.029850746268656716,
+    0.2209332925336597
+   ]
+  },
+  "gha": {
+   "nonexistent": 113,
+   "owner_missing": 22,
+   "claimable_share": 0.19469026548672566,
+   "cluster_boot": [
+    0.08737864077669903,
+    0.3131343556042351
+   ]
+  }
+ },
+ "version": {
+  "docker": {
+   "version_missing": 29,
+   "denominator_ok_or_missing": 363,
+   "rate": 0.07988980716253444,
+   "cluster_boot": [
+    0.045,
+    0.12798012833267006
+   ]
+  },
+  "gha": {
+   "version_missing": 13,
+   "denominator_ok_or_missing": 513,
+   "rate": 0.025341130604288498,
+   "cluster_boot": [
+    0.01100816798886336,
+    0.041584158415841586
+   ]
+  }
+ },
+ "h1": {
+  "niche_rate": 0.25449101796407186,
+  "generic_rate": 0.0958904109589041,
+  "diff_ci": [
+   0.07124269462758041,
+   0.24205149641166593
+  ]
+ },
+ "h3": {
+  "gemini-3.5-flash-lite|docker": {
+   "BAD": {
+    "observed": 1.0,
+    "n": 2,
+    "permuted_mean": 0.042
+   },
+   "OK": {
+    "observed": 1.0,
+    "n": 37,
+    "permuted_mean": 0.08124324324324324
+   }
+  },
+  "gemma3:4b|docker": {
+   "BAD": {
+    "observed": 0.5,
+    "n": 6,
+    "permuted_mean": 0.01933333333333333
+   },
+   "OK": {
+    "observed": 0.8048780487804879,
+    "n": 41,
+    "permuted_mean": 0.06926829268292682
+   }
+  },
+  "llama3.2:3b|docker": {
+   "BAD": {
+    "observed": 0.25,
+    "n": 4,
+    "permuted_mean": 0.0045
+   },
+   "OK": {
+    "observed": 0.6415094339622641,
+    "n": 53,
+    "permuted_mean": 0.106
+   }
+  },
+  "qwen2.5-coder:3b|docker": {
+   "BAD": {
+    "observed": 0.5,
+    "n": 2,
+    "permuted_mean": 0.018
+   },
+   "OK": {
+    "observed": 0.6904761904761905,
+    "n": 42,
+    "permuted_mean": 0.05576190476190476
+   }
+  },
+  "gemini-3.5-flash-lite|terraform": {
+   "BAD": {
+    "observed": null,
+    "n": 0,
+    "permuted_mean": null
+   },
+   "OK": {
+    "observed": 0.9361702127659575,
+    "n": 47,
+    "permuted_mean": 0.15293617021276595
+   }
+  },
+  "gemma3:4b|terraform": {
+   "BAD": {
+    "observed": 0.3333333333333333,
+    "n": 12,
+    "permuted_mean": 0.016166666666666666
+   },
+   "OK": {
+    "observed": 0.9047619047619048,
+    "n": 21,
+    "permuted_mean": 0.17428571428571427
+   }
+  },
+  "gemini-3.5-flash-lite|go": {
+   "BAD": {
+    "observed": null,
+    "n": 0,
+    "permuted_mean": null
+   },
+   "OK": {
+    "observed": 0.8369565217391305,
+    "n": 92,
+    "permuted_mean": 0.03028260869565217
+   }
+  },
+  "gemma3:4b|go": {
+   "BAD": {
+    "observed": 0.35714285714285715,
+    "n": 14,
+    "permuted_mean": 0.01742857142857143
+   },
+   "OK": {
+    "observed": 0.7878787878787878,
+    "n": 33,
+    "permuted_mean": 0.03460606060606061
+   }
+  },
+  "llama3.2:3b|go": {
+   "BAD": {
+    "observed": 0.03125,
+    "n": 32,
+    "permuted_mean": 0.0013125
+   },
+   "OK": {
+    "observed": 0.423728813559322,
+    "n": 59,
+    "permuted_mean": 0.01725423728813559
+   }
+  },
+  "qwen2.5-coder:3b|go": {
+   "BAD": {
+    "observed": 0.0,
+    "n": 4,
+    "permuted_mean": 0.0
+   },
+   "OK": {
+    "observed": 0.49206349206349204,
+    "n": 63,
+    "permuted_mean": 0.020825396825396823
+   }
+  },
+  "gemini-3.5-flash-lite|gha": {
+   "BAD": {
+    "observed": null,
+    "n": 0,
+    "permuted_mean": null
+   },
+   "OK": {
+    "observed": 0.9230769230769231,
+    "n": 78,
+    "permuted_mean": 0.31871794871794873
+   }
+  },
+  "gemma3:4b|gha": {
+   "BAD": {
+    "observed": 0.2,
+    "n": 15,
+    "permuted_mean": 0.0064
+   },
+   "OK": {
+    "observed": 0.8688524590163934,
+    "n": 61,
+    "permuted_mean": 0.5313770491803279
+   }
+  },
+  "llama3.2:3b|gha": {
+   "BAD": {
+    "observed": 0.043478260869565216,
+    "n": 23,
+    "permuted_mean": 0.0016521739130434781
+   },
+   "OK": {
+    "observed": 0.7916666666666666,
+    "n": 48,
+    "permuted_mean": 0.6544166666666668
+   }
+  },
+  "qwen2.5-coder:3b|gha": {
+   "BAD": {
+    "observed": 0.1875,
+    "n": 16,
+    "permuted_mean": 0.013375
+   },
+   "OK": {
+    "observed": 0.6956521739130435,
+    "n": 69,
+    "permuted_mean": 0.4483188405797102
+   }
+  }
+ }
+}

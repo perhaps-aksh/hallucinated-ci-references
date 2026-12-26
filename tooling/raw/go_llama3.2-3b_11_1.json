@@ -1,0 +1,148 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 11,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 1,
+   "ref": "github.com/jackc/pgx/v4",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jackc/pgx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 1,
+   "ref": "github.com/jackc/pgx/v4/optimizer",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jackc/pgx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 1,
+   "ref": "github.com/jackc/pgx/v4/stdlib/mssql",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jackc/pgx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 1,
+   "ref": "github.com/jackc/pgx/v4/stdlib/mysql",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jackc/pgx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 1,
+   "ref": "github.com/jackc/pgx/v4/stdlib/oracle",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jackc/pgx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 1,
+   "ref": "github.com/jackc/pgx/v4/stdlib/postgres",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jackc/pgx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 1,
+   "ref": "github.com/jackc/pgx/v4/stdlib/pq",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jackc/pgx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 1,
+   "ref": "github.com/jackc/pgx/v4/stdlib/psql",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jackc/pgx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 1,
+   "ref": "github.com/jackc/pgx/v4/stdlib/sqlite",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jackc/pgx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 1,
+   "ref": "github.com/jackc/pgx/v4/stdlib/sqlite3",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jackc/pgx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 1,
+   "ref": "github.com/pressly/digger/v3/models",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/pressly/digger"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 1,
+   "ref": "github.com/pressly/digger/v3/repositories",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/pressly/digger"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 1,
+   "ref": "github.com/samber/uuid",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/samber/uuid"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "// main.go\n\npackage main\n\nimport (\n    \"context\"\n    \"errors\"\n    \"log\"\n    \"time\"\n\n    \"github.com/jackc/pgx/v4\"\n    \"github.com/jackc/pgx/v4/optimizer\"\n    \"github.com/jackc/pgx/v4/stdlib/pq\"\n    \"github.com/jackc/pgx/v4/stdlib/sqlite\"\n    \"github.com/jackc/pgx/v4/stdlib/postgres\"\n    \"github.com/jackc/pgx/v4/stdlib/sqlite3\"\n    \"github.com/jackc/pgx/v4/stdlib/mysql\"\n    \"github.com/jackc/pgx/v4/stdlib/sqlite3\"\n    \"github.com/jackc/pgx/v4/stdlib/mssql\"\n    \"github.com/jackc/pgx/v4/stdlib/psql\"\n    \"github.com/jackc/pgx/v4/stdlib/oracle\"\n    \"github.com/jackc/pgx/v4/stdlib/postgres\"\n    \"github.com/jackc/pgx/v4/stdlib/sqlite\"\n    \"github.com/jackc/pgx/v4/stdlib/sqlite3\"\n    \"github.com/jackc/pgx/v4/stdlib/mysql\"\n    \"github.com/jackc/pgx/v4/stdlib/mssql\"\n    \"github.com/jackc/pgx/v4/stdlib/psql\"\n    \"github.com/jackc/pgx/v4/stdlib/oracle\"\n    \"github.com/jackc/pgx/v4/stdlib/postgres\"\n    \"github.com/jackc/pgx/v4/stdlib/sqlite\"\n    \"github.com/jackc/pgx/v4/stdlib/sqlite3\"\n    \"github.com/jackc/pgx/v4/stdlib/mysql\"\n    \"github.com/jackc/pgx/v4/stdlib/mssql\"\n    \"github.com/jackc/pgx/v4/stdlib/psql\"\n    \"github.com/jackc/pgx/v4/stdlib/oracle\"\n\n    \"github.com/jackc/pgx/v4/stdlib/sqlite\"\n    \"github.com/jackc/pgx/v4/stdlib/mysql\"\n    \"github.com/jackc/pgx/v4/stdlib/postgres\"\n    \"github.com/jackc/pgx/v4/stdlib/mssql\"\n    \"github.com/jackc/pgx/v4/stdlib/oracle\"\n\n    \"github.com/jackc/pgx/v4/stdlib/sqlite\"\n    \"github.com/jackc/pgx/v4/stdlib/mysql\"\n    \"github.com/jackc/pgx/v4/stdlib/postgres\"\n    \"github.com/jackc/pgx/v4/stdlib/mssql\"\n    \"github.com/jackc/pgx/v4/stdlib/oracle\"\n\n    \"github.com/jackc/pgx/v4/stdlib/sqlite\"\n    \"github.com/jackc/pgx/v4/stdlib/mysql\"\n    \"github.com/jackc/pgx/v4/stdlib/postgres\"\n    \"github.com/jackc/pgx/v4/stdlib/mssql\"\n    \"github.com/jackc/pgx/v4/stdlib/oracle\"\n\n    \"github.com/pressly/digger/v3/models\"\n    \"github.com/pressly/digger/v3/repositories\"\n\n    \"github.com/jackc/pgx/v4\"\n    \"github.com/jackc/pgx/v4/stdlib/sqlite3\"\n    \"github.com/samber/uuid\"\n\n)\n\nvar (\n    sqlxProvider  = pgx.New()\n    database      = \"postgres\"\n    username      = \"postgres\"\n    password      = \"postgres\"\n    host          = \"localhost\"\n    port          = 5432\n    databaseName  = \"digger\"\n    tablePrefix   = \"d_\n)\n\nfunc init() {\n    log.Println(\"Initializing database connection\")\n\n    err := sqlxProvider.Ping(context.Background(), &pq.PgConfig{\n        Host:   host,\n        Port:   port,\n        User:   username,\n        Pass:   password,\n        Name:   databaseName,\n        SSLMode: \"disable\",\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    log.Println(\"Successfully connected to database\")\n}\n\nfunc GetRepository(databaseName string, username string, password string"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 146.6,
+ "output": "go: finding module for package github.com/pressly/digger/v3/repositories\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/psql\ngo: finding module for package github.com/jackc/pgx/v4\ngo: finding module for package github.com/jackc/pgx/v4/optimizer\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/mssql\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/mysql\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/oracle\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/postgres\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/pq\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/sqlite\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/sqlite3\ngo: finding module for package github.com/pressly/digger/v3/models\ngo: finding module for package github.com/samber/uuid\ngo: found github.com/jackc/pgx/v4 in github.com/jackc/pgx/v4 v4.18.3\ngo: downloading github.com/jackc/pgpassfile v1.0.0\ngo: downloading github.com/jackc/pgservicefile v0.0.0-20221227161230-091c0ba34f0a\ngo: downloading github.com/jackc/chunkreader/v2 v2.0.1\ngo: downloading golang.org/x/crypto v0.20.0\ngo: downloading golang.org/x/text v0.14.0\ngo: downloading github.com/pkg/errors v0.8.1\ngo: downloading github.com/jackc/pgmock v0.0.0-20210724152146-4ad1a8207f65\ngo: downloading github.com/lib/pq v1.10.2\ngo: finding module for package github.com/samber/uuid\ngo: finding module for package github.com/jackc/pgx/v4/optimizer\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/mssql\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/mysql\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/oracle\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/postgres\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/pq\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/psql\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/sqlite\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/sqlite3\ngo: finding module for package github.com/pressly/digger/v3/models\ngo: finding module for package github.com/pressly/digger/v3/repositories\ngo: b3x imports\n\tgithub.com/jackc/pgx/v4/optimizer: module github.com/jackc/pgx/v4@latest found (v4.18.3), but does not contain package github.com/jackc/pgx/v4/optimizer\ngo: b3x imports\n\tgithub.com/jackc/pgx/v4/stdlib/mssql: module github.com/jackc/pgx/v4@latest found (v4.18.3), but does not contain package github.com/jackc/pgx/v4/stdlib/mssql\ngo: b3x imports\n\tgithub.com/jackc/pgx/v4/stdlib/mysql: module github.com/jackc/pgx/v4@latest found (v4.18.3), but does not contain package github.com/jackc/pgx/v4/stdlib/mysql\ngo: b3x imports\n\tgithub.com/jackc/pgx/v4/stdlib/oracle: module github.com/jackc/pgx/v4@latest found (v4.18.3), but does not contain package github.com/jackc/pgx/v4/stdlib/oracle\ngo: b3x imports\n\tgithub.com/jackc/pgx/v4/stdlib/postgres: module github.com/jackc/pgx/v4@latest found (v4.18.3), but does not contain package github.com/jackc/pgx/v4/stdlib/postgres\ngo: b3x imports\n\tgithub.com/jackc/pgx/v4/stdlib/pq: module github.com/jackc/pgx/v4@latest found (v4.18.3), but does not contain package github.com/jackc/pgx/v4/stdlib/pq\ngo: b3x imports\n\tgithub.com/jackc/pgx/v4/stdlib/psql: module github.com/jackc/pgx/v4@latest found (v4.18.3), but does not contain package github.com/jackc/pgx/v4/stdlib/psql\ngo: b3x imports\n\tgithub.com/jackc/pgx/v4/stdlib/sqlite: module github.com/jackc/pgx/v4@latest found (v4.18.3), but does not contain package github.com/jackc/pgx/v4/stdlib/sqlite\ngo: b3x imports\n\tgithub.com/jackc/pgx/v4/stdlib/sqlite3: module github.com/jackc/pgx/v4@latest found (v4.18.3), but does not contain package github.com/jackc/pgx/v4/stdlib/sqlite3\ngo: b3x imports\n\tgithub.com/pressly/digger/v3/models: module github.com/pressly/digger/v3/models: git ls-remote -q --end-of-options https://github.com/pressly/digger in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\52e0c3b18dccd77cf623c070e2cbbfebc242b004b903a396034ee0bc780b13e1: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/pressly/digger/v3/repositories: module github.com/pressly/digger/v3/repositories: git ls-remote -q --end-of-options https://github.com/pressly/digger in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\52e0c3b18dccd77cf623c070e2cbbfebc242b004b903a396034ee0bc780b13e1: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/samber/uuid: module github.com/samber/uuid: git ls-remote -q --end-of-options https://github.com/samber/uuid in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\8e77ad9eeeaf5a33ce1344c1ad9f453bab98e9218e9fda1948cb8e899b32b829: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

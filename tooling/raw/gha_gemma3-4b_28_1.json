@@ -1,0 +1,48 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 28,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 28,
+   "seed": 1,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 28,
+   "seed": 1,
+   "ref": "actions/upload-artifact@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/upload-artifact"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 28,
+   "seed": 1,
+   "ref": "free7af94e30c0/checkov-action@v3",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "free7af94e30c0/checkov-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Checkov Scan - Terraform\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n\njobs:\n  checkov:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Set up Checkov\n        uses: free7af94e30c0/checkov-action@v3\n\n      - name: Run Checkov\n        id: checkov\n        with:\n          framework: terraform\n          skip-cargo: true\n          skip-helm: false\n          skip-gitea: false\n          skip-k8s: false\n          skip-json: false\n          skip-vault: false\n          skip-tfplan: false\n          skip-ignore: false\n          ignore-paths: |\n            .checkov\n            terraform.tfvars\n            .terraform\n          report-checkov-checkov-path: checkov-results.json\n\n      - name: Upload Checkov Results\n        if: steps.checkov.outputs.checkov_checkov_checkov_path != ''\n        uses: actions/upload-artifact@v3\n        with:\n          name: checkov-results\n          path: checkov-results.json\n          if_no_files_found: fail\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.0,
+ "output": ".github/workflows/w1.yml:16:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:21:9: step must run script with \"run\" section or run action with \"uses\" section [syntax-check]\n.github/workflows/w1.yml:41:15: the runner of \"actions/upload-artifact@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

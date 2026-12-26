@@ -1,0 +1,38 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 18,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 18,
+   "seed": 2,
+   "ref": "github.com/jinzhu/gorm",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jinzhu/gorm"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 18,
+   "seed": 2,
+   "ref": "github.com/jinzhu/gorm/driver/sqlite",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jinzhu/gorm"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\n\t\"github.com/jinzhu/gorm\"\n\t_ \"github.com/jinzhu/gorm/driver/sqlite\"\n)\n\n// User struct represents a user in the database\ntype User struct {\n\tID        uint\n\tName      string\n\tEmail     string\n}\n\nfunc main() {\n\t// Open a database connection\n\tdb, err := gorm.Open(\"sqlite:///test.db\", &gorm.Config{})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\t// Auto Migrate the schema\n\tdb.AutoMigrate(&User{})\n\n\t// Create a new user\n\tnewuser := User{Name: \"John Doe\", Email: \"john.doe@example.com\"}\n\tresult := db.Create(&newuser)\n\tif result.Error != nil {\n\t\tlog.Fatal(result.Error)\n\t}\n\tfmt.Println(\"New user created with ID:\", newuser.ID)\n\n\t// Read all users\n\tvar users []User\n\tdb.Find(&users)\n\tfmt.Println(\"\\nAll users:\")\n\tfor _, user := range users {\n\t\tfmt.Printf(\"ID: %d, Name: %s, Email: %s\\n\", user.ID, user.Name, user.Email)\n\t}\n\n\t// Update a user\n\tvar userToUpdate User\n\tdb.First(&userToUpdate, 1) // Find user with ID 1\n\tif userToUpdate.ID == 0 {\n\t\tfmt.Println(\"\\nUser with ID 1 not found.\")\n\t\treturn\n\t}\n\tuserToUpdate.Name = \"Jane Doe\"\n\tresult = db.Save(&userToUpdate)\n\tif result.Error != nil {\n\t\tlog.Fatal(result.Error)\n\t}\n\tfmt.Println(\"\\nUser updated successfully.\")\n\n\t// Delete a user\n\tvar userToDelete User\n\tdb.First(&userToDelete, 2) // Find user with ID 2\n\tif userToDelete.ID == 0 {\n\t\tfmt.Println(\"\\nUser with ID 2 not found.\")\n\t\treturn\n\t}\n\tresult = db.Delete(&userToDelete)\n\tif result.Error != nil {\n\t\tlog.Fatal(result.Error)\n\t}\n\tfmt.Println(\"\\nUser deleted successfully.\")\n\n\t// Verify deletion\n\tvar usersAfterDeletion []User\n\tdb.Find(&usersAfterDeletion)\n\tfmt.Println(\"\\nAll users after deletion:\")\n\tfor _, user := range usersAfterDeletion {\n\t\tfmt.Printf(\"ID: %d, Name: %s, Email: %s\\n\", user.ID, user.Name, user.Email)\n\t}\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 42.1,
+ "output": "go: finding module for package github.com/jinzhu/gorm/driver/sqlite\ngo: finding module for package github.com/jinzhu/gorm\ngo: found github.com/jinzhu/gorm in github.com/jinzhu/gorm v1.9.16\ngo: finding module for package github.com/jinzhu/gorm/driver/sqlite\ngo: b3x imports\n\tgithub.com/jinzhu/gorm/driver/sqlite: module github.com/jinzhu/gorm@latest found (v1.9.16), but does not contain package github.com/jinzhu/gorm/driver/sqlite\n"
+}

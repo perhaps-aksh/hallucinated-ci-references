@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 16,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 16,
+   "seed": 2,
+   "ref": "cloud.google.com/storage/bucket",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "cloud.google.com/storage"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"flag\"\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\t\"strings\"\n\n\t\"cloud.google.com/storage/bucket\"\n)\n\nvar (\n\tbucketName = flag.String(\"bucket\", \"\", \"Name of the Google Cloud Storage bucket\")\n\tobjectName = flag.String(\"object\", \"\", \"Name of the object to upload\")\n\tfilePath   = flag.String(\"file\", \"\", \"Path to the file to upload\")\n)\n\nfunc main() {\n\tflag.Parse()\n\n\tif *bucketName == \"\" || *objectName == \"\" || *filePath == \"\" {\n\t\tfmt.Println(\"Usage: go run main.go -bucket <bucket_name> -object <object_name> -file <file_path>\")\n\t\tos.Exit(1)\n\t}\n\n\t// Create a new bucket client\n\tb, err := bucket.NewClient(*bucketName)\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to create bucket client: %v\", err)\n\t}\n\tdefer b.Close()\n\n\t// Upload the file\n\terr = b.UploadString(*objectName, *filePath)\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to upload file: %v\", err)\n\t}\n\n\tfmt.Printf(\"File %s uploaded to gs://%s/%s\\n\", *filePath, *bucketName, *objectName)\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 11.3,
+ "output": "go: finding module for package cloud.google.com/storage/bucket\ngo: b3x imports\n\tcloud.google.com/storage/bucket: cannot find module providing package cloud.google.com/storage/bucket: unrecognized import path \"cloud.google.com/storage/bucket\": parsing cloud.google.com/storage/bucket: XML syntax error on line 1: expected attribute name in element\n"
+}

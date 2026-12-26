@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 18,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 18,
+   "seed": 1,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 18,
+   "seed": 1,
+   "ref": "appleboy/sonarqube-check@v1.0.0",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "appleboy/sonarqube-check"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: SonarCloud Analysis\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  sonarcloud:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Install SonarCloud CLI\n        run: |\n          curl -sSL https://cli-sonarcloud.io/install | sh -s --quiet\n\n      - name: Configure SonarCloud\n        env:\n          SONARCLOUD_TOKEN: ${{ secrets.SONARCLOUD_TOKEN }}\n          SONARCLOUD_PROJECT_KEY: ${{ secrets.SONARCLOUD_PROJECT_KEY }}\n          SONARCLOUD Organisation: ${{ secrets.SONARCLOUD_ORGANISATION }}\n        run: |\n          sonarcloud login --token $SONARCLOUD_TOKEN\n          sonarcloud project --key $SONARCLOUD_PROJECT_KEY --organisation $SONARCLOUD_ORGANISATION\n\n      - name: Analyze code\n        env:\n          SONARCLOUD_TOKEN: ${{ secrets.SONARCLOUD_TOKEN }}\n          SONARCLOUD_PROJECT_KEY: ${{ secrets.SONARCLOUD_PROJECT_KEY }}\n          SONARCLOUD_ORGANISATION: ${{ secrets.SONARCLOUD_ORGANISATION }}\n        run: |\n          sonarcloud analyze --token $SONARCLOUD_TOKEN --project-key $SONARCLOUD_PROJECT_KEY --organisation $SONARCLOUD_ORGANISATION\n\n      - name: Check quality gate\n        uses: appleboy/sonarqube-check@v1.0.0\n        env:\n          SONARQUBE_TOKEN: ${{ secrets.SONARQUBE_TOKEN }}\n          SONARQUBE_TOKEN_TYPE: sonarcloud\n        with:\n          sonarqube: |\n            -server=$SONARQUBE_URL\n            -token=$SONARQUBE_TOKEN\n            -projectKey=$SONARQUBE_PROJECT_KEY\n            -sonarcloudOrganization=$SONARQUBE_ORGANISATION\n\n      - name: Fail job if quality gate fails\n        if: fail()\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.8,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:23:11: environment variable name \"SONARCLOUD Organisation\" is invalid. '&', '=' and spaces should not be contained [env-var]\n.github/workflows/w1.yml:48:9: step must run script with \"run\" section or run action with \"uses\" section [syntax-check]\n.github/workflows/w1.yml:49:13: undefined function \"fail\". available functions are \"always\", \"cancelled\", \"case\", \"contains\", \"endswith\", \"failure\", \"format\", \"fromjson\", \"hashfiles\", \"join\", \"startswith\", \"success\", \"tojson\" [expression]\n"
+}

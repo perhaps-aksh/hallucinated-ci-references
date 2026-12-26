@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 21,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 21,
+   "seed": 2,
+   "ref": "traefik:latest",
+   "kind": "from",
+   "cls": "OK",
+   "root": "traefik"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use the official Traefik official image\nFROM traefik:latest\n\n# Set the environment variables\nENV TRAEFIK_QUIET=true\nENV TRAEFIK_LOGGING_LEVEL=info\nENV TRAEFIK_WEB_UI=true\n\n# Copy traefik.toml configuration file\nCOPY traefik.toml /etc/traefik/\n\n# Enable ACME for automatic TLS\nRUN traefik --certificatesresolvers.myresolver.acme.email=your-email@example.com --certificatesresolvers.myresolver.acme.storage=/etc/traefik/acme.json\n\n# Expose the default Traefik port\nEXPOSE 80 443\n\n# Start Traefik\nCMD [\"traefik\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.4,
+ "output": "Dockerfile:2 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\n"
+}

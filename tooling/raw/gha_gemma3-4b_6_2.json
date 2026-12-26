@@ -1,0 +1,48 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 6,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 6,
+   "seed": 2,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 6,
+   "seed": 2,
+   "ref": "actions/setup-go@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-go"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 6,
+   "seed": 2,
+   "ref": "codecov/codecov-action@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "codecov/codecov-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Go Tests with Race Detector and Coverage\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n\njobs:\n  go-test:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n\n      - name: Set up Go\n        uses: actions/setup-go@v4\n        with:\n          go_version: \"1.21.5\"  # Specify your Go version\n\n      - name: Run Go Tests with Race Detector\n        run: |\n          go test -race -v ./...\n\n      - name: Generate Coverage Report\n        run: |\n          go test -coverprofile=\"./coverage.txt\" ./...\n\n      - name: Upload Coverage to Codecov\n        uses: codecov/codecov-action@v3\n        with:\n          token: ${{ secrets.CODECOV_TOKEN }}\n          name: coverage\n          fail_on_branch: true\n          directories: .\n          verbose: true\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.7,
+ "output": ".github/workflows/w1.yml:15:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:18:15: the runner of \"actions/setup-go@v4\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:31:15: the runner of \"codecov/codecov-action@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "terraform",
+ "pi": 16,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 16,
+   "seed": 2,
+   "ref": "hashicorp/aws",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/aws"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 16,
+   "seed": 2,
+   "ref": "terraform-aws-modules/alb/aws",
+   "kind": "module",
+   "cls": "OK",
+   "root": "terraform-aws-modules/alb/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_version = \">= 1.0.0\"\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.0\"\n    }\n  }\n}\n\nprovider \"aws\" {\n  region = var.aws_region\n}\n\nvariable \"aws_region\" {\n  type    = string\n  default = \"us-east-1\"\n}\n\n# --- VPC & Networking (Using default for simplicity, recommend custom in production) ---\n\ndata \"aws_vpc\" \"default\" {\n  default = true\n}\n\ndata \"aws_subnets\" \"default\" {\n  filter {\n    name   = \"vpc-id\"\n    values = [data.aws_vpc.default.id]\n  }\n}\n\n# --- Security Groups ---\n\nresource \"aws_security_group\" \"alb\" {\n  name        = \"ecs-alb-sg\"\n  description = \"Allow inbound HTTP traffic to ALB\"\n  vpc_id      = data.aws_vpc.default.id\n\n  ingress {\n    from_port   = 80\n    to_port     = 80\n    protocol    = \"tcp\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n\n  egress {\n    from_port   = 0\n    to_port     = 0\n    protocol    = \"-1\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n}\n\nresource \"aws_security_group\" \"ecs_tasks\" {\n  name        = \"ecs-tasks-sg\"\n  description = \"Allow inbound traffic from ALB only\"\n  vpc_id      = data.aws_vpc.default.id\n\n  ingress {\n    from_port       = 80\n    to_port         = 80\n    protocol        = \"tcp\"\n    security_groups = [aws_security_group.alb.id]\n  }\n\n  egress {\n    from_port   = 0\n    to_port     = 0\n    protocol    = \"-1\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n}\n\n# --- ALB Module (Public Registry) ---\n\nmodule \"alb\" {\n  source  = \"terraform-aws-modules/alb/aws\"\n  version = \"~> 9.0\"\n\n  name               = \"ecs-fargate-alb\"\n  load_balancer_type = \"application\"\n  vpc_id             = data.aws_vpc.default.id\n  subnets            = data.aws_subnets.default.ids\n  security_groups    = [aws_security_group.alb.id]\n\n  listeners = {\n    http = {\n      port     = 80\n      protocol = \"HTTP\"\n      forward = {\n        target_group_key = \"ecs_tg\"\n      }\n    }\n  }\n\n  target_groups = {\n    ecs_tg = {\n      name             = \"ecs-fargate-tg\"\n      backend_protocol = \"HTTP\"\n      backend_port     = 80\n      target_type      = \"ip\"\n      vpc_id           = data.aws_vpc.default.id\n      health_check = {\n        path                = \"/\"\n        healthy_threshold   = 3\n        unhealthy_threshold = 3\n        timeout             = 5\n        interval            = 30\n        matcher             = \"200\"\n      }\n    }\n  }\n}\n\n# --- ECS Cluster ---\n\nresource \"aws_ecs_cluster\" \"this\" {\n  name = \"ecs-fargate-cluster\"\n}\n\n# --- ECS Task Definition ---\n\nresource \"aws_ecs_task_definition\" \"this\" {\n  family                   = \"web-app\"\n  network_mode             = \"awsvpc\"\n  requires_compatibilities = [\"FARGATE\"]\n  cpu                      = \"256\"\n  memory                   = \"512\"\n  execution_role_arn       = aws_iam_role.ecs_execution_role.arn\n\n  container_definitions = jsonencode([\n    {\n      name      = \"web\"\n      image     = \"public.ecr.aws/docker/library/nginx:alpine\"\n      essential = true\n      portMappings = [\n        {\n          containerPort = 80\n          hostPort      = 80\n        }\n      ]\n    }\n  ])\n}\n\n# --- ECS Service ---\n\nresource \"aws_ecs_service\" \"this\" {\n  name            = \"web-service\"\n  cluster         = aws_ecs_cluster.this.id\n  task_definition = aws_ecs_task_definition.this.arn\n  desired_count   = 2\n  launch_type     = \"FARGATE\"\n\n  network_configuration {\n    subnets          = data.aws_subnets.default.ids\n    security_groups  = [aws_security_group.ecs_tasks.id]\n    assign_public_ip = true\n  }\n\n  load_balancer {\n    target_group_arn = module.alb.target_group_arns[0]\n    container_name   = \"web\"\n    container_port   = 80\n  }\n\n  depends_on = [module.alb]\n}\n\n# --- IAM Roles for ECS ---\n\nresource \"aws_iam_role\" \"ecs_execution_role\" {\n  name = \"ecs_task_execution_role\"\n\n  assume_role_policy = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Action = \"sts:AssumeRole\"\n        Effect = \"Allow\"\n        Principal = {\n          Service = \"ecs-tasks.amazonaws.com\"\n        }\n      }\n    ]\n  })\n}\n\nresource \"aws_iam_role_policy_attachment\" \"ecs_execution_role_policy\" {\n  role       = aws_iam_role.ecs_execution_role.name\n  policy_arn = \"arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy\"\n}\n\n# --- Outputs ---\n\noutput \"alb_dns_name\" {\n  description = \"The DNS name of the load balancer\"\n  value       = module.alb.dns_name\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 1.5,
+ "output": ""
+}

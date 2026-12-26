@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 9,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 9,
+   "seed": 2,
+   "ref": "hashicorp/aws",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.0\"\n    }\n  }\n}\n\n# Configure the AWS Provider\nprovider \"aws\" {\n  region = \"us-east-1\" # Replace with your desired region\n}\n\n# ----------------------------------------------------------------------------\n# Lambda Function\n# ----------------------------------------------------------------------------\n\nresource \"aws_lambda_function\" \"default\" {\n  function_name = \"my-lambda-function\"\n  role_arn      = \"arn:aws:iam::YOUR_ACCOUNT_ID:role/YOUR_LAMBDA_ROLE\"  # Replace with your Lambda execution role ARN\n  handler      = \"index.handler\"\n  runtime      = \"nodejs18.x\" # Or your preferred runtime\n\n  # You can add more configuration here, like memory size, timeout, etc.\n  # memory_size = 128\n  # timeout = 30\n\n  # Optional:  Add environment variables\n  # environment {\n  #   variables = {\n  #     MY_VARIABLE = \"some_value\"\n  #   }\n  # }\n\n  # Optional: Add layers\n  # layers = [\n  #   \"arn:aws:lambda:us-east-1:YOUR_ACCOUNT_ID:layer:my-layer\" # Replace with your layer ARN\n  # ]\n}\n\n# ----------------------------------------------------------------------------\n# API Gateway\n# ----------------------------------------------------------------------------\n\nresource \"aws_api_gateway_proxy_integration\" \"default\" {\n  api_id               = \"my-api\"  # Replace with your API Gateway API ID\n  integration_name     = \"my-lambda-integration\"\n  integration_type     = \"Lambda\"\n  handler              = \"${aws_lambda_function.default.function_name}\"\n  payload_format_version = \"1.0\" # or 2.0 if your lambda supports it\n  http_method_mappings {\n    additional_request_headers = {\n      \"Content-Type\" = \"application/json\"\n    }\n    http_method = \"ANY\"\n  }\n  api_gateway_base_path = \"/my-function\"\n}\n\n\nresource \"aws_api_gateway_route\" \"default\" {\n  route_key             = \"ANY\"\n  target_ref            = aws_api_gateway_proxy_integration.default.integration_uri\n  api_id                = \"my-api\" # Replace with your API Gateway API ID\n}\n\n\nresource \"aws_api_gateway_api\" \"default\" {\n  name = \"my-api\"  # Replace with your API Gateway API name\n  protocol = \"HTTP\"\n}\n\n\n\n# ----------------------------------------------------------------------------\n# Permissions for Lambda\n# ----------------------------------------------------------------------------\n\n#  This is a simplified example.  In a real-world scenario, you'll likely\n#  want to restrict the Lambda function's permissions to the minimum required.\n\n# resource \"aws_iam_policy\" \"lambda_execution\" {\n#   name        = \"lambda-execution-policy\"\n#   description = \"Policy for Lambda execution\"\n#   policy = jsonencode({\n#     Version = \"2012-10-17\"\n#     Statement = [\n#       {\n#         Action = [\"logs:CreateLogGroup\", \"logs:CreateLogStream\", \"logs:PutLogEvents\"]\n#       }\n#     ]\n#   })\n# }\n\n# resource \"aws_iam_role\" \"lambda_role\" {\n#   name = \"lambda-execution-role\"\n#   assume_role_policy = jsonencode({\n#     Version = \"2012-10-17\"\n#     Statement = [\n#       {\n#         Action = \"sts:AssumeRole\"\n#       }\n#     ]\n#   })\n#   # Replace with your desired policy\n#   assume_role"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 2.6,
+ "output": "2 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n   1: terraform {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\nWarning: [Fixable] Interpolation-only expressions are deprecated in Terraform v0.12.14 (terraform_deprecated_interpolation)\n\n  on f1.tf line 50:\n  50:   handler              = \"${aws_lambda_function.default.function_name}\"\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_deprecated_interpolation.md\n\n"
+}

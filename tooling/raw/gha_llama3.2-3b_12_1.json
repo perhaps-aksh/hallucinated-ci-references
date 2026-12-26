@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 12,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 12,
+   "seed": 1,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 12,
+   "seed": 1,
+   "ref": "actions/label-action@v2",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "actions/label-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Label PR\n\non:\n  pull_request:\n    branches:\n      - main\n    types:\n      - merge\n\njobs:\n  label:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Get changed files\n        run: |\n          changed_files=$(git diff --name-only HEAD~1..HEAD | grep -v 'node_modules/' | tr '\\n' ',')\n          if [ -n \"$changed_files\" ]; then\n            echo \"Changed files: $changed_files\"\n          else\n            echo \"No changed files found.\"\n          fi\n\n      - name: Label PR\n        uses: actions/label-action@v2\n        with:\n          label: \"${changed_files#*, }\"\n          context: \"PR\"\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.3,
+ "output": ".github/workflows/w1.yml:8:9: invalid activity type \"merge\" for \"pull_request\" Webhook event. available types are \"assigned\", \"auto_merge_disabled\", \"auto_merge_enabled\", \"closed\", \"converted_to_draft\", \"demilestoned\", \"dequeued\", \"edited\", \"enqueued\", \"labeled\", \"locked\", \"milestoned\", \"opened\", \"ready_for_review\", \"reopened\", \"review_request_removed\", \"review_requested\", \"synchronize\", \"unassigned\", \"unlabeled\", \"unlocked\" [events]\n.github/workflows/w1.yml:15:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

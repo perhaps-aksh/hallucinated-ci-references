@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 13,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 13,
+   "seed": 1,
+   "ref": "confluentinc/confluent-cloud",
+   "kind": "provider",
+   "cls": "NAME_MISSING",
+   "root": "confluentinc/confluent-cloud"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    confluent_cloud = {\n      source  = \"confluentinc/confluent-cloud\"\n      version = \"~> 1.15\"\n    }\n  }\n}\n\n# Configure Confluent Cloud API Key and Secret\nterraform.tfvars {\n  confluent_cloud_api_key = \"YOUR_CONFLUENT_CLOUD_API_KEY\"\n  confluent_cloud_api_secret = \"YOUR_CONFLUENT_CLOUD_API_SECRET\"\n}\n\n# Create a Confluent Cloud Cluster\nresource \"confluentinc_cloud_cluster\" \"kafka_cluster\" {\n  name             = \"my-kafka-cluster\"\n  region           = \"us-east-1\"\n  confluent_cloud_api_key = confluent_cloud_api_key\n  confluent_cloud_api_secret = confluent_cloud_api_secret\n\n  # Configuration options - adjust as needed\n  config_max_bytes = 104857600  # 100MB\n  num_nodes       = 3\n  operation_timeout = 600 # seconds\n}\n\n# Create a Confluent Cloud Kafka User\nresource \"confluentinc_cloud_user\" \"kafka_user\" {\n  name             = \"my-kafka-user\"\n  cluster_id       = confluent_cloud_cluster.kafka_cluster.id\n  confluent_cloud_api_key = confluent_cloud_api_key\n  confluent_cloud_api_secret = confluent_cloud_api_secret\n  # You can customize more user settings here.\n}\n\n# Create a Confluent Cloud Kafka Security Config\nresource \"confluentinc_cloud_security_config\" \"kafka_security_config\" {\n  name             = \"my-kafka-security-config\"\n  cluster_id       = confluent_cloud_cluster.kafka_cluster.id\n  confluent_cloud_api_key = confluent_cloud_api_key\n  confluent_cloud_api_secret = confluent_cloud_api_secret\n\n  # This is a basic security configuration.  Adjust as needed for production.\n  ssl_enabled = true\n  ssl_certificate_authority_custom = \"YOUR_SSL_CERTIFICATE_AUTHORITY_CUSTOM\" # Replace with your CA.\n}\n\n# Output the Kafka cluster's bootstrap address\noutput \"kafka_bootstrap_address\" {\n  value = confluent_cloud_cluster.kafka_cluster.bootstrap_address\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.2,
+ "output": "Failed to load the root module; f1.tf:11,1-10: Argument or block definition required; An argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.:\n\nError: Argument or block definition required\n\n  on f1.tf line 11:\n  11: terraform.tfvars {\n\nAn argument or block definition is required here. To set an argument, use the equals sign \"=\" to introduce the argument value.\n\n"
+}

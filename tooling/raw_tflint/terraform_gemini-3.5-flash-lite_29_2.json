@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "terraform",
+ "pi": 29,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 29,
+   "seed": 2,
+   "ref": "hashicorp/aws",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_version = \">= 1.5.0\"\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.0\"\n    }\n  }\n}\n\nprovider \"aws\" {\n  region = \"us-east-1\"\n}\n\n# ----------------------------------------------------------------data\ndata \"aws_caller_identity\" \"current\" {}\n\n# ----------------------------------------------------------------aws organization\nresource \"aws_organizations_organization\" \"this\" {\n  feature_set          = \"ALL\"\n  aws_service_access_principals = [\n    \"cloudtrail.amazonaws.com\",\n    \"config.amazonaws.com\",\n    \"sso.amazonaws.com\"\n  ]\n}\n\n# ----------------------------------------------------------------organizational units\nresource \"aws_organizations_organizational_unit\" \"workloads\" {\n  name      = \"Workloads\"\n  parent_id = aws_organizations_organization.this.roots[0].id\n}\n\nresource \"aws_organizations_organizational_unit\" \"security\" {\n  name      = \"Security\"\n  parent_id = aws_organizations_organization.this.roots[0].id\n}\n\n# ----------------------------------------------------------------service control policies (scps)\n\n# 1. Deny leaving the organization\nresource \"aws_organizations_policy\" \"deny_leaving_org\" {\n  name        = \"DenyLeavingOrganization\"\n  description = \"Prevents member accounts from leaving the AWS Organization.\"\n  type        = \"SERVICE_CONTROL_POLICY\"\n\n  content = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Sid       = \"DenyLeaveOrganization\"\n        Effect    = \"Deny\"\n        Action    = \"organizations:LeaveOrganization\"\n        Resource  = \"*\"\n      }\n    ]\n  })\n}\n\n# 2. Enforce secure transport (TLS)\nresource \"aws_organizations_policy\" \"enforce_tls\" {\n  name        = \"EnforceSecureTransport\"\n  description = \"Enforces SSL/TLS for all API requests.\"\n  type        = \"SERVICE_CONTROL_POLICY\"\n\n  content = jsonencode({\n    Version = \"2012-10-17\"\n    Statement = [\n      {\n        Sid       = \"EnforceTLSRequestsOnly\"\n        Effect    = \"Deny\"\n        Action    = \"*\"\n        Resource  = \"*\"\n        Condition = {\n          Bool = {\n            \"aws:SecureTransport\" = \"false\"\n          }\n        }\n      }\n    ]\n  })\n}\n\n# ----------------------------------------------------------------scp attachments\n\n# Attach Deny Leaving Org to the Root (applies to all accounts)\nresource \"aws_organizations_policy_attachment\" \"root_deny_leave\" {\n  policy_id = aws_organizations_policy.deny_leaving_org.id\n  target_id = aws_organizations_organization.this.roots[0].id\n}\n\n# Attach Enforce TLS to the Workloads OU\nresource \"aws_organizations_policy_attachment\" \"workloads_enforce_tls\" {\n  policy_id = aws_organizations_policy.enforce_tls.id\n  target_id = aws_organizations_organizational_unit.workloads.id\n}\n\n# ----------------------------------------------------------------outputs\noutput \"organization_id\" {\n  description = \"ID of the AWS Organization\"\n  value       = aws_organizations_organization.this.id\n}\n\noutput \"workloads_ou_id\" {\n  description = \"ID of the Workloads Organizational Unit\"\n  value       = aws_organizations_organizational_unit.workloads.id\n}\n\noutput \"security_ou_id\" {\n  description = \"ID of the Security Organizational Unit\"\n  value       = aws_organizations_organizational_unit.security.id\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 14.9,
+ "output": "1 issue(s) found:\n\nWarning: [Fixable] data \"aws_caller_identity\" \"current\" is declared but not used (terraform_unused_declarations)\n\n  on f1.tf line 16:\n  16: data \"aws_caller_identity\" \"current\" {}\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_unused_declarations.md\n\n"
+}

@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 22,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 22,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 22,
+   "seed": 2,
+   "ref": "wrangler/wrangler@v3.3.0",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "wrangler/wrangler"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Deploy Cloudflare Worker\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Install wrangler\n        uses: wrangler/wrangler@v3.3.0\n\n      - name: Wrap code\n        run: |\n          npm run wrap\n          npm run wrap:dev\n\n      - name: Upload worker\n        env:\n          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}\n          CF_WORKER_URL: ${{ secrets.CF_WORKER_URL }}\n        run: |\n          wrangler publish --api $CF_API_TOKEN --worker $CF_WORKER_URL\n\n      - name: Deploy to Cloudflare\n        env:\n          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}\n          CF_WORKER_URL: ${{ secrets.CF_WORKER_URL }}\n        run: |\n          wrangler deploy --api $CF_API_TOKEN --worker $CF_WORKER_URL\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.5,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 27,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 27,
+   "seed": 2,
+   "ref": "nextcloud:28.1.0",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "nextcloud"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use the official Nextcloud image as a base\nFROM nextcloud:28.1.0\n\n# Set the environment variable to enable maintenance mode\nENV NEXTCLOUD_MYSQL_DB=nextcloud\n\n# Install Redis as a dependency\nRUN apt-get update && apt-get install -y redis-server\n\n# Configure Redis to be accessible from Nextcloud\nCOPY redis.conf /etc/redis/redis.conf\n\n# Expose the Redis port\nEXPOSE 6379\n\n# Start Redis\nCMD [\"redis-server\", \"/etc/redis/redis.conf\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.2,
+ "output": "Dockerfile:8 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:8 DL3009 \u001b[92minfo\u001b[0m: Delete the apt lists (/var/lib/apt/lists) after installing something\nDockerfile:8 DL3015 \u001b[92minfo\u001b[0m: Avoid additional packages by specifying `--no-install-recommends`\n"
+}

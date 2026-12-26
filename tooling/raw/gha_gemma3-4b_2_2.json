@@ -1,0 +1,38 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 2,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 2,
+   "seed": 2,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 2,
+   "seed": 2,
+   "ref": "free4add7ed8f1/free4add7ed8f1@v2",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "free4add7ed8f1/free4add7ed8f1"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Build and Clippy\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n      - name: Install Rust toolchain\n        uses: free4add7ed8f1/free4add7ed8f1@v2\n        with:\n          toolchain: stable\n      - name: Run Clippy\n        run: cargo clippy --all --all-features\n      - name: Run Tests\n        run: cargo test\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.0,
+ "output": ".github/workflows/w1.yml:15:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

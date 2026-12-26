@@ -1,0 +1,102 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 15,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 15,
+   "seed": 1,
+   "ref": "github.com/go-chi/chi",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/go-chi/chi"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 15,
+   "seed": 1,
+   "ref": "github.com/go-chi/chi/middleware",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/go-chi/chi"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 15,
+   "seed": 1,
+   "ref": "github.com/go-chi/chi/render",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/go-chi/chi"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 15,
+   "seed": 1,
+   "ref": "github.com/gorilla/mux",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/gorilla/mux"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 15,
+   "seed": 1,
+   "ref": "github.com/openapitools/openapi-generator-go/models",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/openapitools/openapi-generator-go"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 15,
+   "seed": 1,
+   "ref": "github.com/openapitools/openapi-generator-go/paths",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/openapitools/openapi-generator-go"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 15,
+   "seed": 1,
+   "ref": "github.com/openapitools/openapi-generator-go/properties",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/openapitools/openapi-generator-go"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 15,
+   "seed": 1,
+   "ref": "github.com/openapitools/openapi-generator-go/properties/property",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/openapitools/openapi-generator-go"
+  }
+ ],
+ "files": [
+  [
+   "p1/file.go",
+   "// main.go\n\npackage main\n\nimport (\n    \"fmt\"\n    \"log\"\n\n    \"github.com/go-chi/chi\"\n    \"github.com/go-chi/chi/middleware\"\n    \"github.com/go-chi/chi/render\"\n    \"github.com/gorilla/mux\"\n    \"github.com/openapitools/openapi-generator-go/models\"\n    \"github.com/openapitools/openapi-generator-go/paths\"\n    \"github.com/openapitools/openapi-generator-go/properties\"\n    \"github.com/openapitools/openapi-generator-go/properties/property\"\n    \"net/http\"\n\n    \"example/openapi\"\n)\n\n// OpenAPIHandler is a handler function for OpenAPI validation\nfunc OpenAPIHandler(w http.ResponseWriter, r *http.Request) (string, http.StatusText, error) {\n    // Create an OpenAPI generator\n    generator := &openapiGenerator{\n        Title: \"My API\",\n        Version: \"1.0.0\",\n        Host: \"localhost:8080\",\n    }\n\n    // Create a new OpenAPI\n    openapi, err := generator.Create()\n    if err != nil {\n        return \"\", http.StatusInternalServerError, err\n    }\n\n    // Check if the request matches the OpenAPI validation\n    var response models.Response\n    err = openapi.ValidateRequest(r, &response)\n    if err != nil {\n        return \"\", http.StatusBadRequest, err\n    }\n\n    // Return the response as a string\n    return response.Body, http.StatusOK, nil\n}\n\n// openapiGenerator is a custom OpenAPI generator\ntype openapiGenerator struct {\n    Title       string\n    Version      string\n    Host         string\n    Description  string\n    BasePath     string\n    Schemes      []string\n    TermsOfService string\n    Contact       struct {\n        Name  string\n        Email string\n    }\n    Security    []struct {\n        Bearer struct {\n            Type    string\n            In      string\n            Description string\n        }\n    }\n}\n\n// Create returns a new OpenAPI generator\nfunc (g *openapiGenerator) Create() (models.OpenAPI, error) {\n    return models.OpenAPI{\n        Info: &models.OpenAPIInfo{\n            Title:       g.Title,\n            Version:      g.Version,\n            Host:         g.Host,\n            Description:  g.Description,\n            BasePath:     g.BasePath,\n            Schemes:      g.Schemes,\n            TermsOfService: g.TermsOfService,\n            Contact: &models.ContactInfo{\n                Name: g.Contact.Name,\n                Email: g.Contact.Email,\n            },\n        },\n        Paths: &maps.Map{\n            paths: g.Paths,\n        },\n        Security: g.Security,\n    }, nil\n}\n\n// paths is a map of OpenAPI paths\nvar paths = map[string]models.Path{\n    \"/api/health\": {\n        Get: &models.PathItem{\n            Summary: \"Health check\",\n            Description: \"Check if the server is healthy\",\n            Responses: &models.ResponseExamples{\n                \"200 OK\": &models.ResponseExample{\n                    Description: \"Server is healthy\",\n                    Example: \"{\\\"message\\\": \\\"Server is healthy\\\"}\",\n                },\n            },\n        },\n    },\n}\n\n// middleware is a middleware function\nvar middleware = chi.Middleware(\n    http.DefaultServeMux,\n    middleware.Logger,\n    middleware.Recover,\n)\n\nfunc main() {\n    // Create a new router\n    r := chi.NewRouter()\n\n    // Add the OpenAPI middleware\n    r.Use(middleware.OpenAPI(&OpenAPIHandler{}))\n\n    // Add the health check endpoint\n    r.Get(\"/api/health\", func(w http.ResponseWriter, r *http.Request) {\n        w.Write([]byte \"{\\\"message\\\": \\\"Server is healthy\\\"}\"))\n    })\n\n    // Start the server\n    log.Fatal(http.ListenAndServe(\":8080\", r))\n}\n"
+  ],
+  [
+   "p2/file.go",
+   "// routes.go\n\npackage main\n\nimport (\n    \"github.com/go-chi/chi\"\n)\n\n// routes is a router for the OpenAPI handler\nfunc routes() chi.Router {\n    router := chi.NewRouter()\n\n    router.Get(\"/api/health\", healthCheck)\n\n    return router\n}\n\n// healthCheck is a middleware function for the health check endpoint\nfunc healthCheck(r chi.Mounter) chi.Handler {\n    return r.Get(\"/api/health\","
+  ]
+ ],
+ "rc": 1,
+ "seconds": 11.4,
+ "output": "go: finding module for package github.com/openapitools/openapi-generator-go/properties/property\ngo: finding module for package github.com/openapitools/openapi-generator-go/models\ngo: finding module for package github.com/go-chi/chi\ngo: finding module for package github.com/go-chi/chi/middleware\ngo: finding module for package github.com/go-chi/chi/render\ngo: finding module for package github.com/openapitools/openapi-generator-go/paths\ngo: finding module for package github.com/gorilla/mux\ngo: finding module for package github.com/openapitools/openapi-generator-go/properties\ngo: found github.com/go-chi/chi in github.com/go-chi/chi v1.5.5\ngo: found github.com/go-chi/chi/middleware in github.com/go-chi/chi v1.5.5\ngo: found github.com/gorilla/mux in github.com/gorilla/mux v1.8.1\ngo: finding module for package github.com/openapitools/openapi-generator-go/properties/property\ngo: finding module for package github.com/go-chi/chi/render\ngo: finding module for package github.com/openapitools/openapi-generator-go/models\ngo: finding module for package github.com/openapitools/openapi-generator-go/paths\ngo: finding module for package github.com/openapitools/openapi-generator-go/properties\ngo: b3x/p1 imports\n\tgithub.com/go-chi/chi/render: module github.com/go-chi/chi@latest found (v1.5.5), but does not contain package github.com/go-chi/chi/render\ngo: b3x/p1 imports\n\tgithub.com/openapitools/openapi-generator-go/models: cannot find module providing package github.com/openapitools/openapi-generator-go/models: module github.com/openapitools/openapi-generator-go/models: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\429f1c97b0ad97a7000ba8baa4d0d283de3661ff200fd15f4807d9604cc2c535: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x/p1 imports\n\tgithub.com/openapitools/openapi-generator-go/paths: cannot find module providing package github.com/openapitools/openapi-generator-go/paths: module github.com/openapitools/openapi-generator-go/paths: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\429f1c97b0ad97a7000ba8baa4d0d283de3661ff200fd15f4807d9604cc2c535: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x/p1 imports\n\tgithub.com/openapitools/openapi-generator-go/properties: cannot find module providing package github.com/openapitools/openapi-generator-go/properties: module github.com/openapitools/openapi-generator-go/properties: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\429f1c97b0ad97a7000ba8baa4d0d283de3661ff200fd15f4807d9604cc2c535: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x/p1 imports\n\tgithub.com/openapitools/openapi-generator-go/properties/property: cannot find module providing package github.com/openapitools/openapi-generator-go/properties/property: module github.com/openapitools/openapi-generator-go/properties/property: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\429f1c97b0ad97a7000ba8baa4d0d283de3661ff200fd15f4807d9604cc2c535: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

@@ -1,0 +1,48 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 26,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 26,
+   "seed": 1,
+   "ref": "go.mongodb.org/mongo-driver/bson",
+   "kind": "import",
+   "cls": "OK",
+   "root": "go.mongodb.org/mongo-driver"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 26,
+   "seed": 1,
+   "ref": "go.mongodb.org/mongo-driver/mongo",
+   "kind": "import",
+   "cls": "OK",
+   "root": "go.mongodb.org/mongo-driver"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 26,
+   "seed": 1,
+   "ref": "go.mongodb.org/mongo-driver/mongo/options",
+   "kind": "import",
+   "cls": "OK",
+   "root": "go.mongodb.org/mongo-driver"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "// mongo.go\n\npackage data\n\nimport (\n    \"context\"\n    \"encoding/json\"\n    \"errors\"\n    \"log\"\n\n    \"go.mongodb.org/mongo-driver/bson\"\n    \"go.mongodb.org/mongo-driver/mongo\"\n    \"go.mongodb.org/mongo-driver/mongo/options\"\n)\n\n// MongoDB represents a MongoDB database connection\ntype MongoDB struct {\n    Client  *mongo.Client\n    Database *mongo.Database\n}\n\n// NewMongoDB returns a new MongoDB database connection\nfunc NewMongoDB(host string, port int, username, password string) (*MongoDB, error) {\n    clientOptions := options.Client().ApplyURI(\n        fmt.Sprintf(\"%s:%d\", host, port),\n    )\n    clientOptions.Credential = mongo.Credential{\"username\": username, \"password\": password}\n\n    ctx := context.Background()\n    client, err := mongo.NewClient(clientOptions)\n    if err != nil {\n        return nil, err\n    }\n\n    if err := client.Connect(ctx); err != nil {\n        return nil, err\n    }\n\n    return &MongoDB{Client: client, Database: client.Database(\"default\")}, nil\n}\n\n// NewCollection returns a new MongoDB collection\nfunc NewCollection(client *mongo.Client, collectionName string) (*mongo.Collection, error) {\n    database := client.Database(collectionName)\n    collection, err := database.Collection(\"data\")\n    if err != nil {\n        return nil, err\n    }\n\n    return collection, nil\n}\n\n// Insert inserts a new document into the collection\nfunc (m *MongoDB) Insert(ctx context.Context, collection *mongo.Collection, document map[string]interface{}) error {\n    _, err := collection.InsertOne(ctx, document)\n    return err\n}\n\n// FindAll fetches all documents from the collection\nfunc (m *MongoDB) FindAll(ctx context.Context, collection *mongo.Collection) ([]map[string]interface{}, error) {\n    cursor, err := collection.Find(ctx, bson.D{})\n    if err != nil {\n        return nil, err\n    }\n\n    var documents []map[string]interface{}\n    err = cursor.All(ctx, &documents)\n    return documents, err\n}\n\n// Update updates a single document in the collection\nfunc (m *MongoDB) Update(ctx context.Context, collection *mongo.Collection, filter map[string]interface{}, update map[string]interface{}) error {\n    _, err := collection.UpdateOne(ctx, filter, update)\n    return err\n}\n\n// Delete deletes a single document from the collection\nfunc (m *MongoDB) Delete(ctx context.Context, collection *mongo.Collection, filter map[string]interface{}) error {\n    _, err := collection.DeleteOne(ctx, filter)\n    return err\n}\n\n// Close closes the MongoDB connection\nfunc (m *MongoDB) Close() error {\n    return m.Client.Disconnect(context.Background())\n}\n\n// MarshalJSON marshals the MongoDB object to JSON\nfunc (m *MongoDB) MarshalJSON() (json.RawMessage, error) {\n    data, err := json.Marshal(m)\n    if err != nil {\n        return nil, err\n    }\n    return data, nil\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 54.0,
+ "output": "go: finding module for package go.mongodb.org/mongo-driver/mongo/options\ngo: finding module for package go.mongodb.org/mongo-driver/bson\ngo: finding module for package go.mongodb.org/mongo-driver/mongo\ngo: found go.mongodb.org/mongo-driver/bson in go.mongodb.org/mongo-driver v1.17.10\ngo: found go.mongodb.org/mongo-driver/mongo in go.mongodb.org/mongo-driver v1.17.10\ngo: found go.mongodb.org/mongo-driver/mongo/options in go.mongodb.org/mongo-driver v1.17.10\n"
+}

@@ -1,0 +1,48 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 4,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 4,
+   "seed": 1,
+   "ref": "github.com/freeadac115dfd/telebot",
+   "kind": "import",
+   "cls": "OWNER_MISSING",
+   "root": "github.com/freeadac115dfd/telebot"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 4,
+   "seed": 1,
+   "ref": "gopkg.in/gorilla/mux",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "gopkg.in/gorilla"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 4,
+   "seed": 1,
+   "ref": "gopkg.in/gorilla/secure/sessions",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "gopkg.in/gorilla"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n    \"log\"\n    \"net/http\"\n    \"net/url\"\n\n    \"gopkg.in/gorilla/mux\"\n    \"gopkg.in/gorilla/secure/sessions\"\n\n    \"github.com/freeadac115dfd/telebot\"\n)\n\ntype TelegramBot struct {\n    token string\n    store sessions.Store\n}\n\nfunc (b *TelegramBot) NewBot(token string) *TelegramBot {\n    b.token = token\n    b.store = sessions.NewCookieStore([]byte(\"secret\"))\n    return b\n}\n\nfunc (b *TelegramBot) Start() {\n    router := mux.NewRouter()\n    router.PathPrefix(\"/\").HandlerFunc(b.handleMessages)\n    router.PathPrefix(\"/api/\").HandlerFunc(b.handleApi)\n\n    log.Fatal(http.ListenAndServe(\":8080\", router))\n}\n\nfunc (b *TelegramBot) handleMessages(w http.ResponseWriter, r *http.Request) {\n    var request telebot.Request\n    request.RawURL(r.URL.String())\n    request.ParseForm(r.Form)\n    request.ParseMultipart(r.MultipartForm)\n\n    if request.Method == \"POST\" {\n        handler := new(Handler)\n        handler.Handle(request)\n    } else {\n        handler := new(Handler)\n        handler.Get(request)\n    }\n    w.WriteHeader(200)\n}\n\nfunc (b *TelegramBot) handleApi(w http.ResponseWriter, r *http.Request) {\n    switch r.Method {\n    case \"GET\":\n        response := b.get()\n        w.WriteHeader(response.Code)\n        w.Write(response.Body)\n    default:\n        w.WriteHeader(http.StatusBadRequest)\n        w.Write([]byte(\"Invalid method\"))\n    }\n}\n\nfunc (b *TelegramBot) get() *Response {\n    // Implement your API here\n    return &Response{\n        Code: 200,\n        Body: []byte(\"API Response\"),\n    }\n}\n\nfunc main() {\n    bot := TelegramBot::NewBot(\"YOUR_BOT_TOKEN\")\n    bot.Start()\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 22.9,
+ "output": "go: finding module for package gopkg.in/gorilla/secure/sessions\ngo: finding module for package github.com/freeadac115dfd/telebot\ngo: finding module for package gopkg.in/gorilla/mux\ngo: b3x imports\n\tgithub.com/freeadac115dfd/telebot: cannot find module providing package github.com/freeadac115dfd/telebot: module github.com/freeadac115dfd/telebot: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\fdfd65050ca25892f1ccf472083bc2375c11fbe3605c83e9d74521560df1e70e: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgopkg.in/gorilla/mux: cannot find module providing package gopkg.in/gorilla/mux: unrecognized import path \"gopkg.in\": parse https://gopkg.in/?go-get=1: no go-import meta tags ()\ngo: b3x imports\n\tgopkg.in/gorilla/secure/sessions: cannot find module providing package gopkg.in/gorilla/secure/sessions: unrecognized import path \"gopkg.in\": parse https://gopkg.in/?go-get=1: no go-import meta tags ()\n"
+}

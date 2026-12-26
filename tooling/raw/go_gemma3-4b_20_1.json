@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 20,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 20,
+   "seed": 1,
+   "ref": "terraform.io/terraform",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "terraform.io/terraform"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\n\t\"terraform.io/terraform\"\n)\n\nfunc main() {\n\t// Initialize the Terraform provider.\n\tp, err := terraform.NewProvider(nil)\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to initialize provider: %v\", err)\n\t}\n\n\t// Print provider information\n\tfmt.Println(\"Provider Name:\", p.Name())\n\tfmt.Println(\"Provider Version:\", p.Version())\n\n\t// Example:  Simulate a resource creation\n\t// In a real provider, you'd interact with an API here.\n\t// This is just a placeholder.\n\n\t// Simulate a successful creation.\n\tfmt.Println(\"\\nSimulating resource creation...\")\n\t// ... your resource creation logic here ...\n\n\tfmt.Println(\"\\nResource creation completed (simulated).\")\n\n\t// Shutdown the provider.  Important for releasing resources.\n\tp.Shutdown()\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 26.7,
+ "output": "go: finding module for package terraform.io/terraform\ngo: b3x imports\n\tterraform.io/terraform: cannot find module providing package terraform.io/terraform: unrecognized import path \"terraform.io/terraform\": parse https://terraform.io/terraform?go-get=1: no go-import meta tags ()\n"
+}

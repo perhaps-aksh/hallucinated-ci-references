@@ -1,0 +1,38 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 29,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 29,
+   "seed": 1,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 29,
+   "seed": 1,
+   "ref": "actions/setup-node@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-node"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Auto-Merge Dependabot PRs\n\non:\n  pull_request:\n    types: [opened, reopened, synchronize]\n\njobs:\n  dependabot:\n    runs-on: ubuntu-latest\n    continue-on-error: true\n    strategy:\n      matrix:\n        node_version: [16.x, 18.x, 20.x]\n        package_manager: [npm, yarn, pnpm]\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Set Node.js version\n        uses: actions/setup-node@v3\n        with:\n          node-version: ${{ matrix.node_version }}\n\n      - name: Install dependencies\n        run: |\n          npm install --cache .npm --legacy-peer-deps\n          # OR\n          # yarn install --cache-folder .npm --legacy-peer-deps\n          # OR\n          # pnpm install --cache .npm --legacy-peer-deps\n        shell: bash\n\n      - name: Run tests\n        run: |\n          npm test  # OR\n          # yarn test\n          # pnpm test\n        shell: bash\n\n      - name: Auto-merge Dependabot PR\n        if: ${{ always() && job.status == 'success' }}\n        run: |\n          echo \"Dependabot PR merged automatically\"\n          gh pr merge --title \"Auto-merged by Dependabot\" --body \"Tests passed and PR merged automatically.\" --branch main\n        shell: bash\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.6,
+ "output": ".github/workflows/w1.yml:17:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:20:15: the runner of \"actions/setup-node@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

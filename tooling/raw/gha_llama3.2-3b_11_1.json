@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 11,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 11,
+   "seed": 1,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 11,
+   "seed": 1,
+   "ref": "actions/upload-artifact@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/upload-artifact"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: CodeQL weekly analysis\n\non:\n  schedule:\n    - cron: 0 0 0 * 1\n\njobs:\n  codeql:\n    runs-on: ubuntu-latest\n    steps:\n    - name: Checkout repository\n      uses: actions/checkout@v2\n\n    - name: Install dependencies\n      run: |\n        sudo apt-get update\n        sudo apt-get install -y git\n        git config --global user.name 'github-actions[bot]'\n        git config --global user.email 'github-actions[bot]@users.noreply.github.com'\n\n    - name: CodeQL setup\n      run: |\n        sudo apt-get install -y gcr.io/dockerdock\n        gcr.io/dockerdock pull docker.io/docker:20\n        gcr.io/dockerdock run -it --rm docker:20 /bin/bash\n\n    - name: CodeQL analysis\n      run: |\n        docker run -it --rm -v $GITHUB_WORKSPACE:/codeql-codebase:ro -v /var/lib/docker:/var/lib/docker quay.io/codeql/codeql:2.0.0-alpine /bin/bash -c \"codeql run --config /codeql-codebase/codeql.yml\"\n\n    - name: Report results\n      uses: actions/upload-artifact@v2\n      with:\n        name: codeql-report\n        path: /codeql-codebase/codeql-report\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.6,
+ "output": ".github/workflows/w1.yml:5:13: invalid CRON format \"0 0 0 * 1\" in schedule event: beginning of range (0) below minimum (1): 0 [events]\n.github/workflows/w1.yml:12:13: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:32:13: the runner of \"actions/upload-artifact@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

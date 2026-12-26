@@ -1,0 +1,58 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 27,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 1,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 1,
+   "ref": "actions/setup-gradle@v7",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "actions/setup-gradle"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 1,
+   "ref": "actions/setup-java@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-java"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 1,
+   "ref": "w9jds/firebase-action@v2",
+   "kind": "uses",
+   "cls": "REF_MISSING",
+   "root": "w9jds/firebase-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Build and Deploy Android APK to Firebase App Distribution\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  build_and_deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Set up Java\n        uses: actions/setup-java@v3\n        with:\n          distribution: 'temurin'\n          java-version: '17'\n\n      - name: Install Gradle\n        uses: actions/setup-gradle@v7\n\n      - name: Build Android APK\n        run: |\n          ./gradlew assembleRelease\n        env:\n          GRADLE_CACHE: ${{ secrets.GRADLE_CACHE }}\n\n      - name: Upload APK to Firebase App Distribution\n        uses: w9jds/firebase-action@v2\n        with:\n          action: \"distribute\"\n          token: ${{ secrets.FIREBASE_TOKEN }}\n          app-id: \"com.example.your-app-id\" # Replace with your app's app ID\n          version: \"Release-${GITHUB_SHA::8}\"\n          release-path: \"app/build/outputs/apk/release/app-release.apk\" # Adjust path if needed\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.9,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:16:15: the runner of \"actions/setup-java@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

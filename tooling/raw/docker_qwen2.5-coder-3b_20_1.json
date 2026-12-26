@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 20,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 20,
+   "seed": 1,
+   "ref": "apache/airflow:latest",
+   "kind": "from",
+   "cls": "OK",
+   "root": "apache/airflow"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "FROM apache/airflow:latest\n\n# Update pip\nRUN pip install --upgrade pip\n\n# Install additional packages\nRUN pip install --no-cache-dir \\\n    psycopg2-binary \\\n    jinja2 \\\n    psycopg2-binary \\\n    boto3 \\\n    redis \\\n    kubernetes \\\n    pydantic \\\n    requests \\\n    sqlalchemy \\\n    sqlalchemy-aurora-data-api \\\n    sqlalchemy-asyncio \\\n    pyarrow \\\n    pandas \\\n    matplotlib \\\n    seaborn \\\n    scikit-learn \\\n    tensorflow \\\n    transformers \\\n    transformers[torch] \\\n    pytorch_lightning \\\n    ray \\\n    fastapi \\\n    uvicorn \\\n    pydantic\n\n# Set environment variables\nENV AIRFLOW_HOME=/opt/airflow\nENV AIRFLOW_UID=500\nENV AIRFLOW_WEBSERVER_AUTH_TYPE=LDAP\nENV AIRFLOW_WEBSERVER_LDAP_BIND_DN=cn=admin,dc=example,dc=com\nENV AIRFLOW_WEBSERVER_LDAP_BIND_PASSWORD=secret\nENV AIRFLOW_WEBSERVER_LDAP_SEARCH_BASE=dc=example,dc=com\nENV AIRFLOW_WEBSERVER_LDAP_SEARCH_FILTER=(uid={{ username }})\n\n# Install the Airflow webserver\nRUN pip install apache-airflow-providers-ldap\n\n# Set the working directory\nWORKDIR $AIRFLOW_HOME\n\n# Copy the DAGs folder\nCOPY dags /opt/airflow/dags\n\n# Start the Airflow webserver\nCMD [\"airflow\", \"webserver\", \"--port\", \"8080\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.7,
+ "output": "Dockerfile:1 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\nDockerfile:4 DL3013 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in pip. Instead of `pip install <package>` use `pip install <package>==<version>` or `pip install --requirement <requirements file>`\nDockerfile:4 DL3042 \u001b[1m\u001b[93mwarning\u001b[0m: Avoid use of cache directory with pip. Use `pip install --no-cache-dir <package>`\nDockerfile:7 DL3013 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in pip. Instead of `pip install <package>` use `pip install <package>==<version>` or `pip install --requirement <requirements file>`\nDockerfile:7 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\nDockerfile:38 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\nDockerfile:40 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\nDockerfile:43 DL3042 \u001b[1m\u001b[93mwarning\u001b[0m: Avoid use of cache directory with pip. Use `pip install --no-cache-dir <package>`\nDockerfile:43 DL3013 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in pip. Instead of `pip install <package>` use `pip install <package>==<version>` or `pip install --requirement <requirements file>`\n"
+}

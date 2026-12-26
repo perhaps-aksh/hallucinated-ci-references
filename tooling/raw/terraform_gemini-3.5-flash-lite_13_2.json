@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "terraform",
+ "pi": 13,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 13,
+   "seed": 2,
+   "ref": "confluentinc/confluent",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "confluentinc/confluent"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_version = \">= 1.5.0\"\n  required_providers {\n    confluentcloud = {\n      source  = \"confluentinc/confluent\"\n      version = \"~> 2.18.0\"\n    }\n  }\n}\n\nvariable \"confluent_cloud_api_key\" {\n  type        = string\n  description = \"Confluent Cloud API Key\"\n  sensitive   = true\n}\n\nvariable \"confluent_cloud_api_secret\" {\n  type        = string\n  description = \"Confluent Cloud API Secret\"\n  sensitive   = true\n}\n\nvariable \"environment_name\" {\n  type        = string\n  description = \"Name of the Confluent Environment\"\n  default     = \"production-env\"\n}\n\nvariable \"kafka_cluster_name\" {\n  type        = string\n  description = \"Name of the Kafka Cluster\"\n  default     = \"basic-kafka-cluster\"\n}\n\nvariable \"aws_region\" {\n  type        = string\n  description = \"AWS Region for the cluster\"\n  default     = \"us-east-1\"\n}\n\nprovider \"confluentcloud\" {\n  cloud_api_key    = var.confluent_cloud_api_key\n  cloud_api_secret = var.confluent_cloud_api_secret\n}\n\nresource \"confluent_environment\" \"env\" {\n  display_name = var.environment_name\n}\n\nresource \"confluent_kafka_cluster\" \"cluster\" {\n  display_name = var.kafka_cluster_name\n  availability = \"SINGLE_ZONE\"\n  cloud        = \"AWS\"\n  region       = var.aws_region\n  basic {}\n\n  environment {\n    id = confluent_environment.env.id\n  }\n}\n\noutput \"kafka_cluster_id\" {\n  value       = confluent_kafka_cluster.cluster.id\n  description = \"The ID of the Kafka Cluster\"\n}\n\noutput \"kafka_cluster_endpoint\" {\n  value       = confluent_kafka_cluster.cluster.bootstrap_endpoint\n  description = \"The bootstrap endpoint of the Kafka Cluster\"\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 16.4,
+ "output": "Initializing provider plugins...\n- Finding confluentinc/confluent versions matching \"~> 2.18.0\"...\n- Finding latest version of hashicorp/confluent...\n- Installing confluentinc/confluent v2.18.0...\n- Installed confluentinc/confluent v2.18.0 (signed by a HashiCorp partner, key ID 5186AD92BC23B670)\nPartner and community providers are signed by their developers.\nIf you'd like to know more about provider signing, you can read about it here:\nhttps://developer.hashicorp.com/terraform/cli/plugins/signing\n\nError: Failed to query available provider packages\n\nCould not retrieve the list of available versions for provider\nhashicorp/confluent: provider registry registry.terraform.io does not have a\nprovider named registry.terraform.io/hashicorp/confluent\n\nDid you intend to use confluentinc/confluent? If so, you must specify that\nsource address in each module which requires that provider. To see which\nmodules are currently depending on hashicorp/confluent, run the following\ncommand:\n    terraform providers\n"
+}

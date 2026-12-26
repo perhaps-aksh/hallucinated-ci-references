@@ -1,0 +1,58 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 16,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 16,
+   "seed": 1,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 16,
+   "seed": 1,
+   "ref": "docker/login-action@v1",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "docker/login-action"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 16,
+   "seed": 1,
+   "ref": "free9463f2af84/sarif-uploader-action@v1",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "free9463f2af84/sarif-uploader-action"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 16,
+   "seed": 1,
+   "ref": "trivy/trivy-action@v2",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "trivy/trivy-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Vulnerability Scan and SARIF Upload\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  scan-and-upload:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Install dependencies\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y docker.io\n          sudo apt-get install -y docker-ce\n          sudo apt-get install -y docker-compose\n\n      - name: Login to Docker Hub\n        uses: docker/login-action@v1\n        with:\n          username: ${{ secrets.DOCKER_USERNAME }}\n          password: ${{ secrets.DOCKER_PASSWORD }}\n\n      - name: Authenticate with Docker Hub\n        uses: docker/login-action@v1\n        with:\n          username: ${{ secrets.DOCKER_USERNAME }}\n          password: ${{ secrets.DOCKER_PASSWORD }}\n\n      - name: Set Docker registry\n        env:\n          DOCKER_IMAGE: ${{ secrets.DOCKER_IMAGE }}\n\n      - name: Build and push Docker image\n        run: |\n          docker-compose build\n          docker-compose push\n\n      - name: Run Trivy scan\n        uses: trivy/trivy-action@v2\n        with:\n          format: sarif\n          docker-image: ${{ secrets.DOCKER_IMAGE }}\n          output: sarif\n          timeout: 10m\n          ignore: []\n\n      - name: Upload SARIF\n        uses: free9463f2af84/sarif-uploader-action@v1\n        with:\n          sarif-file: ${{ secrets.SARIF_FILE }}\n          github-token: ${{ secrets.GITHUB_TOKEN }}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.8,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:23:15: the runner of \"docker/login-action@v1\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:29:15: the runner of \"docker/login-action@v1\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:34:9: step must run script with \"run\" section or run action with \"uses\" section [syntax-check]\n.github/workflows/w1.yml:50:19: expected scalar node for string value but found sequence node with \"!!seq\" tag [syntax-check]\n"
+}

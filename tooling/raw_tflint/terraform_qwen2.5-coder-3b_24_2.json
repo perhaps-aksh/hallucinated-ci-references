@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 24,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 24,
+   "seed": 2,
+   "ref": "terraform-aws-modules/snowflake/aws",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "terraform-aws-modules/snowflake/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"snowflake\" {\n  account    = \"<your_account>\"\n  username = \"<your_username>\"\n  password = \"<your_password>\"\n}\n\nmodule \"snowflake_warehouse\" {\n  source  = \"terraform-aws-modules/snowflake/aws\"\n  version = \"~> 3\"\n\n  warehouse_name = \"my_warehouse\"\n\n  config {\n    type = \"COMPUTE\"\n    warehouse_size = \"XLARGE1\"\n    auto_suspend = 60\n    auto_resume = true\n  }\n\n  # Optional: Create a default database and role for the warehouse\n  default_database = \"my_db\"\n  default_role     = \"my_role\"\n}\n\nmodule \"snowflake_role\" {\n  source  = \"terraform-aws-modules/snowflake/aws\"\n  version = \"~> 3\"\n\n  role_name = \"my_role\"\n\n  config {\n    description = \"Default role for the warehouse\"\n  }\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 1.5,
+ "output": "2 issue(s) found:\n\nWarning: Missing version constraint for provider \"snowflake\" in `required_providers` (terraform_required_providers)\n\n  on f1.tf line 1:\n   1: provider \"snowflake\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\n"
+}

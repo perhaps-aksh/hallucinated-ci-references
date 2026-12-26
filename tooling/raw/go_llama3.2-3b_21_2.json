@@ -1,0 +1,48 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 21,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 21,
+   "seed": 2,
+   "ref": "github.com/99days/gqlgen",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/99days/gqlgen"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 21,
+   "seed": 2,
+   "ref": "github.com/99days/gqlgen/client",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/99days/gqlgen"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 21,
+   "seed": 2,
+   "ref": "github.com/99days/gqlgen/gen",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/99days/gqlgen"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "// main.go\n\npackage main\n\nimport (\n    \"log\"\n\n    \"github.com/99days/gqlgen\"\n    \"github.com/99days/gqlgen/client\"\n    \"github.com/99days/gqlgen/gen\"\n)\n\nconst (\n    SchemaFile = \"schema.graphql\"\n)\n\nfunc main() {\n    // Define the GraphQL schema file\n    schema := gqlgen.SchemaFile(SchemaFile)\n\n    // Generate client and resolver code\n    clientCode, _ := gen.GenerateClientCode(schema)\n    resolvers, _ := gen.GenerateResolversCode(schema)\n\n    // Output the generated code\n    log.Println(clientCode)\n    log.Println(resolvers)\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 26.2,
+ "output": "go: finding module for package github.com/99days/gqlgen/gen\ngo: finding module for package github.com/99days/gqlgen\ngo: finding module for package github.com/99days/gqlgen/client\ngo: b3x imports\n\tgithub.com/99days/gqlgen: cannot find module providing package github.com/99days/gqlgen: module github.com/99days/gqlgen: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\fe895e0a20330aaede34859ab3f827675411f681286c42d766d667ddd36d2934: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/99days/gqlgen/client: cannot find module providing package github.com/99days/gqlgen/client: module github.com/99days/gqlgen/client: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\fe895e0a20330aaede34859ab3f827675411f681286c42d766d667ddd36d2934: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/99days/gqlgen/gen: cannot find module providing package github.com/99days/gqlgen/gen: module github.com/99days/gqlgen/gen: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\fe895e0a20330aaede34859ab3f827675411f681286c42d766d667ddd36d2934: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

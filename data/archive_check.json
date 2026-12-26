@@ -1,0 +1,2666 @@
+{
+ "terraform|module|Azure/aks/azurerm": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/Azure/terraform-azurerm-aks",
+    [
+     [
+      "20201110073251",
+      "200",
+      "https://github.com/Azure/terraform-azurerm-aks"
+     ],
+     [
+      "20210904192309",
+      "200",
+      "https://github.com/Azure/terraform-azurerm-aks"
+     ],
+     [
+      "20211207191121",
+      "200",
+      "https://github.com/Azure/terraform-azurerm-aks"
+     ]
+    ]
+   ]
+  ]
+ },
+ "terraform|module|terraform-alicloud-modules/eks/aws": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/terraform-alicloud-modules/terraform-aws-eks",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-alicloud-modules/eks/aws",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-alicloud-modules/eks/aws/aws/latest",
+    []
+   ]
+  ]
+ },
+ "terraform|module|terraform-aws-modules/s3-website/aws": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/terraform-aws-modules/terraform-aws-s3-website",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/s3-website/aws",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/s3-website/aws/aws/latest",
+    []
+   ]
+  ]
+ },
+ "gha||actions/setup-rust": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/setup-rust",
+    []
+   ]
+  ]
+ },
+ "terraform|module|hashicorp/azurerm/latest": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/hashicorp/terraform-latest-azurerm",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/hashicorp/azurerm/latest",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/hashicorp/azurerm/latest/latest/latest",
+    []
+   ]
+  ]
+ },
+ "docker||minio/mc": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/minio/mc/",
+    [
+     [
+      "20201016215452",
+      "200",
+      "https://hub.docker.com/v2/repositories/minio/mc/"
+     ],
+     [
+      "20201208165958",
+      "200",
+      "https://hub.docker.com/v2/repositories/minio/mc/"
+     ],
+     [
+      "20210107030221",
+      "200",
+      "https://hub.docker.com/v2/repositories/minio/mc/"
+     ]
+    ]
+   ]
+  ]
+ },
+ "docker||minio/minio": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/minio/minio/",
+    [
+     [
+      "20201030225057",
+      "200",
+      "https://hub.docker.com/v2/repositories/minio/minio/"
+     ],
+     [
+      "20201103003517",
+      "200",
+      "https://hub.docker.com/v2/repositories/minio/minio/"
+     ],
+     [
+      "20201121215415",
+      "200",
+      "https://hub.docker.com/v2/repositories/minio/minio/"
+     ]
+    ]
+   ]
+  ]
+ },
+ "gha||docker/setup-docker": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/docker/setup-docker",
+    []
+   ]
+  ]
+ },
+ "docker||qwen/notebook": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/qwen/notebook/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/qwen/notebook",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/qwen/notebook/",
+    []
+   ]
+  ]
+ },
+ "go||k8s.io/controller-runtime": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "pkg.go.dev/k8s.io/controller-runtime",
+    []
+   ]
+  ]
+ },
+ "gha||dtolnay/free4add7ed8f1": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/dtolnay/free4add7ed8f1",
+    []
+   ]
+  ]
+ },
+ "terraform|module|azurerm/bastion-host/azurerm": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/azurerm/terraform-azurerm-bastion-host",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/azurerm/bastion-host/azurerm",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/azurerm/bastion-host/azurerm/azurerm/latest",
+    []
+   ]
+  ]
+ },
+ "terraform|module|azurerm/virtual-network/azurerm": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/azurerm/terraform-azurerm-virtual-network",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/azurerm/virtual-network/azurerm",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/azurerm/virtual-network/azurerm/azurerm/latest",
+    []
+   ]
+  ]
+ },
+ "gha||aws-actions/cost-estimation": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/aws-actions/cost-estimation",
+    []
+   ]
+  ]
+ },
+ "gha||jenkinsci/ghprb-branch-rule": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/jenkinsci/ghprb-branch-rule",
+    []
+   ]
+  ]
+ },
+ "gha||marco-c/github-pr-comment": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/marco-c/github-pr-comment",
+    []
+   ]
+  ]
+ },
+ "gha||vercel/vercel-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/vercel/vercel-action",
+    []
+   ]
+  ]
+ },
+ "gha||sonarcloud/sonarcloud-github-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/sonarcloud/sonarcloud-github-action",
+    []
+   ]
+  ]
+ },
+ "gha||sonarsource/sonarcloud-quality-gate-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/sonarsource/sonarcloud-quality-gate-action",
+    []
+   ]
+  ]
+ },
+ "terraform|module|digitalocean/db/latest": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/digitalocean/terraform-latest-db",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/digitalocean/db/latest",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/digitalocean/db/latest/latest/latest",
+    []
+   ]
+  ]
+ },
+ "terraform|module|digitalocean/droplet/latest": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/digitalocean/terraform-latest-droplet",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/digitalocean/droplet/latest",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/digitalocean/droplet/latest/latest/latest",
+    []
+   ]
+  ]
+ },
+ "terraform|module|digitalocean/firewall/latest": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/digitalocean/terraform-latest-firewall",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/digitalocean/firewall/latest",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/digitalocean/firewall/latest/latest/latest",
+    []
+   ]
+  ]
+ },
+ "gha||slackapi/slack-notify-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/slackapi/slack-notify-action",
+    []
+   ]
+  ]
+ },
+ "gha||sigstore/cosign-setup": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/sigstore/cosign-setup",
+    []
+   ]
+  ]
+ },
+ "gha||free3fe988a447/actions-cosign": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free3fe988a447/actions-cosign",
+    []
+   ]
+  ]
+ },
+ "terraform|module|terraform-aws-modules/cognito/aws": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/terraform-aws-modules/terraform-aws-cognito",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/cognito/aws",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/cognito/aws/aws/latest",
+    []
+   ]
+  ]
+ },
+ "gha||free94e7b8dcb9/lighthouse-github-action": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free94e7b8dcb9/lighthouse-github-action",
+    []
+   ]
+  ]
+ },
+ "terraform|module|snowflake-labs/snowflake/role": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/snowflake-labs/terraform-role-snowflake",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/snowflake-labs/snowflake/role",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/snowflake-labs/snowflake/role/role/latest",
+    []
+   ]
+  ]
+ },
+ "terraform|module|snowflake-labs/snowflake/warehouse": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/snowflake-labs/terraform-warehouse-snowflake",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/snowflake-labs/snowflake/warehouse",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/snowflake-labs/snowflake/warehouse/warehouse/latest",
+    []
+   ]
+  ]
+ },
+ "gha||firebaseextended/action-firebase-appdistribution": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/firebaseextended/action-firebase-appdistribution",
+    []
+   ]
+  ]
+ },
+ "gha||firebaseextended/action-firebase-authentication": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/firebaseextended/action-firebase-authentication",
+    []
+   ]
+  ]
+ },
+ "gha||samwhittaker/setup-android": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/samwhittaker/setup-android",
+    []
+   ]
+  ]
+ },
+ "gha||aquasecurity/checkov-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/aquasecurity/checkov-action",
+    []
+   ]
+  ]
+ },
+ "terraform|module|terraform-aws-modules/organization/aws": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/terraform-aws-modules/terraform-aws-organization",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/organization/aws",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/organization/aws/aws/latest",
+    []
+   ]
+  ]
+ },
+ "gha||dependabot/merge": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/dependabot/merge",
+    []
+   ]
+  ]
+ },
+ "go||github.com/go-telegram-bot-api/telegrambot": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/go-telegram-bot-api/telegrambot",
+    []
+   ]
+  ]
+ },
+ "terraform|module|alicloud/rds/postgres": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/alicloud/terraform-postgres-rds",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/alicloud/rds/postgres",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/alicloud/rds/postgres/postgres/latest",
+    []
+   ]
+  ]
+ },
+ "gha||actions/login-to-npm": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/login-to-npm",
+    []
+   ]
+  ]
+ },
+ "terraform|module|cloudflare/cloudflare/azurerm": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/cloudflare/terraform-azurerm-cloudflare",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/cloudflare/cloudflare/azurerm",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/cloudflare/cloudflare/azurerm/azurerm/latest",
+    []
+   ]
+  ]
+ },
+ "terraform|module|hashicorp/vault/github": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/hashicorp/terraform-github-vault",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/hashicorp/vault/github",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/hashicorp/vault/github/github/latest",
+    []
+   ]
+  ]
+ },
+ "terraform|module|hashicorp/vault/ldap": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/hashicorp/terraform-ldap-vault",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/hashicorp/vault/ldap",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/hashicorp/vault/ldap/ldap/latest",
+    []
+   ]
+  ]
+ },
+ "terraform|module|hashicorp/vault/okta": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/hashicorp/terraform-okta-vault",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/hashicorp/vault/okta",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/hashicorp/vault/okta/okta/latest",
+    []
+   ]
+  ]
+ },
+ "go||github.com/sigs.k8s.io/controller-runtime": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/sigs.k8s.io/controller-runtime",
+    []
+   ]
+  ]
+ },
+ "gha||azure/actions-arm-deploy": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/azure/actions-arm-deploy",
+    []
+   ]
+  ]
+ },
+ "gha||actions/gh-release": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/gh-release",
+    []
+   ]
+  ]
+ },
+ "gha||timkendrick/dotnet-check-stale-issues": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/timkendrick/dotnet-check-stale-issues",
+    []
+   ]
+  ]
+ },
+ "gha||aws-actions/budgets": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/aws-actions/budgets",
+    []
+   ]
+  ]
+ },
+ "terraform|module|terraform-aws-modules/oidc-identity-provider/aws": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/terraform-aws-modules/terraform-aws-oidc-identity-provider",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/oidc-identity-provider/aws",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/oidc-identity-provider/aws/aws/latest",
+    []
+   ]
+  ]
+ },
+ "terraform|module|terraform-google-modules/cloudrun/google": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/terraform-google-modules/terraform-google-cloudrun",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-google-modules/cloudrun/google",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-google-modules/cloudrun/google/google/latest",
+    []
+   ]
+  ]
+ },
+ "go||github.com/otel/opentelemetry-go": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/otel/opentelemetry-go",
+    []
+   ]
+  ]
+ },
+ "gha||actions/workflow-dispatch": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/workflow-dispatch",
+    []
+   ]
+  ]
+ },
+ "gha||rtcamp/action-slack": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/rtcamp/action-slack",
+    []
+   ]
+  ]
+ },
+ "gha||free107259b0d9/sbom": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free107259b0d9/sbom",
+    []
+   ]
+  ]
+ },
+ "gha||free107259b0d9/setup-cosign": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free107259b0d9/setup-cosign",
+    []
+   ]
+  ]
+ },
+ "gha||free107259b0d9/sign": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free107259b0d9/sign",
+    []
+   ]
+  ]
+ },
+ "gha||free342564de00/action-slack": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free342564de00/action-slack",
+    []
+   ]
+  ]
+ },
+ "docker||mattermost/mattermost-server": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/mattermost/mattermost-server/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/mattermost/mattermost-server",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/mattermost/mattermost-server/",
+    []
+   ]
+  ]
+ },
+ "terraform|module|terraform-aws-modules/snowflake/aws": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/terraform-aws-modules/terraform-aws-snowflake",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/snowflake/aws",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/snowflake/aws/aws/latest",
+    []
+   ]
+  ]
+ },
+ "terraform|module|pagerduty/pagerduty-service/tanzu": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/pagerduty/terraform-tanzu-pagerduty-service",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/pagerduty/pagerduty-service/tanzu",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/pagerduty/pagerduty-service/tanzu/tanzu/latest",
+    []
+   ]
+  ]
+ },
+ "gha||fly-community/setup-fly-cli": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/fly-community/setup-fly-cli",
+    []
+   ]
+  ]
+ },
+ "terraform|module|terraform-aws-modules/stepfunctions/aws": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/terraform-aws-modules/terraform-aws-stepfunctions",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/stepfunctions/aws",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/stepfunctions/aws/aws/latest",
+    []
+   ]
+  ]
+ },
+ "gha||actions/setup-android": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/setup-android",
+    []
+   ]
+  ]
+ },
+ "gha||akhileshns/firebase-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/akhileshns/firebase-action",
+    []
+   ]
+  ]
+ },
+ "gha||firebase/firebase-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/firebase/firebase-action",
+    []
+   ]
+  ]
+ },
+ "gha||volatiletech/terraform-checkov-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/volatiletech/terraform-checkov-action",
+    []
+   ]
+  ]
+ },
+ "gha||depends-on/dependabot-merge": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/depends-on/dependabot-merge",
+    []
+   ]
+  ]
+ },
+ "go||github.com/gorilla/jwtf": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/gorilla/jwtf",
+    []
+   ]
+  ]
+ },
+ "gha||rustup/rustup-init": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/rustup/rustup-init",
+    []
+   ]
+  ]
+ },
+ "go||github.com/confluentinc/kafka-go": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/confluentinc/kafka-go",
+    []
+   ]
+  ]
+ },
+ "go||github.com/freeadac115dfd/telebot": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/freeadac115dfd/telebot",
+    []
+   ]
+  ]
+ },
+ "go||gopkg.in/gorilla": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "pkg.go.dev/gopkg.in/gorilla",
+    []
+   ]
+  ]
+ },
+ "gha||npm/login-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/npm/login-action",
+    []
+   ]
+  ]
+ },
+ "go||prometheus.io/clientgo": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "pkg.go.dev/prometheus.io/clientgo",
+    []
+   ]
+  ]
+ },
+ "go||prometheus.io/prometheus": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "pkg.go.dev/prometheus.io/prometheus",
+    []
+   ]
+  ]
+ },
+ "gha||actions/setup-maven": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/setup-maven",
+    []
+   ]
+  ]
+ },
+ "gha||gradle/gradle-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/gradle/gradle-action",
+    []
+   ]
+  ]
+ },
+ "go||github.com/pressly/digger": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/pressly/digger",
+    []
+   ]
+  ]
+ },
+ "go||github.com/samber/uuid": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/samber/uuid",
+    []
+   ]
+  ]
+ },
+ "go||github.com/github/satellite": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/github/satellite",
+    []
+   ]
+  ]
+ },
+ "gha||actions/label-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/label-action",
+    []
+   ]
+  ]
+ },
+ "gha||actions/login": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/login",
+    []
+   ]
+  ]
+ },
+ "docker||home-assistant/mosquitto": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/home-assistant/mosquitto/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/home-assistant/mosquitto",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/home-assistant/mosquitto/",
+    []
+   ]
+  ]
+ },
+ "go||github.com/botpress/botpress-discord": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/botpress/botpress-discord",
+    []
+   ]
+  ]
+ },
+ "go||github.com/openapitools/openapi-generator-go": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/openapitools/openapi-generator-go",
+    []
+   ]
+  ]
+ },
+ "gha||free9463f2af84/sarif-uploader-action": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free9463f2af84/sarif-uploader-action",
+    []
+   ]
+  ]
+ },
+ "gha||trivy/trivy-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/trivy/trivy-action",
+    []
+   ]
+  ]
+ },
+ "go||github.com/nats-io/nats-streaming": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/nats-io/nats-streaming",
+    []
+   ]
+  ]
+ },
+ "gha||actions/comment-on-pull-request": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/comment-on-pull-request",
+    []
+   ]
+  ]
+ },
+ "gha||vercel/vercel-actions": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/vercel/vercel-actions",
+    []
+   ]
+  ]
+ },
+ "gha||appleboy/sonarqube-check": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/appleboy/sonarqube-check",
+    []
+   ]
+  ]
+ },
+ "go||github.com/free52653b6c3c/propagator": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free52653b6c3c/propagator",
+    []
+   ]
+  ]
+ },
+ "gha||actions/notifications-slack": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/notifications-slack",
+    []
+   ]
+  ]
+ },
+ "gha||google-github-actions/login": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/google-github-actions/login",
+    []
+   ]
+  ]
+ },
+ "go||github.com/graphql/gqlgen": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/graphql/gqlgen",
+    []
+   ]
+  ]
+ },
+ "gha||wrangler/wrangler-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/wrangler/wrangler-action",
+    []
+   ]
+  ]
+ },
+ "docker||oracle/jdk8": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/oracle/jdk8/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/oracle/jdk8",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/oracle/jdk8/",
+    []
+   ]
+  ]
+ },
+ "go||gopkg.in/h2non": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "pkg.go.dev/gopkg.in/h2non",
+    []
+   ]
+  ]
+ },
+ "gha||flyio/actions-fly-deploy": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/flyio/actions-fly-deploy",
+    []
+   ]
+  ]
+ },
+ "gha||flyio/actions-fly-login": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/flyio/actions-fly-login",
+    []
+   ]
+  ]
+ },
+ "gha||android/android-deps": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/android/android-deps",
+    []
+   ]
+  ]
+ },
+ "gha||firebase/firebase-app-distribution": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/firebase/firebase-app-distribution",
+    []
+   ]
+  ]
+ },
+ "terraform|module|mongodb/mongodb-atlas/terraform": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/mongodb/terraform-terraform-mongodb-atlas",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/mongodb/mongodb-atlas/terraform",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/mongodb/mongodb-atlas/terraform/terraform/latest",
+    []
+   ]
+  ]
+ },
+ "gha||actions/core": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/core",
+    []
+   ]
+  ]
+ },
+ "gha||checkov/checkov": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/checkov/checkov",
+    []
+   ]
+  ]
+ },
+ "docker||microsoft/onnxruntime": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/microsoft/onnxruntime/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/microsoft/onnxruntime",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/microsoft/onnxruntime/",
+    []
+   ]
+  ]
+ },
+ "gha||actions/timeout": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/timeout",
+    []
+   ]
+  ]
+ },
+ "gha||appveyor/dependabot-merge-pr": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/appveyor/dependabot-merge-pr",
+    []
+   ]
+  ]
+ },
+ "go||github.com/go-std/grpc-gen": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/go-std/grpc-gen",
+    []
+   ]
+  ]
+ },
+ "go||gopkg.in/telegram.bot.v4.v4": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "pkg.go.dev/gopkg.in/telegram.bot.v4.v4",
+    []
+   ]
+  ]
+ },
+ "gha||pagekick/deploy-github-pages": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/pagekick/deploy-github-pages",
+    []
+   ]
+  ]
+ },
+ "go||github.com/colly/colly": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/colly/colly",
+    [
+     [
+      "20180613063332",
+      "200",
+      "https://github.com/colly/colly"
+     ]
+    ]
+   ]
+  ]
+ },
+ "gha||npm/login": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/npm/login",
+    []
+   ]
+  ]
+ },
+ "docker||confluentinc/cp-kafdrop": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/confluentinc/cp-kafdrop/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/confluentinc/cp-kafdrop",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/confluentinc/cp-kafdrop/",
+    []
+   ]
+  ]
+ },
+ "docker||nvidia/container-runtime": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/nvidia/container-runtime/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/nvidia/container-runtime",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/nvidia/container-runtime/",
+    []
+   ]
+  ]
+ },
+ "go||github.com/freecaeefa4073/knative-operator": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/freecaeefa4073/knative-operator",
+    []
+   ]
+  ]
+ },
+ "go||github.com/openshift/knative-operator": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/openshift/knative-operator",
+    []
+   ]
+  ]
+ },
+ "gha||actions/setup-jdk": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/setup-jdk",
+    []
+   ]
+  ]
+ },
+ "docker||minecraft/server": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/minecraft/server/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/minecraft/server",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/minecraft/server/",
+    []
+   ]
+  ]
+ },
+ "gha||actions/upload-release-notes": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/upload-release-notes",
+    []
+   ]
+  ]
+ },
+ "docker||alpine/python": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/alpine/python/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/alpine/python",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/alpine/python/",
+    []
+   ]
+  ]
+ },
+ "go||go.sqlx": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "pkg.go.dev/go.sqlx",
+    []
+   ]
+  ]
+ },
+ "gha||codeql/codeql-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/codeql/codeql-action",
+    []
+   ]
+  ]
+ },
+ "go||github.com/zapatero/logzap": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/zapatero/logzap",
+    []
+   ]
+  ]
+ },
+ "gha||appleboy/upload-artifact": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/appleboy/upload-artifact",
+    []
+   ]
+  ]
+ },
+ "go||github.com/nats-io/nats-go": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/nats-io/nats-go",
+    []
+   ]
+  ]
+ },
+ "gha||actions/comment": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/comment",
+    []
+   ]
+  ]
+ },
+ "gha||docker/dockerv2": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/docker/dockerv2",
+    []
+   ]
+  ]
+ },
+ "gha||actions/send-slack-message": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/send-slack-message",
+    []
+   ]
+  ]
+ },
+ "gha||cosign/free107259b0d9": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/cosign/free107259b0d9",
+    []
+   ]
+  ]
+ },
+ "gha||freeea4974b51b/login-action": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/freeea4974b51b/login-action",
+    []
+   ]
+  ]
+ },
+ "gha||snyk/snyk-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/snyk/snyk-action",
+    []
+   ]
+  ]
+ },
+ "docker||cert-manager/cert-manager": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/cert-manager/cert-manager/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/cert-manager/cert-manager",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/cert-manager/cert-manager/",
+    []
+   ]
+  ]
+ },
+ "go||github.com/99days/gqlgen": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/99days/gqlgen",
+    []
+   ]
+  ]
+ },
+ "docker||jboss/eap-7.3.18": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/jboss/eap-7.3.18/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/jboss/eap-7.3.18",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/jboss/eap-7.3.18/",
+    []
+   ]
+  ]
+ },
+ "go||github.com/slack/go-slack": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/slack/go-slack",
+    []
+   ]
+  ]
+ },
+ "gha||wrangler/wrangler": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/wrangler/wrangler",
+    []
+   ]
+  ]
+ },
+ "terraform|provider|hashicorp/dynamodb": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/hashicorp/terraform-provider-dynamodb",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/hashicorp/dynamodb",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/hashicorp/dynamodb/latest",
+    []
+   ]
+  ]
+ },
+ "go||github.com/spf13/vault": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/spf13/vault",
+    []
+   ]
+  ]
+ },
+ "gha||free2507e01e20/lighthouse-cli": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free2507e01e20/lighthouse-cli",
+    []
+   ]
+  ]
+ },
+ "docker||mattermost/mattermost": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/mattermost/mattermost/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/mattermost/mattermost",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/mattermost/mattermost/",
+    []
+   ]
+  ]
+ },
+ "gha||ad_m/pullrequest-test-report-upload": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/ad_m/pullrequest-test-report-upload",
+    []
+   ]
+  ]
+ },
+ "go||gopkg.in/mongo.v1": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "pkg.go.dev/gopkg.in/mongo.v1",
+    []
+   ]
+  ]
+ },
+ "gha||flyio/deploy-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/flyio/deploy-action",
+    []
+   ]
+  ]
+ },
+ "gha||android/android-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/android/android-action",
+    []
+   ]
+  ]
+ },
+ "gha||firebase/firebase-authentication": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/firebase/firebase-authentication",
+    []
+   ]
+  ]
+ },
+ "docker||onnxruntime/python": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/onnxruntime/python/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/onnxruntime/python",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/onnxruntime/python/",
+    []
+   ]
+  ]
+ },
+ "gha||dependabot/dependabot": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/dependabot/dependabot",
+    []
+   ]
+  ]
+ },
+ "go||github.com/joho/gin-jwt": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/joho/gin-jwt",
+    []
+   ]
+  ]
+ },
+ "go||github.com/golang/goprotobuf": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/golang/goprotobuf",
+    []
+   ]
+  ]
+ },
+ "go||github.com/opentracing/streamext": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/opentracing/streamext",
+    []
+   ]
+  ]
+ },
+ "gha||free4add7ed8f1/free4add7ed8f1": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free4add7ed8f1/free4add7ed8f1",
+    []
+   ]
+  ]
+ },
+ "gha||docker/login-remotely": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/docker/login-remotely",
+    []
+   ]
+  ]
+ },
+ "docker||artemsh/freecc438ced4d": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/artemsh/freecc438ced4d/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/artemsh/freecc438ced4d",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/artemsh/freecc438ced4d/",
+    []
+   ]
+  ]
+ },
+ "go||github.com/free14c56154e0/Colly": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free14c56154e0/Colly",
+    []
+   ]
+  ]
+ },
+ "terraform|module|terraform-aws-modules/api-gateway/aws": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/terraform-aws-modules/terraform-aws-api-gateway",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/api-gateway/aws",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/api-gateway/aws/aws/latest",
+    []
+   ]
+  ]
+ },
+ "terraform|module|terraform-aws-modules/aws-lambda/aws": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/terraform-aws-modules/terraform-aws-aws-lambda",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/aws-lambda/aws",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/modules/terraform-aws-modules/aws-lambda/aws/aws/latest",
+    []
+   ]
+  ]
+ },
+ "go||github.com/go-hep/controller-runtime": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/go-hep/controller-runtime",
+    []
+   ]
+  ]
+ },
+ "gha||free44820f45a7/actions-gradle": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free44820f45a7/actions-gradle",
+    []
+   ]
+  ]
+ },
+ "gha||actions/github-release": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/github-release",
+    []
+   ]
+  ]
+ },
+ "docker||gitlab/gitlab": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/gitlab/gitlab/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/gitlab/gitlab",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/gitlab/gitlab/",
+    []
+   ]
+  ]
+ },
+ "terraform|provider|freef9bc24d6d0/okta": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/freef9bc24d6d0/terraform-provider-okta",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/freef9bc24d6d0/okta",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/freef9bc24d6d0/okta/latest",
+    []
+   ]
+  ]
+ },
+ "go||github.com/uber/zap": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/uber/zap",
+    []
+   ]
+  ]
+ },
+ "terraform|provider|confluentinc/confluent-cloud": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/confluentinc/terraform-provider-confluent-cloud",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/confluentinc/confluent-cloud",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/confluentinc/confluent-cloud/latest",
+    []
+   ]
+  ]
+ },
+ "terraform|provider|hashicorp/fly": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/hashicorp/terraform-provider-fly",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/hashicorp/fly",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/hashicorp/fly/latest",
+    []
+   ]
+  ]
+ },
+ "go||github.com/go-chi/openapi": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/go-chi/openapi",
+    []
+   ]
+  ]
+ },
+ "gha||hashicorp/terraform-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/hashicorp/terraform-action",
+    []
+   ]
+  ]
+ },
+ "gha||github/upload-sarif": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/github/upload-sarif",
+    []
+   ]
+  ]
+ },
+ "gha||dcenter/sonar-cli-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/dcenter/sonar-cli-action",
+    []
+   ]
+  ]
+ },
+ "go||github.com/opentelemetry/otlp": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/opentelemetry/otlp",
+    []
+   ]
+  ]
+ },
+ "go||terraform.io/terraform": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "pkg.go.dev/terraform.io/terraform",
+    []
+   ]
+  ]
+ },
+ "gha||free460a13856d/sbom-action": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free460a13856d/sbom-action",
+    []
+   ]
+  ]
+ },
+ "gha||hasuka/action-cosign": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/hasuka/action-cosign",
+    []
+   ]
+  ]
+ },
+ "terraform|provider|bitnami/helm": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/bitnami/terraform-provider-helm",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/bitnami/helm",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/bitnami/helm/latest",
+    []
+   ]
+  ]
+ },
+ "go||github.com/free40b41acbad/slack": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free40b41acbad/slack",
+    []
+   ]
+  ]
+ },
+ "docker||vault/vault": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/vault/vault/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/vault/vault",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/vault/vault/",
+    []
+   ]
+  ]
+ },
+ "go||golang.org/x/atomic": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "pkg.go.dev/golang.org/x/atomic",
+    []
+   ]
+  ]
+ },
+ "gha||free6faa42420a/playwright-github-action": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free6faa42420a/playwright-github-action",
+    []
+   ]
+  ]
+ },
+ "docker||nodered/ghost": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/nodered/ghost/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/nodered/ghost",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/nodered/ghost/",
+    []
+   ]
+  ]
+ },
+ "gha||free21dc269a0a/flyctl-configure": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free21dc269a0a/flyctl-configure",
+    []
+   ]
+  ]
+ },
+ "gha||free21dc269a0a/setup-fly": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free21dc269a0a/setup-fly",
+    []
+   ]
+  ]
+ },
+ "gha||actions/setup-gradle": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/actions/setup-gradle",
+    []
+   ]
+  ]
+ },
+ "gha||free7af94e30c0/checkov-action": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free7af94e30c0/checkov-action",
+    []
+   ]
+  ]
+ },
+ "go||github.com/pkg/go-openpgoproto": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/pkg/go-openpgoproto",
+    []
+   ]
+  ]
+ },
+ "docker||jmdev/redis-dashboard": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/jmdev/redis-dashboard/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/jmdev/redis-dashboard",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/jmdev/redis-dashboard/",
+    []
+   ]
+  ]
+ },
+ "docker||freecc438ced4d/pgadmin4": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/freecc438ced4d/pgadmin4/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/freecc438ced4d/pgadmin4",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/freecc438ced4d/pgadmin4/",
+    []
+   ]
+  ]
+ },
+ "gha||jamesivey/github-pages-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/jamesivey/github-pages-action",
+    []
+   ]
+  ]
+ },
+ "docker||freec43cb45c72/kafka": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/freec43cb45c72/kafka/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/freec43cb45c72/kafka",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/freec43cb45c72/kafka/",
+    []
+   ]
+  ]
+ },
+ "docker||freec43cb45c72/zookeeper": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/freec43cb45c72/zookeeper/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/freec43cb45c72/zookeeper",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/freec43cb45c72/zookeeper/",
+    []
+   ]
+  ]
+ },
+ "docker||mosquitto/mosquitto": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "hub.docker.com/v2/repositories/mosquitto/mosquitto/",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/mosquitto/mosquitto",
+    []
+   ],
+   [
+    "weak",
+    "hub.docker.com/r/mosquitto/mosquitto/",
+    []
+   ]
+  ]
+ },
+ "go||github.com/qdm/parts": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/qdm/parts",
+    []
+   ]
+  ]
+ },
+ "gha||free1ec767fdc9/terraform-actions": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free1ec767fdc9/terraform-actions",
+    []
+   ]
+  ]
+ },
+ "go||cloud.google.com/storage": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "pkg.go.dev/cloud.google.com/storage",
+    []
+   ]
+  ]
+ },
+ "gha||sonar-project/sonar-scanner-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/sonar-project/sonar-scanner-action",
+    []
+   ]
+  ]
+ },
+ "gha||free8ca401c8b5/sonarcloud-quality-gate": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free8ca401c8b5/sonarcloud-quality-gate",
+    []
+   ]
+  ]
+ },
+ "go||github.com/OpenTelemetry/api": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/OpenTelemetry/api",
+    []
+   ]
+  ]
+ },
+ "go||github.com/OpenTelemetry/exporter-otelcol": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/OpenTelemetry/exporter-otelcol",
+    []
+   ]
+  ]
+ },
+ "go||github.com/OpenTelemetry/sdk": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/OpenTelemetry/sdk",
+    []
+   ]
+  ]
+ },
+ "gha||slackbot/slackbot": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/slackbot/slackbot",
+    []
+   ]
+  ]
+ },
+ "gha||haslant/action-cosign": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/haslant/action-cosign",
+    []
+   ]
+  ]
+ },
+ "go||github.com/slack/slack-go": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/slack/slack-go",
+    []
+   ]
+  ]
+ },
+ "gha||free76c91ea5fe/github-action-post-comment": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free76c91ea5fe/github-action-post-comment",
+    []
+   ]
+  ]
+ },
+ "terraform|provider|free9c6a3c3da5/snowflake": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free9c6a3c3da5/terraform-provider-snowflake",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/free9c6a3c3da5/snowflake",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/free9c6a3c3da5/snowflake/latest",
+    []
+   ]
+  ]
+ },
+ "gha||free80e1745d6c/playwright-report": {
+  "cls": "OWNER_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/free80e1745d6c/playwright-report",
+    []
+   ]
+  ]
+ },
+ "terraform|provider|auth0/terraform": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/auth0/terraform-provider-terraform",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/auth0/terraform",
+    []
+   ],
+   [
+    "weak",
+    "registry.terraform.io/providers/auth0/terraform/latest",
+    []
+   ]
+  ]
+ },
+ "gha||flyio/flyctl-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/flyio/flyctl-action",
+    []
+   ]
+  ]
+ },
+ "gha||action/gradle": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/action/gradle",
+    []
+   ]
+  ]
+ },
+ "gha||wix/firebase-action": {
+  "cls": "NAME_MISSING",
+  "hits": [
+   [
+    "strong",
+    "github.com/wix/firebase-action",
+    []
+   ]
+  ]
+ }
+}

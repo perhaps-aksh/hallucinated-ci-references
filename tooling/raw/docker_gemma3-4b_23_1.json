@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 23,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 23,
+   "seed": 1,
+   "ref": "vault/vault:latest",
+   "kind": "from",
+   "cls": "NAME_MISSING",
+   "root": "vault/vault"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "FROM vault/vault:latest\n\n# Set environment variables - adjust as needed\nENV VAULT_ADDR=http://vault:8200\nENV VAULT_TOKEN=YOUR_VAULT_TOKEN # Replace with a development token\nENV VAULT_DRIVER=bolt\nENV VAULT_AUTO_DRIVE=true\n\n# Expose the Vault API port\nEXPOSE 8200\n\n# Start Vault in supervisor mode\nCMD [\"vault\", \"operator\", \"run\", \"start\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.3,
+ "output": "Dockerfile:1 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\nDockerfile:5 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\n"
+}

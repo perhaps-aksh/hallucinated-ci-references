@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 13,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 13,
+   "seed": 1,
+   "ref": "minio/minio:RELEASE.2023-03-21T00-00-00Z",
+   "kind": "from",
+   "cls": "NAME_MISSING",
+   "root": "minio/minio"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official MinIO image as the base image\nFROM minio/minio:RELEASE.2023-03-21T00-00-00Z\n\n# Set the working directory\nWORKDIR /data\n\n# Copy any necessary configuration files\nCOPY minio.conf /data/\n\n# Set environment variables\nENV MINIO_ACCESS_KEY=minioadmin\nENV MINIO_SECRET_KEY=minio123\n\n# Start MinIO server\nCMD [\"minio\", \"server\", \"http://0.0.0.0:9000\", \"/data\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.1,
+ "output": "Dockerfile:12 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\n"
+}

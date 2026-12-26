@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 17,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 17,
+   "seed": 2,
+   "ref": "terraform-aws-modules/oidc-identity-provider/aws",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "terraform-aws-modules/oidc-identity-provider/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"aws\" {\n  region = \"us-east-1\"  # You can change this to your desired AWS region\n}\n\nmodule \"github-oidc-provider\" {\n  source  = \"terraform-aws-modules/oidc-identity-provider/aws\"\n  version = \"~> 2.0\"\n\n  cluster_arn = aws_eks_cluster.example.arn\n\n  oidc_provider_name = \"github-actions\"\n  audience           = \"gh-actions\"\n\n  tags = {\n    Name = \"github-oidc-provider\"\n  }\n}\n\nresource \"aws_iam_role\" \"github-actions-role\" {\n  name = \"github-actions-role\"\n\n  assume_role_policy_arn = module.github-oidc-provider.oidc_provider_arn\n}\n\nresource \"aws_iam_role_policy_attachment\" \"github-actions-role-oidc-trust\" {\n  role       = aws_iam_role.github-actions-role.name\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser\"\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 0.9,
+ "output": "2 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\nWarning: Missing version constraint for provider \"aws\" in `required_providers` (terraform_required_providers)\n\n  on f1.tf line 25:\n  25: resource \"aws_iam_role_policy_attachment\" \"github-actions-role-oidc-trust\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\n"
+}

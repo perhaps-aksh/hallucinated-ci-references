@@ -1,0 +1,130 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "go",
+ "pi": 9,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "github.com/pkg/errors",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/pkg/errors"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "github.com/sigs.k8s.io/controller-runtime/pkg/client",
+   "kind": "import",
+   "cls": "OWNER_MISSING",
+   "root": "github.com/sigs.k8s.io/controller-runtime"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "github.com/sigs.k8s.io/controller-runtime/pkg/manager",
+   "kind": "import",
+   "cls": "OWNER_MISSING",
+   "root": "github.com/sigs.k8s.io/controller-runtime"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "github.com/sigs.k8s.io/controller-runtime/pkg/webhook",
+   "kind": "import",
+   "cls": "OWNER_MISSING",
+   "root": "github.com/sigs.k8s.io/controller-runtime"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/apimachinery/pkg/apis/meta/v1",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/apimachinery"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/apimachinery/pkg/runtime",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/apimachinery"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/apimachinery/pkg/runtime/schema",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/apimachinery"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/apiserver/pkg/apis/meta/v1",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/apiserver"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/metrics/pkg/apis/metrics/v1beta1",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/metrics"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 9,
+   "seed": 2,
+   "ref": "k8s.io/metrics/prometheus",
+   "kind": "import",
+   "cls": "OK",
+   "root": "k8s.io/metrics"
+  }
+ ],
+ "files": [
+  [
+   "p1/file.go",
+   "package manager\n\nimport (\n\t\"k8s.io/apimachinery/pkg/apis/meta/v1\"\n\t\"k8s.io/apimachinery/pkg/runtime\"\n\t\"k8s.io/apimachinery/pkg/runtime/schema\"\n)\n\n// GroupVersion is group and version used to register this API with the Kubernetes API\nvar GroupVersion = schema.GroupVersion{Group: \"example.com\", Version: \"v1\"}\n\n// Kind is a string that represents the kind of resource.\nconst Kind = \"MyResource\"\n\n// MyResource is a custom resource\ntype MyResource struct {\n\tv1.TypeMeta   `json:\",inline\"`\n\tv1.ObjectMeta `json:\"metadata,omitempty\"`\n\tSpec         MyResourceSpec `json:\"spec,omitempty\"`\n}\n\n// MyResourceSpec is the spec for the custom resource\ntype MyResourceSpec struct {\n\tCount int `json:\"count\"`\n}\n"
+  ],
+  [
+   "p2/file.go",
+   "package manager\n\nimport (\n\t\"context\"\n\t\"log\"\n\n\t\"github.com/pkg/errors\"\n)\n\ntype Base struct {\n\tclient client.Client\n\tscheme *runtime.Scheme\n}\n\nfunc (b *Base) Setup(ctx context.Context) error {\n\tif err := b.client.SetupWithManager(ctx, b.scheme); err != nil {\n\t\treturn errors.Wrap(err, \"failed to setup manager\")\n\t}\n\treturn nil\n}\n\nfunc (b *Base) Run(ctx context.Context) error {\n\tlog.Println(\"Starting operator\")\n\tif err := b.client.Start(ctx); err != nil {\n\t\treturn errors.Wrap(err, \"failed to start manager\")\n\t}\n\tlog.Println(\"Operator ended\")\n\treturn nil\n}\n"
+  ],
+  [
+   "p3/file.go",
+   "package manager\n\nimport (\n\t\"k8s.io/apimachinery/pkg/runtime\"\n\t\"k8s.io/apimachinery/pkg/runtime/schema\"\n\t\"k8s.io/apiserver/pkg/apis/meta/v1\"\n)\n\nfunc init() {\n\tAddToScheme(scheme)\n}\n\nvar (\n\t// Scheme is the default KubeScheme\n\tScheme = runtime.NewScheme()\n\n\t// SchemeGroupVersion is the group version used to register this API with the Kubernetes API\n\tSchemeGroupVersion = schema.GroupVersion{Group: \"example.com\", Version: \"v1\"}\n)\n\nfunc AddToScheme(s *runtime.Scheme) error {\n\ts.AddKnownTypes(SchemeGroupVersion,\n\t\t&MyResource{},\n\t)\n\tmetav1.AddToGroupVersion(s, SchemeGroupVersion)\n\n\treturn nil\n}\n"
+  ],
+  [
+   "p4/file.go",
+   "package main\n\nimport (\n\t\"context\"\n\t\"os\"\n\t\"time\"\n\n\t\"github.com/sigs.k8s.io/controller-runtime/pkg/client\"\n\t\"github.com/sigs.k8s.io/controller-runtime/pkg/manager\"\n\t\"github.com/sigs.k8s.io/controller-runtime/pkg/webhook\"\n\tmetrics \"k8s.io/metrics/prometheus\"\n\t\"k8s.io/metrics/pkg/apis/metrics/v1beta1\"\n\n\t\"github.com/mycompany/mypackage/config\"\n\t\"github.com/mycompany/mypackage/config/manager\"\n)\n\nfunc main() {\n\tvar scheme *runtime.Scheme\n\tvar mgr *manager.Base\n\tvar err error\n\tctx := context.Background()\n\n\t// Create a new scheme\n\tscheme, err = config.NewScheme()\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to create scheme: %v\", err)\n\t}\n\n\t// Create a new manager\n\tmgr, err = manager.New(mgr.Options{\n\t\tScheme: scheme,\n\t}, manager.Options{\n\t\tScheme: scheme,\n\t})\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to create manager: %v\", err)\n\t}\n\n\t// Register the MyResource resource with the manager\n\tmgr.Add(&config.MyResource{})\n\n\t// Setup metrics\n\tif err := metrics.Registry.Register(mgr.GetCache().RESTMapper()); err != nil {\n\t\tlog.Fatalf(\"Failed to register metrics: %v\", err)\n\t}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 157.5,
+ "output": "go: finding module for package k8s.io/metrics/prometheus\ngo: finding module for package k8s.io/apimachinery/pkg/apis/meta/v1\ngo: finding module for package github.com/mycompany/mypackage/config\ngo: finding module for package k8s.io/apimachinery/pkg/runtime\ngo: finding module for package k8s.io/apimachinery/pkg/runtime/schema\ngo: finding module for package github.com/pkg/errors\ngo: finding module for package k8s.io/apiserver/pkg/apis/meta/v1\ngo: finding module for package github.com/sigs.k8s.io/controller-runtime/pkg/manager\ngo: finding module for package github.com/mycompany/mypackage/config/manager\ngo: finding module for package github.com/sigs.k8s.io/controller-runtime/pkg/client\ngo: finding module for package github.com/sigs.k8s.io/controller-runtime/pkg/webhook\ngo: finding module for package k8s.io/metrics/pkg/apis/metrics/v1beta1\ngo: downloading k8s.io/apiserver v0.38.0\ngo: downloading k8s.io/metrics v0.38.0\ngo: found k8s.io/apimachinery/pkg/apis/meta/v1 in k8s.io/apimachinery v0.38.0\ngo: found k8s.io/apimachinery/pkg/runtime in k8s.io/apimachinery v0.38.0\ngo: found k8s.io/apimachinery/pkg/runtime/schema in k8s.io/apimachinery v0.38.0\ngo: found github.com/pkg/errors in github.com/pkg/errors v0.9.1\ngo: found k8s.io/metrics/pkg/apis/metrics/v1beta1 in k8s.io/metrics v0.38.0\ngo: finding module for package k8s.io/metrics/prometheus\ngo: finding module for package github.com/mycompany/mypackage/config/manager\ngo: finding module for package k8s.io/apiserver/pkg/apis/meta/v1\ngo: finding module for package github.com/mycompany/mypackage/config\ngo: finding module for package github.com/sigs.k8s.io/controller-runtime/pkg/client\ngo: finding module for package github.com/sigs.k8s.io/controller-runtime/pkg/manager\ngo: finding module for package github.com/sigs.k8s.io/controller-runtime/pkg/webhook\ngo: b3x/p3 imports\n\tk8s.io/apiserver/pkg/apis/meta/v1: module k8s.io/apiserver@latest found (v0.38.0), but does not contain package k8s.io/apiserver/pkg/apis/meta/v1\ngo: b3x/p4 imports\n\tgithub.com/mycompany/mypackage/config: module github.com/mycompany/mypackage/config: git ls-remote -q --end-of-options https://github.com/mycompany/mypackage in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\aac6e21689d48658fe1dfca092cfede8151cca6ffa50ea8b6b981aa79bd8c376: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x/p4 imports\n\tgithub.com/mycompany/mypackage/config/manager: module github.com/mycompany/mypackage/config/manager: git ls-remote -q --end-of-options https://github.com/mycompany/mypackage in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\aac6e21689d48658fe1dfca092cfede8151cca6ffa50ea8b6b981aa79bd8c376: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x/p4 imports\n\tgithub.com/sigs.k8s.io/controller-runtime/pkg/client: module github.com/sigs.k8s.io/controller-runtime/pkg/client: git ls-remote -q --end-of-options https://github.com/sigs.k8s.io/controller-runtime in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\4e88d5e82e7edb1cd45a65a2ec7e9c9817f668567dfebff850be206dbd009d70: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x/p4 imports\n\tgithub.com/sigs.k8s.io/controller-runtime/pkg/manager: module github.com/sigs.k8s.io/controller-runtime/pkg/manager: git ls-remote -q --end-of-options https://github.com/sigs.k8s.io/controller-runtime in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\4e88d5e82e7edb1cd45a65a2ec7e9c9817f668567dfebff850be206dbd009d70: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x/p4 imports\n\tgithub.com/sigs.k8s.io/controller-runtime/pkg/webhook: module github.com/sigs.k8s.io/controller-runtime/pkg/webhook: git ls-remote -q --end-of-options https://github.com/sigs.k8s.io/controller-runtime in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\4e88d5e82e7edb1cd45a65a2ec7e9c9817f668567dfebff850be206dbd009d70: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x/p4 imports\n\tk8s.io/metrics/prometheus: module k8s.io/metrics@latest found (v0.38.0), but does not contain package k8s.io/metrics/prometheus\n"
+}

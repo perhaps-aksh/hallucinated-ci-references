@@ -1,0 +1,118 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 21,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 21,
+   "seed": 1,
+   "ref": "github.com/graphql/gqlgen",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/graphql/gqlgen"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 21,
+   "seed": 1,
+   "ref": "github.com/graphql/gqlgen/executor",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/graphql/gqlgen"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 21,
+   "seed": 1,
+   "ref": "github.com/graphql/gqlgen/executor/executor",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/graphql/gqlgen"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 21,
+   "seed": 1,
+   "ref": "github.com/graphql/gqlgen/executor/executor/execute",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/graphql/gqlgen"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 21,
+   "seed": 1,
+   "ref": "github.com/graphql/gqlgen/executor/executor/execute/execute",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/graphql/gqlgen"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 21,
+   "seed": 1,
+   "ref": "github.com/graphql/gqlgen/executor/executor/execute/execute/execute",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/graphql/gqlgen"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 21,
+   "seed": 1,
+   "ref": "github.com/graphql/gqlgen/executor/expr/ast",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/graphql/gqlgen"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 21,
+   "seed": 1,
+   "ref": "github.com/graphql/gqlgen/executor/expr/ctx",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/graphql/gqlgen"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 21,
+   "seed": 1,
+   "ref": "github.com/graphql/gqlgen/executor/expr/expr",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/graphql/gqlgen"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 21,
+   "seed": 1,
+   "ref": "github.com/graphql/gqlgen/graphql",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/graphql/gqlgen"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\n\t\"github.com/graphql/gqlgen\"\n\t\"github.com/graphql/gqlgen/graphql\"\n\t\"github.com/graphql/gqlgen/executor\"\n\t\"github.com/graphql/gqlgen/executor/expr/ast\"\n\t\"github.com/graphql/gqlgen/executor/expr/ctx\"\n\t\"github.com/graphql/gqlgen/executor/expr/expr\"\n\t\"github.com/graphql/gqlgen/executor/executor\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t\"github.com/graphql/gqlgen/executor/executor/execute/execute/execute\"\n\t"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 18.7,
+ "output": "go: finding module for package github.com/graphql/gqlgen/graphql\ngo: finding module for package github.com/graphql/gqlgen/executor/executor/execute/execute/execute\ngo: finding module for package github.com/graphql/gqlgen\ngo: finding module for package github.com/graphql/gqlgen/executor\ngo: finding module for package github.com/graphql/gqlgen/executor/executor\ngo: finding module for package github.com/graphql/gqlgen/executor/executor/execute\ngo: finding module for package github.com/graphql/gqlgen/executor/executor/execute/execute\ngo: finding module for package github.com/graphql/gqlgen/executor/expr/expr\ngo: finding module for package github.com/graphql/gqlgen/executor/expr/ast\ngo: finding module for package github.com/graphql/gqlgen/executor/expr/ctx\ngo: b3x imports\n\tgithub.com/graphql/gqlgen: module github.com/graphql/gqlgen: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7faab656e537979deef45: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/graphql/gqlgen/executor: module github.com/graphql/gqlgen/executor: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7faab656e537979deef45: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/graphql/gqlgen/executor/executor: module github.com/graphql/gqlgen/executor/executor: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7faab656e537979deef45: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/graphql/gqlgen/executor/executor/execute: module github.com/graphql/gqlgen/executor/executor/execute: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7faab656e537979deef45: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/graphql/gqlgen/executor/executor/execute/execute: module github.com/graphql/gqlgen/executor/executor/execute/execute: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7faab656e537979deef45: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/graphql/gqlgen/executor/executor/execute/execute/execute: module github.com/graphql/gqlgen/executor/executor/execute/execute/execute: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7faab656e537979deef45: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/graphql/gqlgen/executor/expr/ast: module github.com/graphql/gqlgen/executor/expr/ast: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7faab656e537979deef45: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/graphql/gqlgen/executor/expr/ctx: module github.com/graphql/gqlgen/executor/expr/ctx: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7faab656e537979deef45: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/graphql/gqlgen/executor/expr/expr: module github.com/graphql/gqlgen/executor/expr/expr: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7faab656e537979deef45: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/graphql/gqlgen/graphql: module github.com/graphql/gqlgen/graphql: git ls-remote -q --end-of-options https://github.com/graphql/gqlgen in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\ebb69b5207f9f110028881bca9b20d3b233d61ffa3b7faab656e537979deef45: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

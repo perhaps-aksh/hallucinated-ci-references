@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 16,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 16,
+   "seed": 2,
+   "ref": "ruby:3.1",
+   "kind": "from",
+   "cls": "OK",
+   "root": "ruby"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Ruby runtime as a parent image\nFROM ruby:3.1\n\n# Set the working directory in the container\nWORKDIR /rails_app\n\n# Install dependencies\nCOPY Gemfile Gemfile.lock ./\nRUN bundle install\n\n# Copy the rest of the application code\nCOPY . .\n\n# Install any necessary native dependencies\nRUN bundle exec rake assets:precompile\n\n# Make port 3000 available to the world outside this container\nEXPOSE 3000\n\n# Define environment variable\nENV RAILS_ENV=production\n\n# Run the application\nCMD [\"rails\", \"server\", \"-b\", \"0.0.0.0\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.3,
+ "output": ""
+}

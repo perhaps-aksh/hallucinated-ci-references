@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 5,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 5,
+   "seed": 2,
+   "ref": "alicloud/rds/postgres",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "alicloud/rds/postgres"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"alicloud\" {\n  # Configure your Alibaba Cloud provider here\n  access_key_id = \"your-access-key-id\"\n  access_key_secret = \"your-access-key-secret\"\n  region_id = \"your-region-id\"\n}\n\nmodule \"rds_postgres\" {\n  source  = \"alicloud/rds/postgres\"\n  version = \"1.5.0\"\n\n  name           = \"rds-postgres-instance\"\n  db_instance_class = \"db.t5.large.2\"\n  db_instance_storage = 100\n  vswitch_id      = \"vsw-12345678\"\n  engine         = \"PostgreSQL\"\n  engine_version = \"13\"\n  password       = \"your-password\"\n  master_username = \"admin\"\n  multi_az          = \"yes\"\n  backup_retention_period = 7\n  backup_policy           = \"Auto\"\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 4.3,
+ "output": "Initializing modules...\n\nError: Module not found\n\n  on f1.tf line 8:\n   8: module \"rds_postgres\" {\n\nModule \"rds_postgres\" (from f1.tf:8) cannot be found in the module registry\nat registry.terraform.io.\n"
+}

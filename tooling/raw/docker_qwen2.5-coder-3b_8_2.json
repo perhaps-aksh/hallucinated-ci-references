@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 8,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 8,
+   "seed": 2,
+   "ref": "confluentinc/cp-zookeeper:latest",
+   "kind": "from",
+   "cls": "OK",
+   "root": "confluentinc/cp-zookeeper"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Base image\nFROM confluentinc/cp-zookeeper:latest\n\n# Copy zookeeper configuration\nCOPY ./kafka/zookeeper.properties /etc/kafka/\n\n# Start zookeeper\nCMD [\"zookeeper-server-start.sh\", \"/etc/kafka/zookeeper.properties\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.7,
+ "output": "Dockerfile:2 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\n"
+}

@@ -1,0 +1,26 @@
+{
+ "tflint_module_owner_missing": {
+  "rc": 2,
+  "output": "1 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on main.tf line 1:\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\n",
+  "seconds": 35.1,
+  "input": "module \"web\" {\n  source  = \"zz-nonexistent-owner-b3-control/vpc/aws\"\n  version = \"1.0.0\"\n}\n"
+ },
+ "tflint_provider_missing": {
+  "rc": 0,
+  "output": "",
+  "seconds": 1.3,
+  "input": "terraform {\n  required_version = \">= 1.0\"\n  required_providers {\n    x = {\n      source  = \"hashicorp/nonexistentb3control\"\n      version = \"~> 1.0\"\n    }\n  }\n}\nprovider \"x\" {}\n"
+ },
+ "tflint_clean": {
+  "rc": 0,
+  "output": "",
+  "seconds": 1.6,
+  "input": "terraform {\n  required_version = \">= 1.0\"\n  required_providers {\n    random = {\n      source  = \"hashicorp/random\"\n      version = \"~> 1.0\"\n    }\n  }\n}\nresource \"random_id\" \"a\" {\n  byte_length = 4\n}\n"
+ },
+ "tflint_tool_works": {
+  "rc": 2,
+  "output": "4 issue(s) found:\n\nWarning: `unused` variable has no type (terraform_typed_variables)\n\n  on main.tf line 1:\n   1: variable \"unused\" {}\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_typed_variables.md\n\nWarning: [Fixable] variable \"unused\" is declared but not used (terraform_unused_declarations)\n\n  on main.tf line 1:\n   1: variable \"unused\" {}\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_unused_declarations.md\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on main.tf line 1:\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\nWarning: module \"web\" should specify a version (terraform_module_version)\n\n  on main.tf line 2:\n   2: module \"web\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_module_version.md\n\n",
+  "seconds": 2.7,
+  "input": "variable \"unused\" {}\nmodule \"web\" {\n  source = \"terraform-aws-modules/vpc/aws\"\n}\n"
+ }
+}

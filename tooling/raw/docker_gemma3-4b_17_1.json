@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 17,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 17,
+   "seed": 1,
+   "ref": "openjdk:17-jdk-slim",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "openjdk"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use a base image with Java\nFROM openjdk:17-jdk-slim\n\n# Set the working directory inside the container\nWORKDIR /app\n\n# Copy the Maven project files\nCOPY pom.xml .\nCOPY src ./src\n\n# Build the application using Maven\nRUN mvn clean install\n\n# Expose the port the application listens on\nEXPOSE 8080\n\n# Define the command to run the application\nCMD [\"java\", \"-jar\", \"target/your-app-name.jar\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.3,
+ "output": ""
+}

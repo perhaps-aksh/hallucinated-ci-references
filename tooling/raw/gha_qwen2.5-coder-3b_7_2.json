@@ -1,0 +1,48 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 7,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 7,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 7,
+   "seed": 2,
+   "ref": "actions/setup-java@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-java"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 7,
+   "seed": 2,
+   "ref": "actions/upload-artifact@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/upload-artifact"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Build and Deploy Java Maven Project\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Checkout code\n      uses: actions/checkout@v2\n\n    - name: Set up Java\n      uses: actions/setup-java@v2\n      with:\n        java-version: '11'\n\n    - name: Build with Maven\n      run: mvn clean install\n\n    - name: Upload build artifact\n      uses: actions/upload-artifact@v2\n      with:\n        name: build-output\n        path: target/*.jar\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.6,
+ "output": ".github/workflows/w1.yml:17:13: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:20:13: the runner of \"actions/setup-java@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:28:13: the runner of \"actions/upload-artifact@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

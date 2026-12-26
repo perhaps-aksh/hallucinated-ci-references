@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 29,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 29,
+   "seed": 2,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 29,
+   "seed": 2,
+   "ref": "dependabot/dependabot@v3",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "dependabot/dependabot"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Dependabot Merge\n\non:\n  pull_request:\n    types:\n      - opened\n      - synchronize\n      - merge\n    branches:\n      - main\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Install Dependabot\n        uses: dependabot/dependabot@v3\n\n      - name: Install required dependencies\n        run: |\n          # Install dependencies and get credentials\n          git config --global user.email \"[your-email]\" && git config --global user.name \"[your-username]\"\n          curl -sSLf https://api.github.com/dependencies/${GITHUB_REPOSITORY}/v1 | jq '.[] | {key, value}' | sort | uniq | xargs -I {} curl -sSLf -H \"Accept: application/json\" -H \"Authorization: Bearer [your-Dependabot-token]\" -f https://api.github.com/dependencies/${GITHUB_REPOSITORY}/v1 | jq -c '.value[] | @base64' | base64 --decode | tr -d '\\n'\n\n      - name: Run tests\n        run: |\n          # Run tests\n          npm run test\n\n      - name: Merge pull request\n        env:\n          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n          GITHUB_REPOSITORY: ${{ github.repository }}\n          GITHUB_EVENT_NAME: ${{ github.event.type }}\n          DEPENDABOT_TOKEN: ${{ secrets.DEPENDABOT_TOKEN }}\n        uses: dependabot/dependabot@v3\n        if: github.event.type == 'pull_request.merged'\n        with:\n          token: ${{ secrets.DEPENDABOT_TOKEN }}\n          app: ${{ secrets.DEPENDABOT_APP }}\n          repository: ${{ github.repository }}\n          event-type: 'pull_request.merged'\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.9,
+ "output": ".github/workflows/w1.yml:8:9: invalid activity type \"merge\" for \"pull_request\" Webhook event. available types are \"assigned\", \"auto_merge_disabled\", \"auto_merge_enabled\", \"closed\", \"converted_to_draft\", \"demilestoned\", \"dequeued\", \"edited\", \"enqueued\", \"labeled\", \"locked\", \"milestoned\", \"opened\", \"ready_for_review\", \"reopened\", \"review_request_removed\", \"review_requested\", \"synchronize\", \"unassigned\", \"unlabeled\", \"unlocked\" [events]\n.github/workflows/w1.yml:17:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

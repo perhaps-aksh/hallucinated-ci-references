@@ -1,0 +1,58 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 2,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 2,
+   "seed": 2,
+   "ref": "github.com/pkg/go-openpgoproto/openpgp",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/pkg/go-openpgoproto"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 2,
+   "seed": 2,
+   "ref": "google.golang.org/grpc",
+   "kind": "import",
+   "cls": "OK",
+   "root": "google.golang.org/grpc"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 2,
+   "seed": 2,
+   "ref": "google.golang.org/grpc/credentials/insecure",
+   "kind": "import",
+   "cls": "OK",
+   "root": "google.golang.org/grpc"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 2,
+   "seed": 2,
+   "ref": "google.golang.org/grpc/reflection",
+   "kind": "import",
+   "cls": "OK",
+   "root": "google.golang.org/grpc"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"log\"\n\t\"net\"\n\t\"strings\"\n\n\t\"google.golang.org/grpc\"\n\t\"google.golang.org/grpc/credentials/insecure\"\n\t\"google.golang.org/grpc/reflection\"\n\t\"github.com/pkg/go-openpgoproto/openpgp\" // Example dependency\n)\n\n// Define the gRPC service\ntype MyService struct {\n\t// Implement your service logic here\n}\n\nfunc (s *MyService) SayHello(ctx context.Context, in *MyServiceRequest) (*MyServiceResponse, error) {\n\tfmt.Printf(\"Received Hello request: %s\\n\", in.Name)\n\treturn &MyServiceResponse{Message: \"Hello, \" + in.Name + \"!\"}, nil\n}\n\n// Middleware function example\nfunc LoggingMiddleware(next grpc.UnaryServerOption) grpc.UnaryServerOption {\n\treturn func(srv *grpc.Server) {\n\t\tsrv.UnaryServeHook = func(ctx context.Context, req interface{}, handler grpc.UnaryRequestHandler) (resp interface{}, err error) {\n\t\t\tfmt.Printf(\"Incoming request: %s\\n\", req)\n\t\t\tresp, err = handler(ctx, req)\n\t\t\tfmt.Printf(\"Outgoing response: %v\\n\", resp)\n\t\t\treturn resp, err\n\t\t}\n\t}\n}\n\n// Middleware function example with tracing\nfunc TracingMiddleware(next grpc.UnaryServerOption) grpc.UnaryServerOption {\n\treturn func(srv *grpc.Server) {\n\t\treflection.Register(srv)\n\t\tfmt.Println(\"Tracing middleware enabled\")\n\t}\n}\n\nfunc main() {\n\t// gRPC server options\n\tserver := grpc.NewServer()\n\t// Enable reflection for debugging\n\treflection.RegisterServiceImplementations(server)\n\n\t// Register the service\n\tmyService := new(MyService)\n\tmyService.Register(server)\n\n\t// Apply middleware\n\tserver = LoggingMiddleware(TracingMiddleware(server))\n\n\t// Define the listening address\n\tlis, err := net.Listen(\"tcp\", \":8081\")\n\tif err != nil {\n\t\tlog.Fatalf(\"failed to listen: %v\", err)\n\t}\n\n\tfmt.Println(\"Server listening on :8081\")\n\n\t// Start the server\n\tif err := server.Serve(lis); err != nil {\n\t\tlog.Fatalf(\"failed to serve: %v\", err)\n\t}\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 14.6,
+ "output": "go: finding module for package google.golang.org/grpc/reflection\ngo: finding module for package google.golang.org/grpc/credentials/insecure\ngo: finding module for package github.com/pkg/go-openpgoproto/openpgp\ngo: finding module for package google.golang.org/grpc\ngo: found google.golang.org/grpc in google.golang.org/grpc v1.86.0\ngo: found google.golang.org/grpc/credentials/insecure in google.golang.org/grpc v1.86.0\ngo: found google.golang.org/grpc/reflection in google.golang.org/grpc v1.86.0\ngo: finding module for package github.com/pkg/go-openpgoproto/openpgp\ngo: b3x imports\n\tgithub.com/pkg/go-openpgoproto/openpgp: cannot find module providing package github.com/pkg/go-openpgoproto/openpgp: module github.com/pkg/go-openpgoproto/openpgp: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\b7ba228a6b7609720d0bbede7cd2f5ace3c135cd3c835226e8df8694c0e2062c: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

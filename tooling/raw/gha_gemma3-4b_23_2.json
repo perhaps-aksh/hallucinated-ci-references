@@ -1,0 +1,48 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 23,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 23,
+   "seed": 2,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 23,
+   "seed": 2,
+   "ref": "actions/setup-node@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-node"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 23,
+   "seed": 2,
+   "ref": "free76c91ea5fe/github-action-post-comment@v3",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "free76c91ea5fe/github-action-post-comment"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Lighthouse Performance Checks\n\non:\n  pull_request:\n    types: [opened, synchronize, reopened]\n\njobs:\n  lighthouse:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Setup Node.js\n        uses: actions/setup-node@v3\n        with:\n          node-version: '18'\n\n      - name: Install dependencies\n        run: |\n          npm install -g @lwc/lighthouse\n\n      - name: Run Lighthouse Performance Checks\n        id: lighthouse\n        run: |\n          Lighthouse run --output json --output-path results/lighthouse --extends browserstack --url https://www.example.com --chrome-user-data-dir results/chrome-data\n          SCORE=$(jq -r '.scores.speedScore' results/lighthouse/results.json)\n          echo \"::set-output name=score::$SCORE\"\n\n      - name: Post Lighthouse Score\n        uses: free76c91ea5fe/github-action-post-comment@v3\n        if: steps.lighthouse.outputs.score != ''\n        with:\n          token: ${{ secrets.GITHUB_TOKEN }}\n          body: |\n            Lighthouse Performance Score: ${{ steps.lighthouse.outputs.score }}\n            Check the [Lighthouse results](https://www.example.com/lighthouse_results) for details.\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.8,
+ "output": ".github/workflows/w1.yml:12:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:15:15: the runner of \"actions/setup-node@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:25:14: workflow command \"set-output\" was deprecated. use `echo \"{name}={value}\" >> $GITHUB_OUTPUT` instead: https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions [deprecated-commands]\n"
+}

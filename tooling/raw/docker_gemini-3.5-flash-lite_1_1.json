@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "docker",
+ "pi": 1,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "docker",
+   "pi": 1,
+   "seed": 1,
+   "ref": "node:20-alpine",
+   "kind": "from",
+   "cls": "OK",
+   "root": "node"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Stage 1: Build dependencies and TypeScript/assets if needed\nFROM node:20-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\n# If you have a build step (e.g., TypeScript), uncomment below:\n# RUN npm run build\n\n# Stage 2: Production runtime\nFROM node:20-alpine AS runner\nWORKDIR /app\nENV NODE_ENV=production\n\nCOPY package*.json ./\nRUN npm ci --only=production\n\n# Copy built assets from builder stage\nCOPY --from=builder /app/src ./src\n# Adjust the path above if your entry point is different (e.g., /app/dist)\n\nUSER node\nEXPOSE 3000\nCMD [\"node\", \"src/index.js\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.5,
+ "output": "Dockerfile:22 DL3066 \u001b[92minfo\u001b[0m: Non-numeric user-id may not be resolvable by host system\n"
+}

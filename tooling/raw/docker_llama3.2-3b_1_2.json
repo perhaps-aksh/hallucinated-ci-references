@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 1,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 1,
+   "seed": 2,
+   "ref": "nginx:alpine",
+   "kind": "from",
+   "cls": "OK",
+   "root": "nginx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 1,
+   "seed": 2,
+   "ref": "node:14",
+   "kind": "from",
+   "cls": "OK",
+   "root": "node"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Stage 1: Build and install dependencies\nFROM node:14 as build\n\nWORKDIR /app\nCOPY package*.json ./\nRUN npm install\n\nCOPY . .\nRUN npm run build\n\n# Stage 2: Create a production-ready image\nFROM nginx:alpine\n\nWORKDIR /usr/share/nginx/html\nCOPY --from=build /app/dist/* .\nRUN mkdir -p /usr/share/nginx/html\n\nEXPOSE 80\nCMD [\"nginx\", \"-g\", \"daemon off;\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.3,
+ "output": ""
+}

@@ -1,0 +1,58 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 9,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 9,
+   "seed": 1,
+   "ref": "actions/cache@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/cache"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 9,
+   "seed": 1,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 9,
+   "seed": 1,
+   "ref": "actions/setup-java@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-java"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 9,
+   "seed": 1,
+   "ref": "free44820f45a7/actions-gradle@master",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "free44820f45a7/actions-gradle"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Gradle Build with Dependency Cache\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v3\n\n      - name: Set up Java\n        uses: actions/setup-java@v3\n        with:\n          distribution: 'temurin'\n          java-version: '17'\n\n      - name: Gradle Build\n        uses: free44820f45a7/actions-gradle@master\n        with:\n          gradle-version: '8.6'\n          arguments: '-Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.daemon=true'\n\n      - name: Cache Gradle Dependencies\n        uses: actions/cache@v3\n        with:\n          path: ~/.gradle/wrapper\n          key: wrapper-cache\n          restore-key: wrapper-cache-\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.4,
+ "output": ".github/workflows/w1.yml:15:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:18:15: the runner of \"actions/setup-java@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:30:15: the runner of \"actions/cache@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

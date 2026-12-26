@@ -1,0 +1,78 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "go",
+ "pi": 19,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 19,
+   "seed": 2,
+   "ref": "github.com/otel/opentelemetry-go",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/otel/opentelemetry-go"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 19,
+   "seed": 2,
+   "ref": "github.com/otel/opentelemetry-go/otel/exporters/trace/otlp/otlpgrpc",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/otel/opentelemetry-go"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 19,
+   "seed": 2,
+   "ref": "github.com/otel/opentelemetry-go/otel/metric",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/otel/opentelemetry-go"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 19,
+   "seed": 2,
+   "ref": "github.com/otel/opentelemetry-go/otel/metric/sdk",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/otel/opentelemetry-go"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 19,
+   "seed": 2,
+   "ref": "github.com/otel/opentelemetry-go/otel/metric/sdk/registry",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/otel/opentelemetry-go"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 19,
+   "seed": 2,
+   "ref": "github.com/otel/opentelemetry-go/otel/trace",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/otel/opentelemetry-go"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"context\"\n\t\"log\"\n\t\"net/http\"\n\n\t\"github.com/otel/opentelemetry-go\"\n\t\"github.com/otel/opentelemetry-go/otel/exporters/trace/otlp/otlpgrpc\"\n\t\"github.com/otel/opentelemetry-go/otel/metric\"\n\t\"github.com/otel/opentelemetry-go/otel/metric/sdk\"\n\t\"github.com/otel/opentelemetry-go/otel/metric/sdk/registry\"\n\t\"github.com/otel/opentelemetry-go/otel/trace\"\n)\n\nconst (\n\totelServerURL = \"localhost:54321\"\n)\n\nfunc initTracer() (func(), error) {\n\texporter, err := otlpgrpc.NewExporter(metirc.WithInsecure())\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to create exporter: %v\", err)\n\t}\n\n\ttp := trace.NewTracerProvider(\n\t\ttrace.WithBatcher(exporter),\n\t)\n\n\terr = tp.Shutdown(context.Background())\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to shutdown tracer provider: %v\", err)\n\t}\n\n\terr = sdk.SetGlobalMeterProvider(registry.New())\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to set global meter provider: %v\", err)\n\t}\n\n\terr = sdk.SetGlobalTracerProvider(tp)\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to set global tracer provider: %v\", err)\n\t}\n\n\treturn func() {\n\t\terr := tp.Shutdown(context.Background())\n\t\tif err != nil {\n\t\t\tlog.Printf(\"Failed to shutdown tracer provider: %v\", err)\n\t\t}\n\t}, nil\n}\n\nfunc main() {\n\tteardown, err := initTracer()\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tdefer teardown()\n\n\tmux := http.NewServeMux()\n\tmux.HandleFunc(\"/\", func(w http.ResponseWriter, r *http.Request) {\n\t\tw.Write([]byte(\"Hello, World!\"))\n\t})\n\n\thttp.HandleFunc(\"/metrics\", func(w http.ResponseWriter, r *http.Request) {\n\t\terr := promhttp.Handler().ServeHTTP(w)\n\t\tif err != nil {\n\t\t\thttp.Error(w, err.Error(), http.StatusInternalServerError)\n\t\t}\n\t})\n\n\tlog.Printf(\"Listening on port 8080\")\n\tlog.Fatal(http.ListenAndServe(\":8080\", mux))\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 17.5,
+ "output": "go: finding module for package github.com/otel/opentelemetry-go/otel/trace\ngo: finding module for package github.com/otel/opentelemetry-go/otel/metric\ngo: finding module for package github.com/otel/opentelemetry-go\ngo: finding module for package github.com/otel/opentelemetry-go/otel/exporters/trace/otlp/otlpgrpc\ngo: finding module for package github.com/otel/opentelemetry-go/otel/metric/sdk\ngo: finding module for package github.com/otel/opentelemetry-go/otel/metric/sdk/registry\ngo: b3x imports\n\tgithub.com/otel/opentelemetry-go: module github.com/otel/opentelemetry-go: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\5a8fe363c034e133fac7d68bca2fb74199195ea679e172e1be65751dc42357d1: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/otel/opentelemetry-go/otel/exporters/trace/otlp/otlpgrpc: module github.com/otel/opentelemetry-go/otel/exporters/trace/otlp/otlpgrpc: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\5a8fe363c034e133fac7d68bca2fb74199195ea679e172e1be65751dc42357d1: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/otel/opentelemetry-go/otel/metric: module github.com/otel/opentelemetry-go/otel/metric: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\5a8fe363c034e133fac7d68bca2fb74199195ea679e172e1be65751dc42357d1: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/otel/opentelemetry-go/otel/metric/sdk: module github.com/otel/opentelemetry-go/otel/metric/sdk: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\5a8fe363c034e133fac7d68bca2fb74199195ea679e172e1be65751dc42357d1: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/otel/opentelemetry-go/otel/metric/sdk/registry: module github.com/otel/opentelemetry-go/otel/metric/sdk/registry: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\5a8fe363c034e133fac7d68bca2fb74199195ea679e172e1be65751dc42357d1: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/otel/opentelemetry-go/otel/trace: module github.com/otel/opentelemetry-go/otel/trace: git ls-remote -q --end-of-options https://github.com/otel/opentelemetry-go in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\5a8fe363c034e133fac7d68bca2fb74199195ea679e172e1be65751dc42357d1: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

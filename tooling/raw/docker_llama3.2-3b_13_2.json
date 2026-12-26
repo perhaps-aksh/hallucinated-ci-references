@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 13,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 13,
+   "seed": 2,
+   "ref": "minio/minio:latest",
+   "kind": "from",
+   "cls": "NAME_MISSING",
+   "root": "minio/minio"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "FROM minio/minio:latest\n\nENV MINIO_ACCESS_KEY=admin\nENV MINIO_SECRET_KEY=admin\nENV MINIO_DATA_DIR=/mnt/data\n\nVOLUME /mnt/data\nVOLUME /dev/shm\n\nRUN mkdir -p /mnt/data\nCOPY minio-config.conf /etc/minio/minio.conf\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.2,
+ "output": "Dockerfile:1 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\nDockerfile:4 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\n"
+}

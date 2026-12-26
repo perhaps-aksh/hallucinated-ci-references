@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 18,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 18,
+   "seed": 2,
+   "ref": "terraform-google-modules/cloudrun/google",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "terraform-google-modules/cloudrun/google"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "# Terraform configuration for Google Cloud Run service with custom domain\n\nprovider \"google\" {\n  project = \"your-google-project-id\"\n  region  = \"your-region\"\n}\n\nmodule \"cloudrun_service\" {\n  source = \"terraform-google-modules/cloudrun/google\"\n\n  service_name = \"my-custom-service\"\n\n  # Service configuration\n  image = \"gcr.io/your-project-id/my-image\"\n\n  # Container configuration\n  container {\n    image = \"gcr.io/your-project-id/my-image\"\n  }\n\n  # Custom domain configuration\n  domains = [\"my-custom-domain.com\"]\n}\n\nmodule \"cloudrun_domain_mapping\" {\n  source = \"terraform-google-modules/cloudrun/google\"\n\n  service_name = \"my-custom-service\"\n  domain      = \"my-custom-domain.com\"\n}\n\noutput \"service_url\" {\n  value = module.cloudrun_service.url\n}\n\noutput \"service_domain_mapping\" {\n  value = module.cloudrun_domain_mapping.domain_mapping\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 1.0,
+ "output": "4 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\nWarning: Missing version constraint for provider \"google\" in `required_providers` (terraform_required_providers)\n\n  on f1.tf line 3:\n   3: provider \"google\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\nWarning: module \"cloudrun_service\" should specify a version (terraform_module_version)\n\n  on f1.tf line 8:\n   8: module \"cloudrun_service\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_module_version.md\n\nWarning: module \"cloudrun_domain_mapping\" should specify a version (terraform_module_version)\n\n  on f1.tf line 25:\n  25: module \"cloudrun_domain_mapping\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_module_version.md\n\n"
+}

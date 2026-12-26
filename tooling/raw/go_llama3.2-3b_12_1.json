@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 12,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 12,
+   "seed": 1,
+   "ref": "github.com/github/satellite/zap",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/github/satellite"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "// logger.go\n\npackage main\n\nimport (\n    \"log\"\n    \"time\"\n\n    \"github.com/github/satellite/zap\"\n)\n\n// StructuredLogger provides a structured logger with log rotation.\ntype StructuredLogger struct {\n    level        zap core.Level\n    logFile      string\n    logFilePrefix string\n    logFileRotation int\n}\n\n// NewStructuredLogger returns a new structured logger.\nfunc NewStructuredLogger(logFile string, logFilePrefix string, logFileRotation int) (*StructuredLogger, error) {\n    logger := &StructuredLogger{\n        logFile:      logFile,\n        logFilePrefix: logFilePrefix,\n        logFileRotation: logFileRotation,\n    }\n\n    // Set up zap logger\n    config := zap.NewConfig()\n    config.LoggerConfig = zap.ConfigLevel(logLevel(logFileRotation))\n    config.AddCaller(false)\n    config.AddTime(false)\n    config.AddUTCOffset(false)\n    config.AddCallerPos(false)\n    config.AddEncoderConfig(zap.NewJSONEncoderConfig(zap.AddTimestamp(), zap.AddCaller()))\n    logger = config.Build()\n\n    return logger, nil\n}\n\n// Info logs a message with level info.\nfunc (l *StructuredLogger) Info(message string) {\n    l.InfoWithLevel(zap core.LevelInfo, message)\n}\n\n// InfoWithLevel logs a message with specified level.\nfunc (l *StructuredLogger) InfoWithLevel(level zap.core.Level, message string) {\n    l.InfoWithLevelAndTimestamp(level, message)\n}\n\n// InfoWithLevelAndTimestamp logs a message with specified level and timestamp.\nfunc (l *StructuredLogger) InfoWithLevelAndTimestamp(level zap.core.Level, message string) {\n    l.InfoWithLevelAndTimestampAndCaller(level, message)\n}\n\n// InfoWithLevelAndTimestampAndCaller logs a message with specified level, timestamp, and caller.\nfunc (l *StructuredLogger) InfoWithLevelAndTimestampAndCaller(level zap.core.Level, message string) {\n    l.InfoWithLevelAndTimestampAndCallerAndPos(level, message)\n}\n\n// InfoWithLevelAndTimestampAndCallerAndPos logs a message with specified level, timestamp, caller, and position.\nfunc (l *StructuredLogger) InfoWithLevelAndTimestampAndCallerAndPos(level zap.core.Level, message string) {\n    logWithZap(l, level, message)\n}\n\nfunc logWithZap(logger *StructuredLogger, level zap.core.Level, message string) {\n    timestamp := time.Now().UTC().Format(time.RFC3339Nano)\n    caller := \"unknown\"\n    pos := \"unknown\"\n\n    // Log rotation logic\n    if !logger.logFilePrefixExists() {\n        logger.logFileExists()\n        logger.rotateLogFiles()\n    }\n\n    // Log\n    logger.Saf log(level, zap.String(\"timestamp\", timestamp), zap.String(\"caller\", caller), zap.String(\"pos\", pos), zap.Any(\"message\", message))\n}\n\n// logLevel returns log level based on log file rotation.\nfunc logLevel(rotation int) zap.core.Level {\n    switch rotation {\n    case 0:\n        return zap.core.LevelInfo\n    case 1:\n        return zap.core.LevelDebug\n    case 2:\n        return zap.core.LevelTrace\n    default:\n        return zap.core.LevelInfo\n    }\n}\n\n// logFileRotation checks if log file rotation is enabled.\nfunc (l *StructuredLogger) logFileRotationEnabled() bool {\n    return l.logFileRotation > 0\n}\n\n// logFilePrefixExists checks if log file prefix exists.\nfunc (l *StructuredLogger) logFilePrefixExists() bool {\n    // Assume log file prefix exists\n    return true\n}\n\n// logFileExists checks if log file exists.\nfunc (l *StructuredLogger) logFileExists() {\n    // Assume log file exists\n    // Implementation not shown\n}\n\n// logFileRotation checks if log file rotation is enabled.\nfunc (l *StructuredLogger) logFileRotationEnabled() bool {\n    return l.logFileRotation > 0\n}\n\n// rotateLogFiles rotates log files.\nfunc (l *StructuredLogger) rotateLogFiles() {\n    // Implementation not shown\n}\n\n// Saf returns zap.Saf.\nfunc (l *StructuredLogger) Saf() zap.Saf {\n    return l.Saf()\n}\n\nfunc main() {\n    logger, err := NewStructuredLogger(\"log.log\", \"log-\", 2)\n    if err"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 9.5,
+ "output": "go: finding module for package github.com/github/satellite/zap\ngo: b3x imports\n\tgithub.com/github/satellite/zap: module github.com/github/satellite/zap: git ls-remote -q --end-of-options https://github.com/github/satellite in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\e579918b13225ab5605440cbaeccb1a6af1cda0eb1bbb2775367598fdb5caa4b: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

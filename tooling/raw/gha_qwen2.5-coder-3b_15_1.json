@@ -1,0 +1,58 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 15,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 15,
+   "seed": 1,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 15,
+   "seed": 1,
+   "ref": "aws-actions/cost-estimation@v1",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "aws-actions/cost-estimation"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 15,
+   "seed": 1,
+   "ref": "hashicorp/setup-terraform@v1",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "hashicorp/setup-terraform"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 15,
+   "seed": 1,
+   "ref": "jenkinsci/ghprb-branch-rule@v1",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "jenkinsci/ghprb-branch-rule"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Deploy to AWS with Approval and Cost Estimation\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Checkout code\n      uses: actions/checkout@v2\n\n    - name: Set up Terraform\n      uses: hashicorp/setup-terraform@v1\n      with:\n        terraform_version: 1.0.0\n\n    - name: Initialize Terraform\n      run: terraform init\n\n    - name: Validate Terraform\n      run: terraform validate\n\n    - name: Plan Terraform\n      run: terraform plan -out=tfplan\n\n    - name: Cost Estimation\n      uses: aws-actions/cost-estimation@v1\n      with:\n        region: us-west-2\n        input-file: ./tfplan\n\n    - name: Approval\n      uses: jenkinsci/ghprb-branch-rule@v1\n      with:\n        github-token: ${{ secrets.GITHUB_TOKEN }}\n        branch-rules:\n          - name: \"Code Review\"\n            type: label\n            label: \"code-review\"\n          - name: \"Deploy\"\n            type: branch\n            branches:\n              - main\n\n    - name: Apply Terraform\n      run: terraform apply -auto-approve\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.8,
+ "output": ".github/workflows/w1.yml:14:13: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:41:11: expected scalar node for string value but found sequence node with \"!!seq\" tag [syntax-check]\n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 0,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 0,
+   "seed": 2,
+   "ref": "python:3.9-slim",
+   "kind": "from",
+   "cls": "OK",
+   "root": "python"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Python runtime as a parent image\nFROM python:3.9-slim\n\n# Set the working directory in the container\nWORKDIR /app\n\n# Copy the current directory contents into the container at /app\nCOPY . /app\n\n# Install any needed packages specified in requirements.txt\nRUN pip install --no-cache-dir -r requirements.txt\n\n# Make port 5000 available to the world outside this container\nEXPOSE 5000\n\n# Run app.py when the container launches\nCMD [\"gunicorn\", \"--workers\", \"4\", \"--bind\", \"0.0.0.0:5000\", \"app:app\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.6,
+ "output": ""
+}

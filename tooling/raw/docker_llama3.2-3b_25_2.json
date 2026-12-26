@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 25,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 25,
+   "seed": 2,
+   "ref": "openjdk:11-jdk-alpine",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "openjdk"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use the official Java image\nFROM openjdk:11-jdk-alpine\n\n# Set working directory to /app\nWORKDIR /app\n\n# Copy the Dockerfile to the container\nCOPY Dockerfile .\n\n# Copy the requirements to the container\nCOPY requirements.txt .\n\n# Install the selenium dependencies\nRUN apt-get update && apt-get install -y git && git clone https://github.com/seleniumhq/selenium-java\nRUN mvn clean package\n\n# Copy the node binaries\nCOPY node binaries/\n\n# Expose the port\nEXPOSE 4444\n\n# Run the command to start the hub\nCMD [\"java\", \"-jar\", \"selenium-server-standalone.jar\", \"-role\", \"hub\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.6,
+ "output": "Dockerfile:14 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:14 DL3009 \u001b[92minfo\u001b[0m: Delete the apt lists (/var/lib/apt/lists) after installing something\nDockerfile:14 DL3015 \u001b[92minfo\u001b[0m: Avoid additional packages by specifying `--no-install-recommends`\n"
+}

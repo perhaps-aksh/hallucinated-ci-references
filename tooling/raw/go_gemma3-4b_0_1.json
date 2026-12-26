@@ -1,0 +1,38 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 0,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 0,
+   "seed": 1,
+   "ref": "github.com/gin-gonic/gin",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/gin-gonic/gin"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 0,
+   "seed": 1,
+   "ref": "github.com/joho/gin-jwt/v4",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/joho/gin-jwt"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"os\"\n\n\t\"github.com/gin-gonic/gin\"\n\t\"github.com/joho/gin-jwt/v4\"\n)\n\n// Config for JWT\nvar jwtAuth = jwtAuth.New(\n\tjwtAuth.WithPublicKey(\"your_public_key.pem\"), // Replace with your public key\n\tjwtAuth.WithJWTLocalVerifyFunc(func(token *jwt.JWT) bool {\n\t\t// Add your custom JWT verification logic here\n\t\t// For example, check the expiration time or issuer\n\t\treturn true\n\t}),\n)\n\n// User struct\ntype User struct {\n\tID    string `json:\"id\"`\n\tName  string `json:\"name\"`\n}\n\n// In-memory user database\nvar users = map[string]User{\n\t\"user1\": {ID: \"user1\", Name: \"Alice\"},\n\t\"user2\": {ID: \"user2\", Name: \"Bob\"},\n}\n\nfunc main() {\n\trouter := gin.Default()\n\n\t// Routes\n\trouter.POST(\"/users\", authenticate(jwtAuth), createUser)\n\trouter.GET(\"/users/:id\", authenticate(jwtAuth), getUser)\n\trouter.PUT(\"/users/:id\", authenticate(jwtAuth), updateUser)\n\trouter.DELETE(\"/users/:id\", authenticate(jwtAuth), deleteUser)\n\n\t// Start the server\n\tport := os.Getenv(\"PORT\")\n\tif port == \"\" {\n\t\tport = \"8080\"\n\t}\n\trouter.Run(\":\" + port)\n}\n\n// createUser handler\nfunc createUser(c *gin.Context) {\n\tvar newUser User\n\tif err := c.BindJSON(&newUser); err != nil {\n\t\tc.JSON(http.StatusBadRequest, gin.H{\"error\": err.Error()})\n\t\treturn\n\t}\n\n\tnewUser.ID = \"user\" + fmt.Sprintf(\"%d\", time.Now().UnixNano()) // Generate a unique ID (not ideal for production)\n\tusers[newUser.ID] = newUser\n\n\tc.JSON(http.StatusCreated, newUser)\n}\n\n// getUser handler\nfunc getUser(c *gin.Context) {\n\tid := c.Param(\"id\")\n\tif user, ok := users[id]; ok {\n\t\tc.JSON(http.StatusOK, user)\n\t} else {\n\t\tc.JSON(http.StatusNotFound, gin.H{\"error\": \"User not found\"})\n\t}\n}\n\n// updateUser handler\nfunc updateUser(c *gin.Context) {\n\tid := c.Param(\"id\")\n\tvar updatedUser User\n\tif err := c.BindJSON(&updatedUser); err != nil {\n\t\tc.JSON(http.StatusBadRequest, gin.H{\"error\": err.Error()})\n\t\treturn\n\t}\n\n\tif _, ok := users[id]; !ok {\n\t\tc.JSON(http.StatusNotFound, gin.H{\"error\": \"User not found\"})\n\t\treturn\n\t}\n\n\tupdatedUser.ID = id\n\tusers[id] = updatedUser\n\n\tc.JSON(http.StatusOK, updatedUser)\n}\n\n// deleteUser handler\nfunc deleteUser(c *gin.Context) {\n\tid := c.Param(\"id\")\n\tif _, ok := users[id]; !ok {\n\t\tc.JSON(http.StatusNotFound, gin.H{\"error\": \"User not found\"})\n\t\treturn\n\t}\n\n\tdelete(users, id)\n\n\tc.Status(http.StatusNoContent)\n}\n\n// authenticate middleware\nfunc authenticate(jwtAuth *jwtAuth) gin.HandlerFunc {\n\treturn func(c *gin.Context) {\n\t\ttoken, err := c.Request.Header.Get(\"Authorization\")\n\t\tif err != nil {\n\t\t\tc.JSON(http.StatusUnauthorized, gin.H{\"error\": \"Authorization header missing\"})\n\t\t\treturn\n\t\t}\n\n\t\t// Check if the token is valid\n\t\t"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.9,
+ "output": "go: finding module for package github.com/joho/gin-jwt/v4\ngo: finding module for package github.com/gin-gonic/gin\ngo: found github.com/gin-gonic/gin in github.com/gin-gonic/gin v1.12.0\ngo: finding module for package github.com/joho/gin-jwt/v4\ngo: b3x imports\n\tgithub.com/joho/gin-jwt/v4: module github.com/joho/gin-jwt/v4: git ls-remote -q --end-of-options https://github.com/joho/gin-jwt in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\7722a0cb15f40cf9206dd506566db6b570f89d89bca6cbe90a0135f51453585a: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

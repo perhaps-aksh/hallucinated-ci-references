@@ -1,0 +1,38 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 1,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 1,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 1,
+   "seed": 2,
+   "ref": "actions/setup-python@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-python"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Python Package Build and Test\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n\n    strategy:\n      matrix:\n        python-version: ['3.7', '3.8', '3.9']\n\n    steps:\n    - name: Checkout code\n      uses: actions/checkout@v2\n\n    - name: Set up Python ${{ matrix.python-version }}\n      uses: actions/setup-python@v2\n      with:\n        python-version: ${{ matrix.python-version }}\n\n    - name: Install dependencies\n      run: |\n        python -m pip install --upgrade pip\n        pip install -r requirements.txt\n\n    - name: Build and test package\n      run: |\n        python setup.py sdist bdist_wheel\n        pip install .\n        pytest\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.5,
+ "output": ".github/workflows/w1.yml:18:13: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:21:13: the runner of \"actions/setup-python@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

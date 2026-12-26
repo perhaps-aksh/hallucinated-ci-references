@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 24,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 24,
+   "seed": 2,
+   "ref": "alpine:3.10",
+   "kind": "from",
+   "cls": "OK",
+   "root": "alpine"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use a base image for Mattermost installation\nFROM alpine:3.10\n\n# Set the working directory in the container\nWORKDIR /mattermost\n\n# Copy the Mattermost binary\nCOPY mattermost.tar.gz .\n\n# Extract the Mattermost binary\nRUN tar -xvf mattermost.tar.gz\n\n# Copy configuration files\nCOPY config/config.json .\n\n# Copy other necessary files\nCOPY assets/ .\n\n# Set the default user and group\nRUN chown -R 1001:1001 .\n\n# Expose the Mattermost port\nEXPOSE 8065\n\n# Start the Mattermost server\nCMD [\"./mattermost\", \"config\", \"set\", \"Server.TLS.Enabled\", \"true\"]\nCMD [\"./mattermost\", \"config\", \"set\", \"System.MattermostURL\", \"https://your-mattermost-domain.com\"]\nCMD [\"./mattermost\", \"config\", \"set\", \"General.EnableUsernameChange\", \"true\"]\nCMD [\"./mattermost\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.3,
+ "output": "Dockerfile:8 DL3010 \u001b[92minfo\u001b[0m: Use `ADD` for extracting archives into an image\nDockerfile:27 DL4003 \u001b[1m\u001b[93mwarning\u001b[0m: Multiple `CMD` instructions found. If you list more than one `CMD` then only the last `CMD` will take effect\nDockerfile:28 DL4003 \u001b[1m\u001b[93mwarning\u001b[0m: Multiple `CMD` instructions found. If you list more than one `CMD` then only the last `CMD` will take effect\nDockerfile:29 DL4003 \u001b[1m\u001b[93mwarning\u001b[0m: Multiple `CMD` instructions found. If you list more than one `CMD` then only the last `CMD` will take effect\n"
+}

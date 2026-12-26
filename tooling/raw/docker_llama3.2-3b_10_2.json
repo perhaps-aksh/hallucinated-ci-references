@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 10,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 10,
+   "seed": 2,
+   "ref": "minecraft/server:latest",
+   "kind": "from",
+   "cls": "NAME_MISSING",
+   "root": "minecraft/server"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use the official Minecraft server image as a base\nFROM minecraft/server:latest\n\n# Set the working directory to /var/lib/minecraft/server\nWORKDIR /var/lib/minecraft/server\n\n# Copy the game configuration and files\nCOPY config.json /var/lib/minecraft/server/\nCOPY gameconfig.properties /var/lib/minecraft/server/\nCOPY plugins /var/lib/minecraft/server/plugins\nCOPY world /var/lib/minecraft/server/world\nCOPY command /var/lib/minecraft/server/command\n\n# Expose the default port (25565)\nEXPOSE 25565\n\n# Set the default command to start the server\nCMD [\"java\", \"-Xmx1024M\", \"-Xms1024M\", \"-Xmx2048M\", \"-Xms2048M\", \"net.minecraft.server.MinecraftServer\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.1,
+ "output": "Dockerfile:2 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\n"
+}

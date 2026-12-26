@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 13,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 13,
+   "seed": 1,
+   "ref": "github.com/cloudflare/quic-go",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/cloudflare/quic-go"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"flag\"\n\t\"fmt\"\n\t\"io\"\n\t\"log\"\n\t\"net\"\n\t\"os\"\n\t\"strings\"\n\n\t\"github.com/cloudflare/quic-go\"\n)\n\nvar (\n\tserverFlag    = flag.Bool(\"server\", false, \"Run as a QUIC server\")\n\tclientFlag    = flag.Bool(\"client\", false, \"Run as a QUIC client\")\n\tportFlag      = flag.String(\"port\", \"8080\", \"Port to listen on\")\n\tfileFlag      = flag.String(\"file\", \"\", \"File to transfer\")\n\tserverFileFlag = flag.String(\"serverfile\", \"\", \"File to serve (server mode only)\")\n)\n\nfunc main() {\n\tflag.Parse()\n\n\tif (*serverFlag && *clientFlag) {\n\t\tfmt.Println(\"Error: Cannot be both server and client.\")\n\t\tos.Exit(1)\n\t}\n\n\tif *serverFlag {\n\t\tif *serverFileFlag == \"\" {\n\t\t\tfmt.Println(\"Error: Server mode requires -serverfile flag.\")\n\t\t\tos.Exit(1)\n\t\t}\n\t\tif *fileFlag != \"\" {\n\t\t\tfmt.Println(\"Error: Client mode requires -file flag.\")\n\t\t\tos.Exit(1)\n\t\t}\n\n\t\terr := startServer(*portFlag, *serverFileFlag)\n\t\tif err != nil {\n\t\t\tlog.Fatalf(\"Error starting server: %v\", err)\n\t\t}\n\t} else if *clientFlag {\n\t\tif *fileFlag == \"\" {\n\t\t\tfmt.Println(\"Error: Client mode requires -file flag.\")\n\t\t\tos.Exit(1)\n\t\t}\n\t\terr := startClient(*portFlag, *fileFlag)\n\t\tif err != nil {\n\t\t\tlog.Fatalf(\"Error starting client: %v\", err)\n\t\t}\n\t} else {\n\t\tfmt.Println(\"Usage: quic-transfer -server/-client\")\n\t\tos.Exit(1)\n\t}\n}\n\nfunc startServer(port string, serverFile string) error {\n\tconn, err := quicConnect(port)\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer conn.Close()\n\n\tif _, err := os.Stat(serverFile); os.IsNotExist(err) {\n\t\tfmt.Printf(\"File %s does not exist\\n\", serverFile)\n\t\treturn err\n\t}\n\n\tfile, err := os.Open(serverFile)\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer file.Close()\n\n\tbuffer := make([]byte, 4096)\n\tfor {\n\t\tn, err := file.Read(buffer)\n\t\tif err != nil && err != io.EOF {\n\t\t\treturn err\n\t\t}\n\t\tif n > 0 {\n\t\t\tif err := conn.Write(buffer[:n]); err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc startClient(port string, file string) error {\n\tconn, err := quicConnect(port)\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer conn.Close()\n\n\tfileHandle, err := os.Open(file)\n\tif err != nil {\n\t\treturn err\n\t}\n\tdefer fileHandle.Close()\n\n\tbuffer := make([]byte, 4096)\n\tfor {\n\t\tn, err := conn.Read(buffer)\n\t\tif err != nil && err != io.EOF {\n\t\t\treturn err\n\t\t}\n\t\tif n > 0 {\n\t\t\tif err := fileHandle.Write(buffer[:n]); err != nil {\n\t\t\t\treturn err\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc quicConnect(port string) (*quic.Connection, error) {\n\taddr := fmt.Sprintf(\":%s\", port)\n\tconn, err := quic.NewConnection(quic.ServerConfig{\n\t\tIdle"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 53.9,
+ "output": "go: finding module for package github.com/cloudflare/quic-go\ngo: downloading github.com/cloudflare/quic-go v0.66.0-cf.4\ngo: found github.com/cloudflare/quic-go in github.com/cloudflare/quic-go v0.66.0-cf.4\ngo: b3x imports\n\tgithub.com/cloudflare/quic-go: github.com/cloudflare/quic-go@v0.66.0-cf.4: parsing go.mod:\n\tmodule declares its path as: github.com/quic-go/quic-go\n\t        but was required as: github.com/cloudflare/quic-go\n"
+}

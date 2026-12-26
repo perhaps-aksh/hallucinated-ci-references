@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 13,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 13,
+   "seed": 2,
+   "ref": "minio/minio:RELEASE.20230306T1454Z",
+   "kind": "from",
+   "cls": "NAME_MISSING",
+   "root": "minio/minio"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "FROM minio/minio:RELEASE.20230306T1454Z\n\nARG MINIO_ACCESS_KEY\nARG MINIO_SECRET_KEY\nARG MINIO_ROOT_USER\nARG MINIO_ROOT_PASSWORD\n\nENV MINIO_ACCESS_KEY=$MINIO_ACCESS_KEY\nENV MINIO_SECRET_KEY=$MINIO_SECRET_KEY\nENV MINIO_ROOT_USER=$MINIO_ROOT_USER\nENV MINIO_ROOT_PASSWORD=$MINIO_ROOT_PASSWORD\n\nWORKDIR /data\n\nRUN mkdir -p /data/config && \\\n    echo \"accessKey=$MINIO_ACCESS_KEY\" > /data/config/accessKeys.json && \\\n    echo \"secretKey=$MINIO_SECRET_KEY\" >> /data/config/accessKeys.json && \\\n    chown minio:root /data/config/accessKeys.json && \\\n    chmod 600 /data/config/accessKeys.json\n\nEXPOSE 9000\n\nCMD [\"server\", \"/data\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.7,
+ "output": "Dockerfile:4 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\nDockerfile:6 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\nDockerfile:9 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\nDockerfile:11 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 15,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 15,
+   "seed": 1,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Terraform Deploy\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Install dependencies\n        run: |\n          echo \"Setting up AWS CLI...\"\n          curl -fs https://aws.amazon.com/cli/latest/install | sh -  # Install AWS CLI\n          echo \"Configuring AWS CLI...\"\n          aws configure set aws_access_key_id <YOUR_ACCESS_KEY_ID>  # Set AWS Access Key ID\n          aws configure set aws_secret_access_key <YOUR_SECRET_ACCESS_KEY>  # Set AWS Secret Access Key\n          aws configure set default_region <YOUR_DEFAULT_REGION>  # Set Default AWS Region\n\n      - name: Terraform init\n        run: |\n          echo \"Initializing Terraform...\"\n          terraform init -reconfigure\n\n      - name: Terraform apply\n        env:\n          AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID\n          AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY\n          AWS_REGION: $AWS_REGION\n        run: |\n          echo \"Applying Terraform plan...\"\n          terraform apply -auto-approve\n\n      - name: Cost estimation\n        env:\n          AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID\n          AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY\n          AWS_REGION: $AWS_REGION\n        run: |\n          echo \"Estimating costs...\"\n          aws costexplorer estimate --region $AWS_REGION --output text --query 'EstimatedCostsTotal' --format '{{EstimatedCostsTotal}}'\n\n      - name: Approval\n        id: approve\n        run: |\n          echo \"Please review the changes and type 'Approve' to deploy\"\n          read -p \"Type 'Approve' to deploy: \" approval\n          if [ \"$approval\" = \"Approve\" ]; then\n            echo \"Deploying...\"\n            terraform apply -auto-approve\n          else\n            echo \"Deployment cancelled\"\n          fi\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 2.0,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

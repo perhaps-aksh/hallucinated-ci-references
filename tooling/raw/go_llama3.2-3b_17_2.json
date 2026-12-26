@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 17,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 17,
+   "seed": 2,
+   "ref": "github.com/nats-io/nats-go",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/nats-io/nats-go"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 17,
+   "seed": 2,
+   "ref": "github.com/nats-io/nats-streaming",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/nats-io/nats-streaming"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"net\"\n\n    \"github.com/nats-io/nats-go\"\n    \"github.com/nats-io/nats-streaming\"\n)\n\nfunc main() {\n    // Create a new connection to the NATS JetStream server\n    natsUrl := \"nats://localhost:4222\"\n    conn, err := nats.Connect(natsUrl)\n    if err != nil {\n        log.Fatal(err)\n    }\n    defer conn.Close()\n\n    // Set the subject and topic\n    subject := \"test.subject\"\n    topic := \"test.topic\"\n\n    // Create a new stream\n    stream, err := nats.StreamsConnect(conn, nats.NewSubject(subject))\n    if err != nil {\n        log.Fatal(err)\n    }\n    defer stream.Close()\n\n    // Subscribe to the topic\n    err = stream.Subscribe(topic, func(msg *nats.StreamingMessage) {\n        fmt.Printf(\"Received message: %s\\n\", msg.Body)\n    })\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    // Flush the stream to ensure messages are sent\n    err = stream.Flush()\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    // Run forever\n    for {\n        // Wait for a message\n        msg, err := stream Receive(context.Background())\n        if err != nil {\n            log.Fatal(err)\n        }\n\n        // Process the message\n        fmt.Printf(\"Received message: %s\\n\", msg.Body)\n    }\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 20.1,
+ "output": "go: finding module for package github.com/nats-io/nats-streaming\ngo: finding module for package github.com/nats-io/nats-go\ngo: b3x imports\n\tgithub.com/nats-io/nats-go: cannot find module providing package github.com/nats-io/nats-go: module github.com/nats-io/nats-go: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\051701779796601bcf170f1b16a282c28c396b817b30dd6a69d325a9548ea7c6: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/nats-io/nats-streaming: cannot find module providing package github.com/nats-io/nats-streaming: module github.com/nats-io/nats-streaming: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\9744c4c9f6f45da60e26611fe7e3c6a85c002b7a18ac0031583075a3bf2589ff: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

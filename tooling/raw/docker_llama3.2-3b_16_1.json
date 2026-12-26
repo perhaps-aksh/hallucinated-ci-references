@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 16,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 16,
+   "seed": 1,
+   "ref": "ruby:3.3-asghan",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "ruby"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Ruby base image\nFROM ruby:3.3-asghan\n\n# Set the working directory to /app\nWORKDIR /app\n\n# Copy the current directory contents into the container at /app\nCOPY . /app\n\n# Install the gems specified in the Gemfile\nRUN bundle install\n\n# Expose the port used by the app\nEXPOSE 3000\n\n# Run the command to start the development server\nCMD [\"rails\", \"server\", \"-p\", \"3000\", \"-b\", \"0.0.0.0\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.2,
+ "output": ""
+}

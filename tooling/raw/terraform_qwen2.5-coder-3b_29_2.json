@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 29,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 29,
+   "seed": 2,
+   "ref": "terraform-aws-modules/organization/aws",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "terraform-aws-modules/organization/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"aws\" {\n  region     = \"us-west-2\"\n  version    = \"~> 3.0\"\n}\n\nmodule \"organization\" {\n  source      = \"terraform-aws-modules/organization/aws\"\n  version     = \"3.0.0\"\n\n  organization_name = \"ExampleOrg\"\n  admin_email      = \"admin@example.com\"\n\n  # Optional: Create organizational units and control policies\n  organizational_units = {\n    \"Engineering\" = {}\n    \"Marketing\"    = {}\n  }\n\n  control_policies = {\n    \"AccessControlPolicy\" = {\n      policy_document = jsonencode({\n        Version = \"2012-10-17\"\n        Statement = [\n          {\n            Effect    = \"Deny\"\n            Action   = \"ec2:StopInstances\"\n            Resource = \"arn:aws:ec2:*:*:instance/*\"\n            Condition = {\n              NotIpAddress = {\n                \"aws:SourceIp\" = [\"192.168.1.0/24\"]\n              }\n            }\n          }\n        ]\n      })\n    }\n    \"LoggingPolicy\" = {\n      policy_document = jsonencode({\n        Version = \"2012-10-17\"\n        Statement = [\n          {\n            Effect    = \"Allow\"\n            Action   = \"logs:CreateLogGroup\"\n            Resource = \"arn:aws:logs:*:*:*\"\n          }\n        ]\n      })\n    }\n  }\n}\n\noutput \"organization_id\" {\n  value = module.organization.organization_id\n}\n\noutput \"admin_email\" {\n  value = module.organization.admin_email\n}\n\noutput \"control_policy_arns\" {\n  value = module.organization.control_policy_arns\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 2.4,
+ "output": "Initializing modules...\n\nWarning: Version constraints inside provider configuration blocks are deprecated\n\n  on f1.tf line 3, in provider \"aws\":\n   3:   version    = \"~> 3.0\"\n\nTerraform 0.13 and earlier allowed provider version constraints inside the\nprovider configuration block, but that is now deprecated and will be removed\nin a future version of Terraform. To silence this warning, move the provider\nversion constraint into the required_providers block.\n\nError: Module not found\n\n  on f1.tf line 6:\n   6: module \"organization\" {\n\nModule \"organization\" (from f1.tf:6) cannot be found in the module registry\nat registry.terraform.io.\n"
+}

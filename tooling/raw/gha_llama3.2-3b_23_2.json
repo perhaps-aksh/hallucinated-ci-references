@@ -1,0 +1,58 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 23,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 23,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 23,
+   "seed": 2,
+   "ref": "actions/github-script@v5",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/github-script"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 23,
+   "seed": 2,
+   "ref": "actions/upload-artifact@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/upload-artifact"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 23,
+   "seed": 2,
+   "ref": "free2507e01e20/lighthouse-cli@v1.0.0",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "free2507e01e20/lighthouse-cli"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Lighthouse Performance\n\non:\n  pull_request:\n    types: [opened, synchronize]\n\njobs:\n  lighthouse:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Install Lighthouse\n        uses: free2507e01e20/lighthouse-cli@v1.0.0\n\n      - name: Run Lighthouse Performance\n        run: |\n          npx lighthouse --config lighthouse.json --output json --save /dev/null --default-color #ff69b4\n          npm run lighthouse:format --json --output lighthouse.json\n          npm run lighthouse:report --json --output lighthouse.json\n\n      - name: Post Lighthouse Scores\n        uses: actions/upload-artifact@v2\n        with:\n          name: lighthouse-report\n\n      - name: Upload Lighthouse Report\n        uses: actions/upload-artifact@v2\n        with:\n          name: lighthouse-report\n          path: lighthouse.json\n\n      - name: Post Scores on PR\n        uses: actions/github-script@v5\n        with:\n          github_token: ${{ secrets.GITHUB_TOKEN }}\n          script: |\n            const octokit = require('@octokit/octokit');\n            const octo = new octokit.Octokit({\n              auth: 'token ${GITHUB_TOKEN}',\n            });\n\n            const token = process.env.GITHUB_TOKEN;\n            const repo = process.env.GITHUB_REPOSITORY;\n            const repoUrl = `${repo}.github.io`;\n            const tokenUrl = `https://api.github.com/repos/${repo}/actions/repository-dispatch`;\n\n            octo.post(tokenUrl, {\n              headers: {\n                'Content-Type': 'application/json',\n                Authorization: `Bearer ${token}`,\n              },\n              data: {\n                repository_dispatch: {\n                  event_type: 'lighthouse-report',\n                  client_payload: {\n                    scores: {\n                      overall: 'lighthouse.json', // replace with actual path\n                    },\n                    url: '${GITHUB_REPOSITORY}',\n                    # replace with PR number\n                    commit_hash: process.env.GITHUB_EVENT,\n                  },\n                },\n              },\n            });\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.9,
+ "output": ".github/workflows/w1.yml:12:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:24:15: the runner of \"actions/upload-artifact@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:29:15: the runner of \"actions/upload-artifact@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:35:15: the runner of \"actions/github-script@v5\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

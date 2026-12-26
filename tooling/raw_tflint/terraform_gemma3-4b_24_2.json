@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 24,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 24,
+   "seed": 2,
+   "ref": "free9c6a3c3da5/snowflake",
+   "kind": "provider",
+   "cls": "OWNER_MISSING",
+   "root": "free9c6a3c3da5/snowflake"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    snowflake = {\n      source  = \"free9c6a3c3da5/snowflake\"\n      version = \"~> 0.35.0\"\n    }\n  }\n}\n\n# Configure Snowflake provider\nprovider \"snowflake\" {\n  account_name = var.account_name\n  user         = var.user\n  password     = var.password\n  role         = var.role\n}\n\n# Define variables\nvariable \"account_name\" {\n  type = string\n  description = \"Snowflake Account Name\"\n}\n\nvariable \"user\" {\n  type = string\n  description = \"Snowflake User\"\n}\n\nvariable \"password\" {\n  type = string\n  description = \"Snowflake Password\"\n  sensitive = true\n}\n\nvariable \"role\" {\n  type = string\n  description = \"Snowflake Role\"\n}\n\nvariable \"warehouse_name\" {\n  type = string\n  description = \"Name of the Snowflake Warehouse\"\n  default = \"my_warehouse\"\n}\n\nvariable \"warehouse_size\" {\n  type = string\n  description = \"Size of the Snowflake Warehouse (X-Small, Small, Medium, Large, X-Large, etc.)\"\n  default = \"MEDIUM\"\n}\n\nvariable \"warehouse_description\" {\n  type = string\n  description = \"Description of the Snowflake Warehouse\"\n  default = \"My test warehouse\"\n}\n\nvariable \"role_name\" {\n  type = string\n  description = \"Name of the Snowflake Role\"\n  default = \"my_role\"\n}\n\nvariable \"role_comment\" {\n  type = string\n  description = \"Comment for the Snowflake Role\"\n  default = \"My test role\"\n}\n\n\n# Create a Snowflake Warehouse\nresource \"snowflake_warehouse\" \"example\" {\n  name             = var.warehouse_name\n  size             = var.warehouse_size\n  comment          = var.warehouse_description\n  max_memory_kb    = 1024 * 1024 * 20 # 20MB\n  min_memory_kb    = 1024 * 1024\n  auto_suspend_minutes = 60\n}\n\n# Create a Snowflake Role\nresource \"snowflake_role\" \"example\" {\n  name     = var.role_name\n  comment  = var.role_comment\n}\n\n# Grant the role to the warehouse\nresource \"snowflake_grant_access\" \"example\" {\n  access_granted_to = snowflake_warehouse.example\n  granted_role      = snowflake_role.example\n  grant_option       = \"ALL\"\n  schema             = \"PUBLIC\"\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 1.9,
+ "output": "1 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n   1: terraform {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\n"
+}

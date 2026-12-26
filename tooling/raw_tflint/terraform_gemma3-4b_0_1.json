@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 0,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 0,
+   "seed": 1,
+   "ref": "hashicorp/aws",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.0\"\n    }\n  }\n}\n\n# Configure the AWS Provider\nprovider \"aws\" {\n  region = \"us-east-1\"  # Replace with your desired region\n}\n\n# Create a VPC\nresource \"aws_vpc\" \"main\" {\n  cidr_block = \"10.0.0.0/16\"\n  tags = {\n    Name = \"main-vpc\"\n  }\n}\n\n# Create Public Subnet\nresource \"aws_subnet\" \"public_subnet_1\" {\n  vpc_id            = aws_vpc.main.id\n  cidr_block        = \"10.0.1.0/24\"\n  availability_zone = \"us-east-1a\"\n  map_public_ip_on_launch = true\n  tags = {\n    Name = \"public-subnet-1\"\n  }\n}\n\nresource \"aws_subnet\" \"public_subnet_2\" {\n  vpc_id            = aws_vpc.main.id\n  cidr_block        = \"10.0.2.0/24\"\n  availability_zone = \"us-east-1b\"\n  map_public_ip_on_launch = true\n  tags = {\n    Name = \"public-subnet-2\"\n  }\n}\n\n# Create Private Subnet\nresource \"aws_subnet\" \"private_subnet_1\" {\n  vpc_id            = aws_vpc.main.id\n  cidr_block        = \"10.0.3.0/24\"\n  availability_zone = \"us-east-1c\"\n  tags = {\n    Name = \"private-subnet-1\"\n  }\n}\n\nresource \"aws_subnet\" \"private_subnet_2\" {\n  vpc_id            = aws_vpc.main.id\n  cidr_block        = \"10.0.4.0/24\"\n  availability_zone = \"us-east-1d\"\n  tags = {\n    Name = \"private-subnet-2\"\n  }\n}\n\n# Output VPC ID\noutput \"vpc_id\" {\n  value = aws_vpc.main.id\n}\n\n# Output Public Subnet IDs\noutput \"public_subnet_ids\" {\n  value = [\n    aws_subnet.public_subnet_1.id,\n    aws_subnet.public_subnet_2.id\n  ]\n}\n\n# Output Private Subnet IDs\noutput \"private_subnet_ids\" {\n  value = [\n    aws_subnet.private_subnet_1.id,\n    aws_subnet.private_subnet_2.id\n  ]\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 1.8,
+ "output": "1 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n   1: terraform {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\n"
+}

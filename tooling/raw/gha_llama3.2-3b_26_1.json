@@ -1,0 +1,48 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 26,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 26,
+   "seed": 1,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 26,
+   "seed": 1,
+   "ref": "flyio/actions-fly-deploy@v1",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "flyio/actions-fly-deploy"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 26,
+   "seed": 1,
+   "ref": "flyio/actions-fly-login@v1",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "flyio/actions-fly-login"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Fly.io deployment\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Login to Fly.io\n        uses: flyio/actions-fly-login@v1\n        with:\n          api-token: ${{ secrets.FLY_API_TOKEN }}\n          org: ${{ secrets.FLY_ORG }}\n\n      - name: Deploy to Fly.io\n        uses: flyio/actions-fly-deploy@v1\n        with:\n          api-token: ${{ secrets.FLY_API_TOKEN }}\n          org: ${{ secrets.FLY_ORG }}\n          app-name: ${{ env.APP_NAME }}\n          branch-name: ${{ env.GITHUB_BRANCH }}\n          build-args: ${{ env.GITHUB_BUILD_ARGS }}\n          env: ${{ env.GITHUB_ENV }}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.1,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

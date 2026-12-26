@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 26,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 26,
+   "seed": 1,
+   "ref": "ghost:latest",
+   "kind": "from",
+   "cls": "OK",
+   "root": "ghost"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Ghost image as a base\nFROM ghost:latest\n\n# Create a new volume for data\nVOLUME [\"/app/data\"]\n\n# Set environment variables\nENV MYSQL_HOST=mysql\nENV MYSQL_USER=ghost_user\nENV MYSQL_PASSWORD=ghost_password\nENV MYSQL_DATABASE=ghost_db\nENV DATABASE_URL=MYSQL://ghost_user:ghost_password@mysql:3306/ghost_db\n\n# Expose the necessary ports\nEXPOSE 2368 8080\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.2,
+ "output": "Dockerfile:2 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\nDockerfile:10 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 15,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 15,
+   "seed": 2,
+   "ref": "hashicorp/azurerm",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/azurerm"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    azurerm = {\n      source  = \"hashicorp/azurerm\"\n      version = \"~> 3.0\"\n    }\n  }\n}\n\n# Configure the Azure Provider\nprovider \"azurerm\" {\n  subscription_id = \"YOUR_SUBSCRIPTION_ID\"\n  # You can optionally configure authentication\n  # client_id     = \"YOUR_CLIENT_ID\"\n  # client_secret = \"YOUR_CLIENT_SECRET\"\n}\n\n# Create a resource group\nresource \"azurerm_resource_group\" \"example\" {\n  name     = \"example-rg\"\n  location = \"East US\"\n}\n\n# Create a virtual network\nresource \"azurerm_virtual_network\" \"example\" {\n  name                = \"example-vnet\"\n  address_space       = azurerm_resource_group.example.address_space\n  location            = azurerm_resource_group.example.location\n  tags               = {\n    ManagedBy          = \"Terraform\"\n  }\n}\n\n# Create a subnet\nresource \"azurerm_subnet\" \"example\" {\n  name          = \"example-subnet\"\n  resource_group_name = azurerm_resource_group.example.name\n  virtual_network_name = azurerm_virtual_network.example.name\n  address_prefixes = [\"10.0.0.0/16\"]\n}\n\n# Create a public IP address for the bastion host\nresource \"azurerm_public_ip\" \"example\" {\n  name                = \"example-public-ip\"\n  resource_group_name = azurerm_resource_group.example.name\n  location            = azurerm_resource_group.example.location\n  allocation_method   = \"Static\"\n}\n\n# Create a bastion host\nresource \"azurerm_bastion_host\" \"example\" {\n  name                = \"example-bastion\"\n  resource_group_name = azurerm_resource_group.example.name\n  location            = azurerm_resource_group.example.location\n  virtual_network_name = azurerm_virtual_network.example.name\n  public_ip_address_id = azurerm_public_ip.example.id\n  sku_size            = \"Standard_B1\"\n  zones               = [\"1\"]\n}\n\n\n# Output the public IP address\noutput \"public_ip_address\" {\n  value = azurerm_public_ip.example.ip_address\n}\n\n# Output the bastion host public IP address\noutput \"bastion_public_ip\" {\n  value = azurerm_bastion_host.example.public_ip_address\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 102.3,
+ "output": "Initializing provider plugins...\n- Finding hashicorp/azurerm versions matching \"~> 3.0\"...\n- Installing hashicorp/azurerm v3.117.1...\n- Installed hashicorp/azurerm v3.117.1 (signed by HashiCorp)\n\nTerraform has created a lock file .terraform.lock.hcl to record the provider\nselections it made above. Include this file in your version control repository\nso that Terraform can guarantee to make the same selections by default when\nyou run \"terraform init\" in the future.\n\nTerraform has been successfully initialized!\n"
+}

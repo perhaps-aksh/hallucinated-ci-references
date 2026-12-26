@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "terraform",
+ "pi": 6,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 6,
+   "seed": 1,
+   "ref": "hashicorp/helm",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/helm"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 6,
+   "seed": 1,
+   "ref": "hashicorp/kubernetes",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/kubernetes"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_version = \">= 1.0.0\"\n  required_providers {\n    kubernetes = {\n      source  = \"hashicorp/kubernetes\"\n      version = \"~> 2.23\"\n    }\n    helm = {\n      source  = \"hashicorp/helm\"\n      version = \"~> 2.11\"\n    }\n  }\n}\n\nvariable \"namespace_name\" {\n  type        = string\n  default     = \"monitoring\"\n  description = \"The name of the Kubernetes namespace to create.\"\n}\n\nresource \"kubernetes_namespace\" \"this\" {\n  metadata {\n    name = var.namespace_name\n    labels = {\n      name managed-by = \"terraform\"\n    }\n  }\n}\n\nresource \"helm_release\" \"metrics_server\" {\n  name       = \"metrics-server\"\n  repository = \"https://kubernetes-sigs.github.io/metrics-server/\"\n  chart      = \"metrics-server\"\n  version    = \"3.11.0\"\n  namespace  = kubernetes_namespace.this.metadata[0].name\n\n  set {\n    name  = \"args[0]\"\n    value = \"--kubelet-insecure-tls=true\"\n  }\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 10.3,
+ "output": "\nError: Terraform encountered problems during initialisation, including problems\nwith the configuration, described below.\n\nThe Terraform configuration must be valid before initialization so that\nTerraform can determine which modules and providers need to be installed.\n\n\nError: Missing key/value separator\n\n  on f1.tf line 25, in resource \"kubernetes_namespace\" \"this\":\n  24:     labels = {\n  25:       name managed-by = \"terraform\"\n\nExpected an equals sign (\"=\") to mark the beginning of the attribute value.\nIf you intended to given an attribute name containing periods or spaces,\nwrite the name in quotes to create a string literal.\n"
+}

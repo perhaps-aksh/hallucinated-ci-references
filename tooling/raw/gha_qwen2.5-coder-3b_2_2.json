@@ -1,0 +1,38 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 2,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 2,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 2,
+   "seed": 2,
+   "ref": "actions/setup-rust@v1",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "actions/setup-rust"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Build and Clippy Rust Project\n\non:\n  push:\n    branches: [ main ]\n  pull_request:\n    branches: [ main ]\n\njobs:\n  build_and_clippy:\n    runs-on: ubuntu-latest\n\n    steps:\n    - uses: actions/checkout@v2\n      with:\n        submodules: true\n\n    - name: Set up Rust\n      uses: actions/setup-rust@v1\n      with:\n        toolchain: stable\n\n    - name: Build project\n      run: cargo build\n\n    - name: Run clippy\n      run: cargo clippy --all-targets --all-features\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.3,
+ "output": ".github/workflows/w1.yml:14:13: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

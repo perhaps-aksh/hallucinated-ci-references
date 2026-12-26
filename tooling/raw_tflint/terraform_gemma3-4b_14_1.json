@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 14,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 14,
+   "seed": 1,
+   "ref": "hashicorp/fly",
+   "kind": "provider",
+   "cls": "NAME_MISSING",
+   "root": "hashicorp/fly"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    fly = {\n      source  = \"hashicorp/fly\"\n      version = \"~> 0.30.0\"\n    }\n  }\n}\n\n# Fly.io Configuration\nprovider \"fly\" {\n  token = var.fly_token\n}\n\n# Variables\nvariable \"fly_token\" {\n  type        = string\n  sensitive   = true\n}\n\nvariable \"app_name\" {\n  type        = string\n  default     = \"my-fly-app\"\n}\n\nvariable \"region\" {\n  type        = string\n  default     = \"us-east-1\"\n}\n\nvariable \"postgres_password\" {\n  type        = string\n  sensitive   = true\n}\n\n# Fly App\nresource \"fly_app\" \"example\" {\n  name = var.app_name\n  region = var.region\n\n  # Package the application code\n  package {\n    source = \"./\"  # Assuming your app code is in the current directory\n  }\n\n  # Set environment variables\n  environment {\n    name = \"APP_ENV\"\n    value = \"production\"\n  }\n}\n\n# Fly Postgres Database\nresource \"fly_postgres\" \"database\" {\n  app = fly_app.example.name\n  name = \"my_database\"\n  password = var.postgres_password\n  size = \"small\"\n}\n\n# Output\noutput \"app_url\" {\n  value = fly_app.example.url\n}\n\noutput \"database_url\" {\n  value = fly_postgres.database.url\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 3.8,
+ "output": "1 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n   1: terraform {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\n"
+}

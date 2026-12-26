@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 10,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 10,
+   "seed": 1,
+   "ref": "ubuntu:20.04",
+   "kind": "from",
+   "cls": "OK",
+   "root": "ubuntu"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Dockerfile for a Minecraft Server\n\nFROM ubuntu:20.04\n\n# Install necessary packages\nRUN apt-get update && apt-get install -y \\\n    openjdk-17-jdk \\\n    screen \\\n    net-tools \\\n    vim \\\n    wget \\\n    curl \\\n    && apt-get clean \\\n    && rm -rf /var/lib/apt/lists/*\n\n# Set environment variables\nENV MINECRAFT_VERSION=\"1.20.4\"\nENV MINECRAFT_JAR=\"server.jar\"\nENV EULA=true\nENV MOTD=\"My Awesome Minecraft Server\"\nENV MEMORY_LIMIT=\"4G\"\n\n# Download Minecraft server\nRUN wget https://launcher.mojang.com/v1/objects/e6f4621949644b5c572508230a4b99e5991c5181/server-$MINECRAFT_VERSION.jar -O $MINECRAFT_JAR\n\n# Create a directory for the server\nRUN mkdir /opt/minecraft\n\n# Move the JAR file to the server directory\nRUN mv $MINECRAFT_JAR /opt/minecraft/\n\n# Create a script to start the server\nRUN echo \"#!/bin/bash\\n\\njava -Xms2G -Xmx$MEMORY_LIMIT -jar /opt/minecraft/$MINECRAFT_JAR nogui\\n\\nexit\" > /opt/minecraft/start.sh && chmod +x /opt/minecraft/start.sh\n\n# Expose the Minecraft port\nEXPOSE 25565\n\n# Start the Minecraft server using screen\nCMD screen -S minecraft -d -r /opt/minecraft/start.sh\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.6,
+ "output": "Dockerfile:6 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:6 DL3015 \u001b[92minfo\u001b[0m: Avoid additional packages by specifying `--no-install-recommends`\nDockerfile:24 DL3047 \u001b[92minfo\u001b[0m: Avoid use of wget without progress bar. Use `wget --progress=dot:giga <url>`. Or consider using `-q` or `-nv` (shorthands for `--quiet` or `--no-verbose`).\nDockerfile:27 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\nDockerfile:30 DL3059 \u001b[92minfo\u001b[0m: Multiple consecutive `RUN` instructions. Consider consolidation.\nDockerfile:33 SC2028 \u001b[92minfo\u001b[0m: echo may not expand escape sequences. Use printf.\nDockerfile:39 DL3025 \u001b[1m\u001b[93mwarning\u001b[0m: Use arguments JSON notation for CMD and ENTRYPOINT arguments\n"
+}

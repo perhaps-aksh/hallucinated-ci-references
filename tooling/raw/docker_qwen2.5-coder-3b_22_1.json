@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 22,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 22,
+   "seed": 1,
+   "ref": "openjdk:17-jdk-slim",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "openjdk"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official OpenJDK runtime as a parent image\nFROM openjdk:17-jdk-slim\n\n# Set the working directory in the container\nWORKDIR /opt/keycloak\n\n# Copy the packaged application into the container's working directory\nCOPY target/keycloak-*.jar keycloak.jar\n\n# Expose the default Keycloak port\nEXPOSE 8080\n\n# Run the application with the necessary environment variables\nCMD [\"java\", \"-Dkeycloak.profile=standalone\", \"-Dkeycloak.profile.feature.scripts=true\", \"-Dkeycloak.scripts.dir=/opt/keycloak/scripts\", \"-Dkeycloak.scripts.dir.default=/opt/keycloak/scripts\", \"-Dkeycloak.scripts.dir.deployment=/opt/keycloak/deployments\", \"-Dkeycloak.scripts.dir.default.deployment=/opt/keycloak/deployments\", \"-Dkeycloak.scripts.dir.server=/opt/keycloak/server\", \"-Dkeycloak.scripts.dir.default.server=/opt/keycloak/server\", \"-Dkeycloak.scripts.dir.client=/opt/keycloak/client\", \"-Dkeycloak.scripts.dir.default.client=/opt/keycloak/client\", \"-Dkeycloak.scripts.dir.resource=/opt/keycloak/resource\", \"-Dkeycloak.scripts.dir.default.resource=/opt/keycloak/resource\", \"-Dkeycloak.scripts.dir.theme=/opt/keycloak/theme\", \"-Dkeycloak.scripts.dir.default.theme=/opt/keycloak/theme\", \"-Dkeycloak.scripts.dir.message=/opt/keycloak/message\", \"-Dkeycloak.scripts.dir.default.message=/opt/keycloak/message\", \"-Dkeycloak.scripts.dir.validation=/opt/keycloak/validation\", \"-Dkeycloak.scripts.dir.default.validation=/opt/keycloak/validation\", \"-Dkeycloak.scripts.dir.imports=/opt/keycloak/imports\", \"-Dkeycloak.scripts.dir.default.imports=/opt/keycloak/imports\", \"-Dkeycloak.scripts.dir.functions=/opt/keycloak/functions\", \"-Dkeycloak.scripts.dir.default.functions=/opt/keycloak/functions\", \"-Dkeycloak.scripts.dir.providers=/opt/keycloak/providers\", \"-Dkeycloak.scripts.dir.default.providers=/opt/keycloak/providers\", \"-Dkeycloak.scripts.dir.storage=/opt/keycloak/storage\", \"-Dkeycloak.scripts.dir.default.storage=/opt/keycloak/storage\", \"-Dkeycloak.scripts.dir.plugins=/opt/keycloak/plugins\", \"-Dkeycloak.scripts.dir.default.plugins=/opt/keycloak/plugins\", \"-Dkeycloak.scripts.dir.modules=/opt/keycloak/modules\", \"-Dkeycloak.scripts.dir.default.modules=/opt/keycloak/modules\", \"-Dkeycloak.scripts.dir.tasks=/opt/keycloak/tasks\", \"-Dkeycloak.scripts.dir.default.tasks=/opt/keycloak/tasks\", \"-Dkeycloak.scripts.dir.scripts=/opt/keycloak/scripts\", \"-Dkeycloak.scripts.dir.default.scripts=/opt/keycloak/scripts\", \"-Dkeycloak.scripts.dir.data=/opt/keycloak/data\", \"-Dkeycloak.scripts.dir.default.data=/opt/keycloak/data\", \"-Dkeycloak.scripts.dir.config=/opt/keycloak/config\", \"-Dkeycloak.scripts.dir.default.config=/opt/keycloak/config\", \"-Dkeycloak.scripts.dir.log=/opt/keycloak/log\", \"-Dkeycloak.scripts.dir.default.log=/opt/keycloak/log\", \"-Dkeycloak.scripts.dir.report=/opt/keycloak/report\", \"-Dkeycloak.scripts.dir.default.report=/opt/keycloak/report\", \"-Dkeycloak.scripts.dir.temp=/opt/keycloak/temp\", \"-Dkeycloak.scripts.dir.default.temp=/opt/keycloak/temp\", \"-Dkeycloak.scripts.dir.test=/opt/keycloak/test\", \"-Dkeycloak.scripts.dir.default.test=/opt/keycloak/test\", \"-Dkeycloak.scripts.dir.git=/opt/keycloak/git\", \"-Dkeycloak.scripts.dir.default.git=/opt/keycloak/git\", \"-Dkeycloak.scripts.dir.git.tmp=/opt/keycloak/git.tmp\", \"-Dkeycloak.scripts.dir.default.git.tmp=/opt/keycloak/git.tmp\", \"-Dkeycloak.scripts.dir.git.log=/opt/keycloak/git.log\", \"-Dkeycloak.scripts.dir.default.git.log=/opt/keycloak/git.log\", \"-Dkeycloak.scripts.dir.git.refs=/opt/keycloak/git.refs\", \"-Dkeycloak.scripts.dir.default.git.refs=/opt/keycloak/git.refs\", \"-D"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.2,
+ "output": "Dockerfile:14 DL3025 \u001b[1m\u001b[93mwarning\u001b[0m: Use arguments JSON notation for CMD and ENTRYPOINT arguments\n"
+}

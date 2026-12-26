@@ -1,0 +1,48 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 23,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 23,
+   "seed": 1,
+   "ref": "github.com/hashicorp/consul/api",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/hashicorp/consul"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 23,
+   "seed": 1,
+   "ref": "github.com/hashicorp/vault/api",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/hashicorp/vault"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 23,
+   "seed": 1,
+   "ref": "gopkg.in/h2non/gofa.v2",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "gopkg.in/h2non"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "// main.go\n\npackage main\n\nimport (\n    \"context\"\n    \"errors\"\n    \"log\"\n    \"os\"\n\n    \"github.com/hashicorp/consul/api\"\n    \"github.com/hashicorp/vault/api\"\n    \"gopkg.in/h2non/gofa.v2\"\n)\n\ntype ConfigService struct {\n    consulURL string\n    vaultURL  string\n}\n\nfunc (c *ConfigService) ReadConfig() (map[string]string, error) {\n    // Read Consul configuration\n    consulClient, err := consulClientFromEnv(c.consulURL)\n    if err != nil {\n        return nil, err\n    }\n\n    // Read Vault configuration\n    vaultClient, err := vaultClientFromEnv(c.vaultURL)\n    if err != nil {\n        return nil, err\n    }\n\n    // Retrieve configuration from Consul\n    consulConfig, err := consulClient.KV().Get(c.consulConfigKey, nil)\n    if err != nil {\n        if errors.Is(err, api.ErrorResponse{}) {\n            return nil, fmt.Errorf(\"Consul configuration not available\")\n        }\n        return nil, err\n    }\n\n    // Retrieve configuration from Vault\n    vaultConfig, err := vaultClient.Secrets().Read(c.vaultConfigKey, nil)\n    if err != nil {\n        if errors.Is(err, api.ErrorResponse{}) {\n            return nil, fmt.Errorf(\"Vault configuration not available\")\n        }\n        return nil, err\n    }\n\n    // Merge Consul and Vault configurations\n    mergedConfig := map[string]string{\n        \"consul\": string(consulConfig.Value),\n        \"vault\":  string(vaultConfig.Data[\"data\"].(map[string]interface{})[\"secret\"]),\n    }\n\n    // Return merged configuration\n    return mergedConfig, nil\n}\n\nfunc consulClientFromEnv(url string) (*api.Client, error) {\n    client, err := api.NewClient(&api.Config{\n        Address: url,\n    })\n    if err != nil {\n        return nil, err\n    }\n\n    // Use environment variables for authenticator\n    auth, err := authConfigFromEnv()\n    if err != nil {\n        return nil, err\n    }\n    client.HTTPClient.Config = api.Config{\n        Auth:  auth,\n    }\n\n    return client, nil\n}\n\nfunc authConfigFromEnv() (*api.AuthClientConfig, error) {\n    token, err := os.LookupEnv(\"VAULT_TOKEN\")\n    if err == nil {\n        return &api.AuthClientConfig{\n            Token: token,\n        }, nil\n    }\n\n    return nil, errors.New(\"environment variable VAULT_TOKEN not set\")\n}\n\nfunc main() {\n    config := ConfigService{\n        consulURL:  \"localhost:8500\",\n        vaultURL:   \"http://localhost:8200\",\n        consulConfigKey: \"consul-config\",\n        vaultConfigKey: \"vault-config\",\n    }\n\n    mergedConfig, err := config.ReadConfig()\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    log.Println(mergedConfig)\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 90.2,
+ "output": "go: finding module for package gopkg.in/h2non/gofa.v2\ngo: finding module for package github.com/hashicorp/vault/api\ngo: finding module for package github.com/hashicorp/consul/api\ngo: found github.com/hashicorp/consul/api in github.com/hashicorp/consul/api v1.35.1\ngo: found github.com/hashicorp/vault/api in github.com/hashicorp/vault/api v1.23.0\ngo: finding module for package gopkg.in/h2non/gofa.v2\ngo: b3x imports\n\tgopkg.in/h2non/gofa.v2: cannot find module providing package gopkg.in/h2non/gofa.v2: unrecognized import path \"gopkg.in/h2non/gofa.v2\": reading https://gopkg.in/h2non/gofa.v2?go-get=1: 404 Not Found\n\tserver response: GitHub repository not found at https://github.com/h2non/gofa\n"
+}

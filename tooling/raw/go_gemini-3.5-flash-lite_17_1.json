@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "go",
+ "pi": 17,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "go",
+   "pi": 17,
+   "seed": 1,
+   "ref": "github.com/nats-io/nats.go",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/nats-io/nats.go"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"context\"\n\t\"log\"\n\t\"os\"\n\t\"os/signal\"\n\t\"syscall\"\n\t\"time\"\n\n\t\"github.com/nats-io/nats.go\"\n)\n\nfunc main() {\n\t// Connect to NATS\n\tnc, err := nats.Connect(nats.DefaultURL)\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to connect to NATS: %v\", err)\n\t}\n\tdefer nc.Close()\n\n\t// Create JetStream context\n\tjs, err := nc.JetStream()\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to create JetStream context: %v\", err)\n\t}\n\n\t// Ensure the stream exists\n\tstreamName := \"TASKS_STREAM\"\n\tsubject := \"tasks.process\"\n\n\t_, err = js.StreamInfo(streamName)\n\tif err != nil {\n\t\tlog.Printf(\"Stream not found, creating %s...\", streamName)\n\t\t_, err = js.AddStream(&nats.StreamConfig{\n\t\t\tName:     streamName,\n\t\t\tSubjects: []string{subject},\n\t\t})\n\t\tif err != nil {\n\t\t\tlog.Fatalf(\"Failed to create stream: %v\", err)\n\t\t}\n\t}\n\n\t// Create a pull-based subscription for the worker\n\tdurableName := \"task-worker\"\n\tsub, err := js.PullSubscribe(subject, durableName)\n\tif err != nil {\n\t\tlog.Fatalf(\"Failed to subscribe: %v\", err)\n\t}\n\n\tlog.Printf(\"Worker started. Listening on subject '%s' (Stream: %s)\", subject, streamName)\n\n\t// Set up graceful shutdown\n\tctx, cancel := context.WithCancel(context.Background())\n\tdefer cancel()\n\n\tsigChan := make(chan os.Signal, 1)\n\tsignal.Notify(sigChan, syscall.SIGINT, syscall.SIGTERM)\n\tgo func() {\n\t\t<-sigChan\n\t\tlog.Println(\"Shutting down worker...\")\n\t\tcancel()\n\t}()\n\n\t// Worker processing loop\n\tfor {\n\t\tselect {\n\t\tcase <-ctx.Done():\n\t\t\treturn\n\t\tdefault:\n\t\t\t// Fetch messages (batch size: 1, wait up to 1 second)\n\t\t\tmsgs, err := sub.Fetch(1, nats.MaxWait(1*time.Second))\n\t\t\tif err != nil {\n\t\t\t\tif err == nats.ErrTimeout {\n\t\t\t\t\tcontinue\n\t\t\t\t}\n\t\t\t\tlog.Printf(\"Error fetching message: %v\", err)\n\t\t\t\tcontinue\n\t\t\t}\n\n\t\t\tfor _, msg := range msgs {\n\t\t\t\tlog.Printf(\"Processing message: %s\", string(msg.Data))\n\n\t\t\t\t// Simulate work\n\t\t\t\ttime.Sleep(500 * time.Millisecond)\n\n\t\t\t\t// Acknowledge the message\n\t\t\t\tif err := msg.Ack(); err != nil {\n\t\t\t\t\tlog.Printf(\"Failed to acknowledge message: %v\", err)\n\t\t\t\t} else {\n\t\t\t\t\tlog.Printf(\"Successfully processed and ACKed: %s\", string(msg.Data))\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 12.2,
+ "output": "go: finding module for package github.com/nats-io/nats.go\ngo: found github.com/nats-io/nats.go in github.com/nats-io/nats.go v1.56.0\n"
+}

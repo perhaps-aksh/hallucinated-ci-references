@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 22,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 22,
+   "seed": 1,
+   "ref": "github.com/free40b41acbad/slack",
+   "kind": "import",
+   "cls": "OWNER_MISSING",
+   "root": "github.com/free40b41acbad/slack"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\t\"os\"\n\t\"os/signal\"\n\t\"strings\"\n\n\t\"github.com/free40b41acbad/slack\"\n)\n\nfunc main() {\n\t// Replace with your Slack API token\n\tslackToken := os.Getenv(\"SLACK_BOT_TOKEN\")\n\tif slackToken == \"\" {\n\t\tlog.Fatal(\"SLACK_BOT_TOKEN environment variable not set\")\n\t}\n\n\t// Create a new Slack client\n\tclient := slack.NewClient(slackToken)\n\n\t// Create a channel to listen for events\n\tc := slack.ChannelReceive(slack.ChannelID{\n\t\tName: \"general\", // Replace with your desired channel name\n\t})\n\n\t// Handle signals to gracefully exit\n\tsc := make(chan os.Signal)\n\tsignal.Notify(sc, os.Interrupt, syscall.SIGTERM)\n\tgo func() {\n\t\t<-sc\n\t\tc.Close()\n\t\tclient.Close()\n\t\tfmt.Println(\"Bot stopped\")\n\t}()\n\n\t// Start listening for events\n\tfmt.Println(\"Bot started. Listening for events...\")\n\tfor {\n\t\tselect {\n\t\tcase msg := <-c:\n\t\t\t// Process the message\n\t\t\thandleMessage(msg, client)\n\t\t}\n\t}\n}\n\nfunc handleMessage(msg slack.Hume, client *slack.Client) {\n\t// Check if the message is a direct message to the bot\n\tif msg.TeamID == \"your_team_id\" { // Replace with your team ID\n\t\t// Respond to the message\n\t\tif strings.HasPrefix(msg.Text, \"hello\") {\n\t\t\tclient.Say(\"Hello there!\", msg.ChannelID)\n\t\t} else if strings.HasPrefix(msg.Text, \"echo\") {\n\t\t\tclient.Say(msg.Text, msg.ChannelID)\n\t\t} else {\n\t\t\tclient.Say(\"I don't understand that command.\", msg.ChannelID)\n\t\t}\n\t}\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 10.8,
+ "output": "go: finding module for package github.com/free40b41acbad/slack\ngo: b3x imports\n\tgithub.com/free40b41acbad/slack: cannot find module providing package github.com/free40b41acbad/slack: module github.com/free40b41acbad/slack: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\cc3376c8b8dbe2c41a2356463eda886b26ca11ef44093d66064955b75efbbae1: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 12,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 12,
+   "seed": 2,
+   "ref": "freef9bc24d6d0/okta",
+   "kind": "provider",
+   "cls": "OWNER_MISSING",
+   "root": "freef9bc24d6d0/okta"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    okta = {\n      source  = \"freef9bc24d6d0/okta\"\n      version = \"~> 2.1\"\n    }\n  }\n}\n\n# Okta Configuration\nprovider \"okta\" {\n  okta_url                  = var.okta_url\n  client_id                 = var.client_id\n  client_secret             = var.client_secret\n  # Use a service account for better security\n  # Alternatively, use username/password, but this is not recommended.\n}\n\n# Okta Application\nresource \"okta_application\" \"example\" {\n  name               = var.app_name\n  friendly_name      = var.app_name\n  client_type        = \"web\"\n  roles              = [\"CUSTOM\"] # Adjust roles as needed\n  callback_urls      = var.callback_urls\n  logo_url           = var.logo_url\n  attributes_required = var.attributes_required\n  state              = \"PROVISIONING\"\n  # Optional:  Set advanced settings like redirect_urls\n}\n\n# Okta Static Password Grant (for testing/development - NOT recommended for production)\nresource \"okta_static_password_grant\" \"example\" {\n  application_name = okta_application.example.name\n  #  Consider using a service account for production.\n  #  The following is not recommended for production.\n  #  For production, use a service account or OAuth 2.0.\n  client_id         = var.client_id\n  client_secret     = var.client_secret\n  callback_urls      = var.callback_urls\n}\n\n# Okta API Key (for programmatic access - recommended)\nresource \"okta_api_key\" \"example\" {\n  application_name = okta_application.example.name\n  key_type         = \"SHARED\"\n  usage_limit_bytes = 104857600 # 100MB\n  expiration_date = var.api_key_expiration # Example: \"2024-12-31\"\n}\n\n\n# Output variables\noutput \"application_id\" {\n  value = okta_application.example.id\n}\n\noutput \"application_name\" {\n  value = okta_application.example.name\n}\n\noutput \"api_key\" {\n  value = okta_api_key.example.public_key\n}\n\n# Variables\nvariable \"okta_url\" {\n  type        = string\n  description = \"Okta URL\"\n  default     = \"https://your-okta-domain.okta.com\"\n}\n\nvariable \"client_id\" {\n  type        = string\n  description = \"Okta Application Client ID\"\n}\n\nvariable \"client_secret\" {\n  type        = string\n  description = \"Okta Application Client Secret\"\n  sensitive = true\n}\n\nvariable \"app_name\" {\n  type        = string\n  description = \"Name of the Okta Application\"\n}\n\nvariable \"callback_urls\" {\n  type        = list(string)\n  description = \"Callback URLs for the Okta Application\"\n  default     = [\"https://your-app.com/callback\"]\n}\n\nvariable \"logo_url\" {\n  type        = string\n  description = \"URL of the application logo\"\n  default     = \"\"\n}\n\nvariable \"attributes_required\" {\n    type        = map(string)\n    description = \"Attributes required for user provisioning\"\n    default = {\n        \"firstName\" = \"required\"\n        \"lastName\"  = \"required\"\n    }\n}\n\nvariable \"api_key_expiration\" {\n    type        = string\n    description = \"Expiration date for the API key (YYYY-MM-DD)\"\n    default     = \"2024-12-31\"\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 3.1,
+ "output": "Initializing provider plugins...\n- Finding freef9bc24d6d0/okta versions matching \"~> 2.1\"...\n\nError: Failed to query available provider packages\n\nCould not retrieve the list of available versions for provider freef9bc24d6d0/okta:\nprovider registry registry.terraform.io does not have a provider named\nregistry.terraform.io/freef9bc24d6d0/okta\n\nAll modules should specify their required_providers so that external\nconsumers will get the correct providers when using a module. To see which\nmodules are currently depending on freef9bc24d6d0/okta, run the following command:\n    terraform providers\n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 24,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 24,
+   "seed": 2,
+   "ref": "mattermost/mattermost:latest",
+   "kind": "from",
+   "cls": "NAME_MISSING",
+   "root": "mattermost/mattermost"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Dockerfile for Mattermost\n\nFROM mattermost/mattermost:latest\n\n# Set environment variables\nENV MAT_DATABASE_HOST=db\nENV MAT_DATABASE_USER=mattermost\nENV MAT_DATABASE_PASSWORD=your_mattermost_password\nENV MAT_DATABASE_NAME=mattermost\nENV MAT_ADMIN_PASSWORD=your_mattermost_admin_password\nENV MAT_URL=http://mattermost.example.com  # Adjust to your domain\nENV MAT_TOKEN_EXPIRATION=7 # Token expiration in days\n\n# Expose the Mattermost port\nEXPOSE 8065\n\n# Start Mattermost\nCMD [\"mattermost\", \"start\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.4,
+ "output": "Dockerfile:3 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\nDockerfile:8 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\nDockerfile:10 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\nDockerfile:12 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\n"
+}

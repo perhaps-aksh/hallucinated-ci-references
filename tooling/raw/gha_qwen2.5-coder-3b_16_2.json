@@ -1,0 +1,58 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 16,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 16,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 16,
+   "seed": 2,
+   "ref": "actions/upload-artifact@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/upload-artifact"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 16,
+   "seed": 2,
+   "ref": "aquasecurity/trivy-action@v0.39.3",
+   "kind": "uses",
+   "cls": "REF_MISSING",
+   "root": "aquasecurity/trivy-action"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 16,
+   "seed": 2,
+   "ref": "docker/setup-docker@v2",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "docker/setup-docker"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Docker image scanning with Trivy\n\non: [push]\n\njobs:\n  scan-docker-image:\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Checkout the repository\n      uses: actions/checkout@v2\n\n    - name: Set up Docker\n      uses: docker/setup-docker@v2\n\n    - name: Build the Docker image\n      run: docker build -t my-docker-image .\n\n    - name: Scan the Docker image with Trivy\n      uses: aquasecurity/trivy-action@v0.39.3\n      with:\n        image: my-docker-image\n        format: sarif\n\n    - name: Upload SARIF file\n      uses: actions/upload-artifact@v2\n      with:\n        name: trivy-sarif-results\n        path: trivy-report.sarif\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.6,
+ "output": ".github/workflows/w1.yml:11:13: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:26:13: the runner of \"actions/upload-artifact@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

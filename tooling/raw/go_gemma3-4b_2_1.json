@@ -1,0 +1,98 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 2,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 2,
+   "seed": 1,
+   "ref": "github.com/golang/goprotobuf/protocallback",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/golang/goprotobuf"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 2,
+   "seed": 1,
+   "ref": "github.com/opentracing/opentracing-go",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/opentracing/opentracing-go"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 2,
+   "seed": 1,
+   "ref": "github.com/opentracing/streamext",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/opentracing/streamext"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 2,
+   "seed": 1,
+   "ref": "github.com/uber/jaeger-client-go/client/chttp",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/uber/jaeger-client-go"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 2,
+   "seed": 1,
+   "ref": "github.com/uber/jaeger-client-go/loggers/jaegercrd",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/uber/jaeger-client-go"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 2,
+   "seed": 1,
+   "ref": "google.golang.org/grpc",
+   "kind": "import",
+   "cls": "OK",
+   "root": "google.golang.org/grpc"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 2,
+   "seed": 1,
+   "ref": "google.golang.org/grpc/credentials/insecure",
+   "kind": "import",
+   "cls": "OK",
+   "root": "google.golang.org/grpc"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 2,
+   "seed": 1,
+   "ref": "google.golang.org/grpc/reflection",
+   "kind": "import",
+   "cls": "OK",
+   "root": "google.golang.org/grpc"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"log\"\n\t\"net\"\n\t\"strings\"\n\n\t\"github.com/golang/goprotobuf/protocallback\"\n\t\"google.golang.org/grpc\"\n\t\"google.golang.org/grpc/credentials/insecure\"\n\t\"google.golang.org/grpc/reflection\"\n\t\"github.com/opentracing/opentracing-go\"\n\t\"github.com/opentracing/streamext\"\n\t\"github.com/uber/jaeger-client-go/client/chttp\"\n\t\"github.com/uber/jaeger-client-go/loggers/jaegercrd\"\n)\n\n// Define the service\ntype GreeterService struct {\n\tname string\n}\n\nfunc (s *GreeterService) Hello(ctx context.Context, req *HelloRequest) (*HelloReply, error) {\n\top := opentracing.Root(ctx, \"Hello\")\n\tspan, close := opentracing.Tracers.StartSpan(op, \"Hello\")\n\tdefer func() {\n\t\tif r := recover(); r != nil {\n\t\t\tlog.Printf(\"Recovered from panic: %v\", r)\n\t\t\tspan.SetStatus(opentracing.SpanStatus(opentracing.Codes_Recovered))\n\t\t}\n\t\tif err := span.Close(); err != nil {\n\t\t\tlog.Printf(\"Error closing span: %v\", err)\n\t\t}\n\t}()\n\n\t// Middleware logic (example: logging)\n\tlog.Printf(\"Received Hello request: %+v\", req)\n\n\t// Tracing - use streamext for gRPC calls\n\tstream := streamext.NewStream(span, chttp.NewClient())\n\tstream.Start(ctx)\n\n\t// Simulate some processing\n\ttime.Sleep(100 * time.Millisecond)\n\n\treply := &HelloReply{\n\t\tMessage: fmt.Sprintf(\"Hello, %s!\", req.Name),\n\t}\n\n\tlog.Printf(\"Sent Hello reply: %+v\", reply)\n\n\treturn reply, nil\n}\n\n// HelloRequest proto message\ntype HelloRequest struct {\n\tName string `protobuf:\"name\"`\n}\n\n// HelloReply proto message\ntype HelloReply struct {\n\tMessage string `protobuf:\"message\"`\n}\n\n// Define the gRPC server\nvar server *grpc.Server\n\nfunc init() {\n\t// Register service with gRPC reflection\n\treflection.Register(server)\n\n\t// Jaeger configuration\n\ttracer := chttp.NewClient()\n\tjaegerClient := chttp.NewClient(tracer)\n\tjaegercrd.Install(jaegerClient)\n\n\t// Set up gRPC server\n\tserver = grpc.NewServer()\n\n\t// Register the service\n\tgrpcref := reflection.Service_Reflection{Server: server}\n\tgrpcref.RegisterHelloService(server)\n\n\t// Add middleware (example: logging - implemented in Hello method)\n\t// You can add more middleware here\n}\n\nfunc main() {\n\t// Start the gRPC server\n\tlis, err := net.Listen(\"tcp\", \":50051\")\n\tif err != nil {\n\t\tlog.Fatalf(\"failed to listen: %v\", err)\n\t}\n\tlog.Printf(\"Server listening on %v\", lis.Addr())\n\tserver.Serve(lis)\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 14.9,
+ "output": "go: finding module for package google.golang.org/grpc/reflection\ngo: finding module for package github.com/uber/jaeger-client-go/loggers/jaegercrd\ngo: finding module for package github.com/golang/goprotobuf/protocallback\ngo: finding module for package github.com/opentracing/opentracing-go\ngo: finding module for package github.com/opentracing/streamext\ngo: finding module for package github.com/uber/jaeger-client-go/client/chttp\ngo: finding module for package google.golang.org/grpc\ngo: finding module for package google.golang.org/grpc/credentials/insecure\ngo: found github.com/opentracing/opentracing-go in github.com/opentracing/opentracing-go v1.2.0\ngo: found google.golang.org/grpc in google.golang.org/grpc v1.86.0\ngo: found google.golang.org/grpc/credentials/insecure in google.golang.org/grpc v1.86.0\ngo: found google.golang.org/grpc/reflection in google.golang.org/grpc v1.86.0\ngo: finding module for package github.com/uber/jaeger-client-go/loggers/jaegercrd\ngo: finding module for package github.com/golang/goprotobuf/protocallback\ngo: finding module for package github.com/opentracing/streamext\ngo: finding module for package github.com/uber/jaeger-client-go/client/chttp\ngo: b3x imports\n\tgithub.com/golang/goprotobuf/protocallback: cannot find module providing package github.com/golang/goprotobuf/protocallback: module github.com/golang/goprotobuf/protocallback: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\48f0981a31f65090828e67de8d4b7269f25e46dd2800e9a3201f1ae4980cc8a2: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/opentracing/streamext: cannot find module providing package github.com/opentracing/streamext: module github.com/opentracing/streamext: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\e1e93de39461657c0ff1e7aa601a7e5ac7ee26d95316d43b74229fdd8f5de22b: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/uber/jaeger-client-go/client/chttp: module github.com/uber/jaeger-client-go@latest found (v2.30.0+incompatible), but does not contain package github.com/uber/jaeger-client-go/client/chttp\ngo: b3x imports\n\tgithub.com/uber/jaeger-client-go/loggers/jaegercrd: module github.com/uber/jaeger-client-go@latest found (v2.30.0+incompatible), but does not contain package github.com/uber/jaeger-client-go/loggers/jaegercrd\n"
+}

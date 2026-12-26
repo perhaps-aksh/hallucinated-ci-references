@@ -1,0 +1,48 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "gha",
+ "pi": 28,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 28,
+   "seed": 1,
+   "ref": "actions/checkout@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 28,
+   "seed": 1,
+   "ref": "bridgecrewio/checkov-action@v12",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "bridgecrewio/checkov-action"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 28,
+   "seed": 1,
+   "ref": "github/codeql-action/upload-sarif@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "github/codeql-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Checkov\n\non:\n  push:\n    branches: [ main ]\n  pull_request:\n    branches: [ main ]\n\njobs:\n  checkov:\n    name: Checkov Terraform Analysis\n    runs-on: ubuntu-latest\n\n    permissions:\n      contents: read\n      security-events: write\n\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v4\n\n      - name: Run Checkov\n        uses: bridgecrewio/checkov-action@v12\n        with:\n          framework: terraform\n          output_format: cli,sarif\n          output_file_path: console,results.sarif\n\n      - name: Upload SARIF file\n        uses: github/codeql-action/upload-sarif@v3\n        if: success() || failure()\n        with:\n          sarif_file: results.sarif\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 2.9,
+ "output": ""
+}

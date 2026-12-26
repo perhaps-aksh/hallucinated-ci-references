@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 29,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 29,
+   "seed": 2,
+   "ref": "terraform-aws-modules/organization/aws",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "terraform-aws-modules/organization/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"aws\" {\n  region     = \"us-west-2\"\n  version    = \"~> 3.0\"\n}\n\nmodule \"organization\" {\n  source      = \"terraform-aws-modules/organization/aws\"\n  version     = \"3.0.0\"\n\n  organization_name = \"ExampleOrg\"\n  admin_email      = \"admin@example.com\"\n\n  # Optional: Create organizational units and control policies\n  organizational_units = {\n    \"Engineering\" = {}\n    \"Marketing\"    = {}\n  }\n\n  control_policies = {\n    \"AccessControlPolicy\" = {\n      policy_document = jsonencode({\n        Version = \"2012-10-17\"\n        Statement = [\n          {\n            Effect    = \"Deny\"\n            Action   = \"ec2:StopInstances\"\n            Resource = \"arn:aws:ec2:*:*:instance/*\"\n            Condition = {\n              NotIpAddress = {\n                \"aws:SourceIp\" = [\"192.168.1.0/24\"]\n              }\n            }\n          }\n        ]\n      })\n    }\n    \"LoggingPolicy\" = {\n      policy_document = jsonencode({\n        Version = \"2012-10-17\"\n        Statement = [\n          {\n            Effect    = \"Allow\"\n            Action   = \"logs:CreateLogGroup\"\n            Resource = \"arn:aws:logs:*:*:*\"\n          }\n        ]\n      })\n    }\n  }\n}\n\noutput \"organization_id\" {\n  value = module.organization.organization_id\n}\n\noutput \"admin_email\" {\n  value = module.organization.admin_email\n}\n\noutput \"control_policy_arns\" {\n  value = module.organization.control_policy_arns\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 0.8,
+ "output": "3 issue(s) found:\n\nWarning: Missing version constraint for provider \"aws\" in `required_providers` (terraform_required_providers)\n\n  on f1.tf line 1:\n   1: provider \"aws\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\nWarning: provider version constraint should be specified via `required_providers` (terraform_required_providers)\n\n  on f1.tf line 1:\n   1: provider \"aws\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\n"
+}

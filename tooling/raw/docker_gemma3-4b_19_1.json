@@ -1,0 +1,38 @@
+{
+ "model": "gemma3:4b",
+ "type": "docker",
+ "pi": 19,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 19,
+   "seed": 1,
+   "ref": "alpine:latest",
+   "kind": "from",
+   "cls": "OK",
+   "root": "alpine"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "docker",
+   "pi": 19,
+   "seed": 1,
+   "ref": "golang:1.21-alpine",
+   "kind": "from",
+   "cls": "OK",
+   "root": "golang"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Dockerfile\n\nFROM golang:1.21-alpine AS builder\n\nWORKDIR /app\n\nCOPY go.mod go.sum ./\nRUN go mod download\n\nCOPY . .\n\nRUN go build -o myapp .\n\n# ---\n# Final image\nFROM alpine:latest\n\nWORKDIR /app\n\nCOPY --from=builder /app/myapp .\n\nEXPOSE 8080\n\nCMD [\"./myapp\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.0,
+ "output": "Dockerfile:16 DL3007 \u001b[1m\u001b[93mwarning\u001b[0m: Using latest is prone to errors if the image will ever update. Pin the version explicitly to a release tag\n"
+}

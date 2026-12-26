@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "terraform",
+ "pi": 12,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 12,
+   "seed": 2,
+   "ref": "okta/okta",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "okta/okta"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_version = \">= 1.0.0\"\n  required_providers {\n    okta = {\n      source   = \"okta/okta\"\n      version = \"~> 4.0.0\"\n    }\n  }\n}\n\nprovider \"okta\" {\n  org_name  = var.okta_org_name\n  base_url  = var.okta_base_url\n  api_token = var.okta_api_token\n}\n\nvariable \"okta_org_name\" {\n  type        = string\n  description = \"The Okta organization name (e.g., dev-123456)\"\n}\n\nvariable \"okta_base_url\" {\n  type        = string\n  description = \"Okta domain (e.g., okta.com or oktapreview.com)\"\n  default     = \"okta.com\"\n}\n\nvariable \"okta_api_token\" {\n  type        = string\n  description = \"Okta API token\"\n  sensitive   = true\n}\n\nresource \"okta_app_oauth\" \"saml_or_oidc_app\" {\n  label                    = \"Example OIDC App\"\n  type                     = \"web\"\n  grant_types             = [\"authorization_code\", \"refresh_token\"]\n  redirect_uris            = [\"https://example.com/authorization-code/callback\"]\n  response_types           = [\"code\"]\n  issuer_mode              = \"ORG_URL\"\n  consent_method           = \"TRUSTED\"\n  assignment_required      = true\n}\n\nresource \"okta_group\" \"app_users\" {\n  name        = \"Example-App-Users\"\n  description = \"Users granted access to the Example OIDC App\"\n}\n\nresource \"okta_app_group_assignment\" \"assignment\" {\n  app_id   = okta_app_oauth.saml_or_oidc_app.id\n  group_id = okta_group.app_users.id\n}\n\noutput \"client_id\" {\n  value       = okta_app_oauth.saml_or_oidc_app.client_id\n  description = \"The OIDC Client ID\"\n}\n\noutput \"client_secret\" {\n  value       = okta_app_oauth.saml_or_oidc_app.client_secret\n  description = \"The OIDC Client Secret\"\n  sensitive   = true\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 2.1,
+ "output": ""
+}

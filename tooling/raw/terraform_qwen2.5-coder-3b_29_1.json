@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 29,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 29,
+   "seed": 1,
+   "ref": "terraform-aws-modules/organization/aws",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "terraform-aws-modules/organization/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"aws\" {\n  region = \"us-west-2\"\n}\n\nmodule \"aws-organization\" {\n  source = \"terraform-aws-modules/organization/aws\"\n  version = \"4.15.0\"\n\n  organization = {\n    enabled = true\n    admin_accounts = [\"123456789012\", \"234567890123\"]\n  }\n\n  service_control_policies = {\n    example_policy = {\n      policy_document = jsonencode({\n        Version = \"2012-10-17\"\n        Statement = [\n          {\n            Effect = \"Deny\"\n            Action = \"iam:CreateUser\"\n            Resource = \"*\"\n          },\n        ]\n      })\n    }\n  }\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 4.3,
+ "output": "Initializing modules...\n\nError: Module not found\n\n  on f1.tf line 5:\n   5: module \"aws-organization\" {\n\nModule \"aws-organization\" (from f1.tf:5) cannot be found in the module\nregistry at registry.terraform.io.\n"
+}

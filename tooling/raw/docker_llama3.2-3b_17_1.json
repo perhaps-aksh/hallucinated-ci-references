@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 17,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 17,
+   "seed": 1,
+   "ref": "openjdk:8-jdk-alpine",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "openjdk"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Java 8 image as a base\nFROM openjdk:8-jdk-alpine\n\n# Set the working directory in the container to /app\nWORKDIR /app\n\n# Copy the Maven project\nCOPY pom.xml /app/\nCOPY target/ /app/\n\n# Set the environment variable for the Maven build\nENV MAVEN_OPTS=-Xmx512m\nENV MAVEN_REPOSITORIES=mvn:repo1,repo2\n\n# Install Maven\nRUN apt-get update && apt-get install -y maven && rm -rf /var/lib/apt/lists/*\n\n# Set the command to run when the container starts\nCMD [\"mvn\", \"spring-boot:run\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.2,
+ "output": "Dockerfile:16 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:16 DL3015 \u001b[92minfo\u001b[0m: Avoid additional packages by specifying `--no-install-recommends`\n"
+}

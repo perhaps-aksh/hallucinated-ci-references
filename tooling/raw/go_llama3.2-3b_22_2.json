@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 22,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 22,
+   "seed": 2,
+   "ref": "github.com/slack/go-slack",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/slack/go-slack"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n    \"fmt\"\n    \"net/http\"\n    \"sync\"\n\n    \"github.com/slack/go-slack\"\n)\n\nvar (\n    botToken = \"xoxb-your-bot-token\"\n    botUser  = \"your-bot-user\"\n    wsURL    = \"https://slack.com/api/conversations.open\"\n)\n\nfunc main() {\n    // Create a Slack client\n    client := slack.NewClient(botToken)\n\n    // Set up the web socket client\n    ws := slack.NewWebClientFromToken(botToken)\n    go func() {\n        // Connect to the Slack real-time messaging API\n        client.SetSocketTimeout(60 * 1000)\n        err := client.Connect()\n        if err != nil {\n            panic(err)\n        }\n        defer client.Disconnect()\n    }()\n\n    // Open a channel\n    channelID := \"your-channel-id\"\n    channels := slack.NewChannelsOpenV2Options(channelID)\n    response, err := ws.Poll(channels)\n    if err != nil {\n        panic(err)\n    }\n\n    // Set up a mutex to lock the goroutine that updates the output\n    var mu sync.Mutex\n    var output = \"\"\n\n    // Loop until the bot is disconnected\n    for {\n        // Check for incoming messages\n        messages, err := ws.Messages()\n        if err != nil {\n            panic(err)\n        }\n\n        // Update the output\n        mu.Lock()\n        output += fmt.Sprintf(\"Received message: %s\\n\", messages[0].Text)\n        mu.Unlock()\n\n        // Sleep for 1 second before checking for the next message\n        select {\n        case <-time.After(1 * time.Second):\n            // Close the channel\n            channels.Close()\n            break\n        default:\n            // Poll for messages again\n            channels = slack.NewChannelsOpenV2Options(channelID)\n            response, err = ws.Poll(channels)\n            if err != nil {\n                panic(err)\n            }\n        }\n    }\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 20.4,
+ "output": "go: finding module for package github.com/slack/go-slack\ngo: b3x imports\n\tgithub.com/slack/go-slack: cannot find module providing package github.com/slack/go-slack: module github.com/slack/go-slack: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\2551a20478cc38bb3caaaaf5b1dba715da87cbd765352f43cf6041074fe57f7c: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

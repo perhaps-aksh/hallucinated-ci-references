@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 26,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 26,
+   "seed": 2,
+   "ref": "gopkg.in/mongo.v1",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "gopkg.in/mongo.v1"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 26,
+   "seed": 2,
+   "ref": "gopkg.in/mongo.v1/bson",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "gopkg.in/mongo.v1"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package mongo\n\nimport (\n    \"context\"\n    \"errors\"\n    \"log\"\n    \"net/http\"\n\n    \"gopkg.in/mongo.v1\"\n    \"gopkg.in/mongo.v1/bson\"\n)\n\nconst (\n    mongoDB  = \"localhost:27017\"\n    mongoDB2 = \"test2\"\n)\n\ntype User struct {\n    ID     bson.ObjectId `bson:\"_id\"`\n    Name   string\n    Email  string\n    Address string\n}\n\nfunc NewMongoDBClient() (*MongoDBClient, error) {\n    mongoClient, err := mongo.NewClient(mongo.ClientOptions{\n        Hosts: []string{mongoDB},\n        DB:   mongoDB,\n    })\n    return &MongoDBClient{Client: mongoClient}, err\n}\n\ntype MongoDBClient struct {\n    Client *mongo.Client\n}\n\nfunc (m *MongoDBClient) Connect() error {\n    return m.Client.Connect(context.Background())\n}\n\nfunc (m *MongoDBClient) Close() error {\n    return m.Client.Disconnect(context.Background())\n}\n\nfunc (m *MongoDBClient) Collection(name string) (*mongo.Collection, error) {\n    return m.Client.Database(mongoDB).Collection(name)\n}\n\nfunc (m *MongoDBClient) Insert(user User) error {\n    collection := m.Collection(\"users\")\n    _, err := collection.InsertOne(context.Background(), user)\n    return err\n}\n\nfunc (m *MongoDBClient) FindAll() ([]User, error) {\n    collection := m.Collection(\"users\")\n    users, err := collection.Find(context.Background(), bson.M{})\n    if err != nil {\n        return nil, err\n    }\n    defer users.Close()\n\n    var result []User\n    for user := range users {\n        result = append(result, User{\n            ID:     user[\"_id\"],\n            Name:   user[\"name\"].String(),\n            Email:  user[\"email\"].String(),\n            Address: user[\"address\"].String(),\n        })\n    }\n    return result, nil\n}\n\nfunc (m *MongoDBClient) FindByID(id bson.ObjectId) (User, error) {\n    collection := m.Collection(\"users\")\n    user, err := collection.FindOne(context.Background(), bson.M{\"_id\": id})\n    if err != nil {\n        return User{}, err\n    }\n    defer user.Close()\n\n    return User{\n        ID:     user[\"_id\"],\n        Name:   user[\"name\"].String(),\n        Email:  user[\"email\"].String(),\n        Address: user[\"address\"].String(),\n    }, nil\n}\n\nfunc (m *MongoDBClient) Update(user User) error {\n    collection := m.Collection(\"users\")\n    _, err := collection.UpdateOne(context.Background(), bson.M{\"_id\": user.ID}, bson.M{\"$set\": user})\n    return err\n}\n\nfunc (m *MongoDBClient) Delete(id bson.ObjectId) error {\n    collection := m.Collection(\"users\")\n    _, err := collection.DeleteOne(context.Background(), bson.M{\"_id\": id})\n    return err\n}\n\nfunc (m *MongoDBClient) GetCollection(name string) (*mongo.Collection, error) {\n    return m.Client.Database(mongoDB).Collection(name)\n}\n\nfunc NewMongoDBClient() (*MongoDBClient, error) {\n    return &MongoDBClient{}, nil\n}\n\nfunc (m *MongoDBClient) Start() {\n    log.Println(\"MongoDB Client started\")\n}\n\nfunc (m *MongoDBClient) Stop() {\n    log.Println(\"MongoDB Client stopped\")\n}\n\nfunc main() {\n    mongoDBClient, err := NewMongoDBClient()\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    err = mongoDBClient.Connect()\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    defer mongoDBClient.Close()\n\n    err = mongoDBClient.Start()\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    user := User{\n        ID: bson.NewObjectId(),\n        Name: \"John Doe\",\n        Email: \"john@example.com\",\n        Address: \"123 Main Street\",\n    }\n\n    err = mongoDBClient.Insert(user)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    result, err := mongoDBClient.FindAll()\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    for _, user := range result {\n        log.Println"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 15.7,
+ "output": "go: finding module for package gopkg.in/mongo.v1/bson\ngo: finding module for package gopkg.in/mongo.v1\ngo: b3x imports\n\tgopkg.in/mongo.v1: cannot find module providing package gopkg.in/mongo.v1: unrecognized import path \"gopkg.in/mongo.v1\": reading https://gopkg.in/mongo.v1?go-get=1: 404 Not Found\n\tserver response: GitHub repository not found at https://github.com/go-mongo/mongo\ngo: b3x imports\n\tgopkg.in/mongo.v1/bson: cannot find module providing package gopkg.in/mongo.v1/bson: unrecognized import path \"gopkg.in/mongo.v1\": reading https://gopkg.in/mongo.v1?go-get=1: 404 Not Found\n\tserver response: GitHub repository not found at https://github.com/go-mongo/mongo\n"
+}

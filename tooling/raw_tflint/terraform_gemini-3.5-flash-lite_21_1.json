@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "terraform",
+ "pi": 21,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 21,
+   "seed": 1,
+   "ref": "hashicorp/helm",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/helm"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 21,
+   "seed": 1,
+   "ref": "hashicorp/kubernetes",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/kubernetes"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_version = \">= 1.0.0\"\n  required_providers {\n    helm = {\n      source  = \"hashicorp/helm\"\n      version = \"~> 2.12.0\"\n    }\n    kubernetes = {\n      source  = \"hashicorp/kubernetes\"\n      version = \"~> 2.27.0\"\n    }\n  }\n}\n\nvariable \"namespace\" {\n  type        = string\n  default     = \"monitoring\"\n  description = \"Namespace to install the Prometheus monitoring stack.\"\n}\n\nvariable \"release_name\" {\n  type        = string\n  default     = \"prometheus-stack\"\n  description = \"Helm release name for kube-prometheus-stack.\"\n}\n\nresource \"kubernetes_namespace\" \"monitoring\" {\n  metadata {\n    name = var.namespace\n  }\n}\n\nresource \"helm_release\" \"prometheus_stack\" {\n  name       = var.release_name\n  repository = \"https://prometheus-community.github.io/helm-charts\"\n  chart      = \"kube-prometheus-stack\"\n  version    = \"56.6.2\"\n  namespace  = kubernetes_namespace.monitoring.metadata[0].name\n\n  values = [\n    <<-EOT\n    prometheus:\n      prometheusSpec:\n        retention: \"10d\"\n        storageSpec:\n          volumeClaimTemplate:\n            spec:\n              accessModes: [\"ReadWriteOnce\"]\n              resources:\n                requests:\n                  storage: 50Gi\n\n    grafana:\n      enabled: true\n      adminPassword: \"prom-operator-password\"\n      service:\n        type: ClusterIP\n\n    alertmanager:\n      alertmanagerSpec:\n        storage:\n          volumeClaimTemplate:\n            spec:\n              accessModes: [\"ReadWriteOnce\"]\n              resources:\n                requests:\n                  storage: 10Gi\n    EOT\n  ]\n}\n\noutput \"grafana_namespace\" {\n  value       = kubernetes_namespace.monitoring.metadata[0].name\n  description = \"The namespace where Grafana and Prometheus are deployed.\"\n}\n\noutput \"grafana_service\" {\n  value       = \"${var.release_name}-grafana.${var.namespace}.svc.cluster.local\"\n  description = \"Internal Kubernetes DNS name for Grafana.\"\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 1.3,
+ "output": ""
+}

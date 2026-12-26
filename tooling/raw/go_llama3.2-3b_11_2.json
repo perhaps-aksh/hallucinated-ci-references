@@ -1,0 +1,52 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 11,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 2,
+   "ref": "github.com/jackc/pgx/v4",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jackc/pgx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 2,
+   "ref": "github.com/jackc/pgx/v4/stdlib/postgres",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/jackc/pgx"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 11,
+   "seed": 2,
+   "ref": "go.sqlx",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "go.sqlx"
+  }
+ ],
+ "files": [
+  [
+   "p1/file.go",
+   "package repository\n\nimport (\n    \"context\"\n    \"database/sql\"\n    \"log\"\n\n    \"github.com/jackc/pgx/v4\"\n    \"github.com/jackc/pgx/v4/stdlib/postgres\"\n    \"go.sqlx\"\n)\n\n// Config contains the database configuration\ntype Config struct {\n    Host     string\n    Port     int\n    User     string\n    Password string\n    Database string\n    SSLMode  string\n}\n\n// NewDatabase creates a new database connection\nfunc NewDatabase(config Config) (db *sql.DB) {\n    connStr := fmt.Sprintf(\"host=%s port=%d user=%s password=%s dbname=%s sslmode=%s\",\n        config.Host, config.Port, config.User, config.Password, config.Database, config.SSLMode)\n    db, err := pgx.Connect(context.Background(), connStr)\n    if err != nil {\n        log.Fatal(err)\n    }\n    return\n}\n\n// PostgresDB represents a Postgres database connection\ntype PostgresDB struct {\n    DB *sql.DB\n}\n\n// NewPostgresDB creates a new Postgres database connection\nfunc NewPostgresDB(config Config) (*PostgresDB, error) {\n    db := NewDatabase(config)\n    if db == nil {\n        return nil, fmt.Errorf(\"failed to create database connection\")\n    }\n    return &PostgresDB{DB: db}, nil\n}\n\n// NewMigration creates a new Postgres migration\nfunc NewMigration(db *PostgresDB) (*postgres.Migration, error) {\n    return postgres.NewMigration(db.DB)\n}\n\n// Migrate migrates the database\nfunc (r *PostgresDB) Migrate(ctx context.Context, m *postgres.Migration) error {\n    return m.Run(ctx)\n}\n\n// Rollback rolls back the database\nfunc (r *PostgresDB) Rollback(ctx context.Context, m *postgres.Migration) error {\n    return m.Rollback(ctx)\n}\n\n// Query performs a SQL query\nfunc (r *PostgresDB) Query(ctx context.Context, query string, args ...interface{}) (*sql.Row, error) {\n    return r.DB.QueryContext(ctx, query, args...)\n}\n\n// Scan scans a row\nfunc (r *PostgresDB) Scan(ctx context.Context, row *sql.Row, dest interface{}) error {\n    return row.Scan(dest)\n}\n\n// Close closes the database connection\nfunc (r *PostgresDB) Close() {\n    r.DB.Close()\n}\n"
+  ],
+  [
+   "p2/file.go",
+   "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n\n    \"github.com/jackc/pgx/v4\"\n    \"github.com/jackc/pgx/v4/stdlib/postgres\"\n    \"go.sqlx\"\n)\n\nfunc main() {\n    config := Config{\n        Host:     \"localhost\",\n        Port:     5432,\n        User:     \"postgres\",\n        Password: \"postgres\",\n        Database: \"example\",\n        SSLMode:  \"disable\",\n    }\n\n    db, err := NewPostgresDB(config)\n    if err != nil {\n        log.Fatal(err)\n    }\n    defer db.Close()\n\n    migration, err := NewMigration(db)\n    if err != nil {\n        log.Fatal(err)\n    }\n    defer migration.Close()\n\n    if err := migration.Migrate(context.Background(), &postgres.Migration{\n        Up: []string{\"CREATE TABLE users (id SERIAL PRIMARY KEY, name VARCHAR(255))\"},\n        Down: []string{\"DROP TABLE users\"},\n    }); err != nil {\n        log.Fatal(err)\n    }\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 189.1,
+ "output": "go: finding module for package go.sqlx\ngo: finding module for package github.com/jackc/pgx/v4\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/postgres\ngo: downloading github.com/jackc/pgx v3.6.2+incompatible\ngo: downloading github.com/jackc/pgx/v4 v4.18.3\ngo: found github.com/jackc/pgx/v4 in github.com/jackc/pgx/v4 v4.18.3\ngo: downloading github.com/jackc/pgio v1.0.0\ngo: downloading github.com/jackc/pgconn v1.14.3\ngo: downloading github.com/gofrs/uuid v4.0.0+incompatible\ngo: downloading github.com/shopspring/decimal v1.2.0\ngo: downloading github.com/jackc/pgproto3/v2 v2.3.3\ngo: downloading github.com/cockroachdb/apd v1.1.0\ngo: downloading github.com/jackc/pgtype v1.14.0\ngo: downloading github.com/jackc/chunkreader/v2 v2.0.1\ngo: downloading golang.org/x/crypto v0.20.0\ngo: downloading golang.org/x/text v0.14.0\ngo: downloading github.com/jackc/pgpassfile v1.0.0\ngo: downloading github.com/jackc/pgservicefile v0.0.0-20221227161230-091c0ba34f0a\ngo: downloading github.com/lib/pq v1.10.2\ngo: finding module for package go.sqlx\ngo: finding module for package github.com/jackc/pgx/v4/stdlib/postgres\ngo: b3x/p1 imports\n\tgithub.com/jackc/pgx/v4/stdlib/postgres: module github.com/jackc/pgx/v4@latest found (v4.18.3), but does not contain package github.com/jackc/pgx/v4/stdlib/postgres\ngo: b3x/p1 imports\n\tgo.sqlx: cannot find module providing package go.sqlx: unrecognized import path \"go.sqlx\": https fetch: Get \"https://go.sqlx/?go-get=1\": dial tcp: lookup go.sqlx: no such host\n"
+}

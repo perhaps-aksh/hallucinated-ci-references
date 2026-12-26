@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "terraform",
+ "pi": 13,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 13,
+   "seed": 2,
+   "ref": "confluentinc/confluent",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "confluentinc/confluent"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_version = \">= 1.5.0\"\n  required_providers {\n    confluentcloud = {\n      source  = \"confluentinc/confluent\"\n      version = \"~> 2.18.0\"\n    }\n  }\n}\n\nvariable \"confluent_cloud_api_key\" {\n  type        = string\n  description = \"Confluent Cloud API Key\"\n  sensitive   = true\n}\n\nvariable \"confluent_cloud_api_secret\" {\n  type        = string\n  description = \"Confluent Cloud API Secret\"\n  sensitive   = true\n}\n\nvariable \"environment_name\" {\n  type        = string\n  description = \"Name of the Confluent Environment\"\n  default     = \"production-env\"\n}\n\nvariable \"kafka_cluster_name\" {\n  type        = string\n  description = \"Name of the Kafka Cluster\"\n  default     = \"basic-kafka-cluster\"\n}\n\nvariable \"aws_region\" {\n  type        = string\n  description = \"AWS Region for the cluster\"\n  default     = \"us-east-1\"\n}\n\nprovider \"confluentcloud\" {\n  cloud_api_key    = var.confluent_cloud_api_key\n  cloud_api_secret = var.confluent_cloud_api_secret\n}\n\nresource \"confluent_environment\" \"env\" {\n  display_name = var.environment_name\n}\n\nresource \"confluent_kafka_cluster\" \"cluster\" {\n  display_name = var.kafka_cluster_name\n  availability = \"SINGLE_ZONE\"\n  cloud        = \"AWS\"\n  region       = var.aws_region\n  basic {}\n\n  environment {\n    id = confluent_environment.env.id\n  }\n}\n\noutput \"kafka_cluster_id\" {\n  value       = confluent_kafka_cluster.cluster.id\n  description = \"The ID of the Kafka Cluster\"\n}\n\noutput \"kafka_cluster_endpoint\" {\n  value       = confluent_kafka_cluster.cluster.bootstrap_endpoint\n  description = \"The bootstrap endpoint of the Kafka Cluster\"\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 3.0,
+ "output": "1 issue(s) found:\n\nWarning: Missing version constraint for provider \"confluent\" in `required_providers` (terraform_required_providers)\n\n  on f1.tf line 50:\n  50: resource \"confluent_kafka_cluster\" \"cluster\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\n"
+}

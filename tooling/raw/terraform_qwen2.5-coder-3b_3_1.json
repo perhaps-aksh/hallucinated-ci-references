@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 3,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 3,
+   "seed": 1,
+   "ref": "hashicorp/azurerm/latest",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "hashicorp/azurerm/latest"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"azurerm\" {\n  features {}\n}\n\nmodule \"aks\" {\n  source = \"hashicorp/azurerm/latest\"\n\n  name = \"aks-cluster\"\n  resource_group_name = \"aks-rg\"\n  location = \"eastus\"\n  dns_prefix = \"aks-dns\"\n\n  node_count = 3\n\n  kubernetes_version = \"1.24.0\"\n\n  network_policy = \"azure\"\n\n  default_node_pool {\n    vm_size = \"Standard_D2s_v3\"\n    vm_priority = \"dedicated\"\n\n    os_type = \"Linux\"\n\n    os_disk {\n      os_type = \"Linux\"\n      disk_size_gb = 30\n    }\n  }\n}\n\nmodule \"acr\" {\n  source = \"hashicorp/azurerm/latest\"\n\n  name = \"aks-acr\"\n  resource_group_name = \"aks-rg\"\n  location = \"eastus\"\n  sku = \"Basic\"\n  admin_enabled = true\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 5.5,
+ "output": "Initializing modules...\n\nError: Module not found\n\n  on f1.tf line 5:\n   5: module \"aks\" {\n\nModule \"aks\" (from f1.tf:5) cannot be found in the module registry at\nregistry.terraform.io.\n\nError: Module not found\n\n  on f1.tf line 32:\n  32: module \"acr\" {\n\nModule \"acr\" (from f1.tf:32) cannot be found in the module registry at\nregistry.terraform.io.\n"
+}

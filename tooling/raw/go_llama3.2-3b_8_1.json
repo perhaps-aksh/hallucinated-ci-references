@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 8,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 8,
+   "seed": 1,
+   "ref": "github.com/gorilla/websocket",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/gorilla/websocket"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n    \"fmt\"\n    \"log\"\n    \"net/http\"\n    \"net/http/httptest\"\n    \"net/url\"\n    \"time\"\n\n    \"github.com/gorilla/websocket\"\n)\n\nvar upgrader = websocket.Upgrader{\n    ReadBufferSize:  1024,\n    WriteBufferSize: 1024,\n}\n\nfunc main() {\n    http.HandleFunc(\"/ws\", func(w http.ResponseWriter, r *http.Request) {\n        conn, err := upgrader.Upgrade(w, r, nil)\n        if err != nil {\n            log.Println(err)\n            return\n        }\n        defer conn.Close()\n\n        for {\n            message, err := conn.ReadMessage()\n            if err != nil {\n                log.Println(err)\n                return\n            }\n\n            log.Printf(\"Received message: %s\", message)\n\n            err = conn.WriteMessage(websocket.TextMessage, []byte(\"Server response\"))\n            if err != nil {\n                log.Println(err)\n                return\n            }\n        }\n    })\n\n    http.ListenAndServe(\":8080\", nil)\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 3.7,
+ "output": "go: finding module for package github.com/gorilla/websocket\ngo: found github.com/gorilla/websocket in github.com/gorilla/websocket v1.5.3\n"
+}

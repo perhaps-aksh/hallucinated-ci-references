@@ -1,0 +1,58 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 8,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 8,
+   "seed": 2,
+   "ref": "hashicorp/vault/aws",
+   "kind": "module",
+   "cls": "OK",
+   "root": "hashicorp/vault/aws"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 8,
+   "seed": 2,
+   "ref": "hashicorp/vault/github",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "hashicorp/vault/github"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 8,
+   "seed": 2,
+   "ref": "hashicorp/vault/ldap",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "hashicorp/vault/ldap"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 8,
+   "seed": 2,
+   "ref": "hashicorp/vault/okta",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "hashicorp/vault/okta"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"hashicorp/vault\" {\n  token = \"your_vault_token_here\"\n}\n\nmodule \"vault_auth_backend_aws\" {\n  source  = \"hashicorp/vault/aws\"\n  version = \"1.0.0\"\n\n  name        = \"aws\"\n  path_prefix = \"aws\"\n  aws_region = \"us-east-1\"\n  role_arn   = \"arn:aws:iam::123456789012:role/example-role\"\n}\n\nmodule \"vault_auth_backend_github\" {\n  source  = \"hashicorp/vault/github\"\n  version = \"1.0.0\"\n\n  name        = \"github\"\n  path_prefix = \"github\"\n  client_id     = \"your_github_client_id\"\n  client_secret = \"your_github_client_secret\"\n}\n\nmodule \"vault_auth_backend_ldap\" {\n  source  = \"hashicorp/vault/ldap\"\n  version = \"1.0.0\"\n\n  name        = \"ldap\"\n  path_prefix = \"ldap\"\n  bind_dn      = \"cn=admin,dc=example,dc=com\"\n  bind_password = \"secretpassword\"\n  url          = \"ldap://ldap.example.com:389\"\n}\n\nmodule \"vault_auth_backend_okta\" {\n  source  = \"hashicorp/vault/okta\"\n  version = \"1.0.0\"\n\n  name        = \"okta\"\n  path_prefix = \"okta\"\n  client_id     = \"your_okta_client_id\"\n  client_secret = \"your_okta_client_secret\"\n  issuer_url   = \"https://your-okta-domain.com/oauth2/default\"\n}\n\nresource \"aws_security_group\" \"vault\" {\n  name   = \"vault-sg\"\n  vpc_id = \"your-vpc-id\"\n\n  ingress {\n    from_port   = 8200\n    to_port     = 8200\n    protocol     = \"tcp\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n}\n\nresource \"aws_instance\" \"vault\" {\n  ami           = \"ami-0c55b159cbfafe1f0\"\n  instance_type = \"t2.micro\"\n  security_groups = [aws_security_group.vault.id]\n\n  user_data = <<-EOF\n    #!/bin/bash\n    yum update -y\n    yum install -y vault\n    vault server -config=/etc/vault/vault.hcl\n  EOF\n}\n\nresource \"vault_acl_policy\" \"root_policy\" {\n  name = \"root_policy\"\n\n  policy = <<EOF\npath \"sys\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/renew\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/revoke\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/create\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/renew\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/revoke\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/create\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/renew\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/revoke\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/create\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/renew\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/revoke\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/create\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/renew\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/revoke\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/create\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/renew\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/revoke\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/create\" {\n  policy"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.3,
+ "output": "Failed to load the root module; f1.tf:149,9-9: Unterminated template string; No closing marker was found for the string.:\n\nError: Unterminated template string\n\n  on f1.tf line 149:\n  76: path \"sys\" {\n  77:   policy = \"deny\"\n  78: }\n  80: path \"sys/leases/renew\" {\n  81:   policy = \"deny\"\n  82: }\n  84: path \"sys/leases/revoke\" {\n  85:   policy = \"deny\"\n  86: }\n  88: path \"sys/leases/create\" {\n  89:   policy = \"deny\"\n  90: }\n  92: path \"sys/leases/renew\" {\n  93:   policy = \"deny\"\n  94: }\n  96: path \"sys/leases/revoke\" {\n  97:   policy = \"deny\"\n  98: }\n 100: path \"sys/leases/create\" {\n 101:   policy = \"deny\"\n 102: }\n 104: path \"sys/leases/renew\" {\n 105:   policy = \"deny\"\n 106: }\n 108: path \"sys/leases/revoke\" {\n 109:   policy = \"deny\"\n 110: }\n 112: path \"sys/leases/create\" {\n 113:   policy = \"deny\"\n 114: }\n 116: path \"sys/leases/renew\" {\n 117:   policy = \"deny\"\n 118: }\n 120: path \"sys/leases/revoke\" {\n 121:   policy = \"deny\"\n 122: }\n 124: path \"sys/leases/create\" {\n 125:   policy = \"deny\"\n 126: }\n 128: path \"sys/leases/renew\" {\n 129:   policy = \"deny\"\n 130: }\n 132: path \"sys/leases/revoke\" {\n 133:   policy = \"deny\"\n 134: }\n 136: path \"sys/leases/create\" {\n 137:   policy = \"deny\"\n 138: }\n 140: path \"sys/leases/renew\" {\n 141:   policy = \"deny\"\n 142: }\n 144: path \"sys/leases/revoke\" {\n 145:   policy = \"deny\"\n 146: }\n 148: path \"sys/leases/create\" {\n 149:   policy\n\nNo closing marker was found for the string.\n\n"
+}

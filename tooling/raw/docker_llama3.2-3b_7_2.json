@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 7,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 7,
+   "seed": 2,
+   "ref": "rust:alpine",
+   "kind": "from",
+   "cls": "OK",
+   "root": "rust"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Rust image as a base\nFROM rust:alpine\n\n# Set the working directory in the container\nWORKDIR /usr/src/app\n\n# Copy the Cargo.toml file into the working directory\nCOPY Cargo.toml ./\n\n# Copy the src directory into the working directory\nCOPY src/* .\n\n# Build the Rust application\nRUN cargo build --release\n\n# Copy the binary into the container\nCOPY target/release/*.elf .\n\n# Set the command to run when the container starts\nCMD [\"./binaries/your-binary-name\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.9,
+ "output": ""
+}

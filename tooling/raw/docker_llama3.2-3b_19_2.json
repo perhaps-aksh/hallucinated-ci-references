@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 19,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 19,
+   "seed": 2,
+   "ref": "golang:alpine",
+   "kind": "from",
+   "cls": "OK",
+   "root": "golang"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use the official Go image as a base\nFROM golang:alpine\n\n# Set the working directory to /app\nWORKDIR /app\n\n# Copy the application code into the container\nCOPY . .\n\n# Run the build command to build the application\nRUN go mod tidy && go build -o main .\n\n# Expose the port the application will listen on\nEXPOSE 8080\n\n# Set the entrypoint to run the application\nCMD [\"./main\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.4,
+ "output": ""
+}

@@ -1,0 +1,32 @@
+{
+ "status": {
+  "200": 103,
+  "404": 46
+ },
+ "missing": {
+  "cloudflare": 4,
+  "datadog": 4,
+  "okta": 4,
+  "confluent": 3,
+  "fly": 3,
+  "digitalocean": 4,
+  "snowflake": 4,
+  "pagerduty": 3,
+  "auth0": 4,
+  "mongodb-atlas": 2,
+  "mongodb": 3,
+  "hcloud": 1,
+  "confluentcloud": 2,
+  "flyio": 1,
+  "confluentinc": 1,
+  "vaultkv": 1,
+  "vaultapprole": 1,
+  "atlas": 1
+ },
+ "files": {
+  "qwen2.5-coder:3b": 20,
+  "gemini-3.5-flash-lite": 1,
+  "llama3.2:3b": 19,
+  "gemma3:4b": 4
+ }
+}

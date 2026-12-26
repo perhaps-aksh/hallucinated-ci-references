@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 13,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 13,
+   "seed": 2,
+   "ref": "timkendrick/dotnet-check-stale-issues@v1.0.0",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "timkendrick/dotnet-check-stale-issues"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Close stale issues\n\non:\n  schedule:\n    - cron: '0 0 * * *' # Run daily at midnight\n  issues:\n    types: [opened, edited]\n\njobs:\n  close-stale-issues:\n    runs-on: ubuntu-latest\n\n    steps:\n      - name: Check for stale issues\n        uses: timkendrick/dotnet-check-stale-issues@v1.0.0\n        with:\n          github-token: ${{ secrets.GITHUB_TOKEN }}\n          stale-issue-days: 90\n          milestone: \"\"  # Optional: specify a milestone to check\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 1.0,
+ "output": ""
+}

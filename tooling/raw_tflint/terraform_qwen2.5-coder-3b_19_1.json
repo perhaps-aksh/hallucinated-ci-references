@@ -1,0 +1,48 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 19,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 19,
+   "seed": 1,
+   "ref": "digitalocean/db/latest",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "digitalocean/db/latest"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 19,
+   "seed": 1,
+   "ref": "digitalocean/droplet/latest",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "digitalocean/droplet/latest"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 19,
+   "seed": 1,
+   "ref": "digitalocean/firewall/latest",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "digitalocean/firewall/latest"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"digitalocean\" {\n  token = \"YOUR_DIGITALOCEAN_TOKEN\"\n}\n\nmodule \"droplet\" {\n  source = \"digitalocean/droplet/latest\"\n  name   = \"my-droplet\"\n  region  = \"nyc3\"\n  size   = \"s-1vcpu-1gb\"\n  image  = \"ubuntu-22-04-x64\"\n  tags   = [\"web\"]\n}\n\nmodule \"firewall\" {\n  source = \"digitalocean/firewall/latest\"\n  name   = \"my-firewall\"\n  droplet_ids = [\n    module.droplet.id\n  ]\n  rules = [\n    {\n      protocol = \"tcp\"\n      port_range = \"22\"\n      destination_addresses = [\"0.0.0.0/0\"]\n    },\n    {\n      protocol = \"tcp\"\n      port_range = \"80\"\n      destination_addresses = [\"0.0.0.0/0\"]\n    }\n  ]\n}\n\nmodule \"managed_database\" {\n  source = \"digitalocean/db/latest\"\n  name      = \"my-managed-db\"\n  region    = \"nyc3\"\n  plan      = \"db.tiny\"\n  type      = \"postgres\"\n  version   = \"13\"\n  admin_user = \"admin\"\n  admin_password = \"securepassword\"\n  tags     = [\"database\"]\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 1.1,
+ "output": "4 issue(s) found:\n\nWarning: Missing version constraint for provider \"digitalocean\" in `required_providers` (terraform_required_providers)\n\n  on f1.tf line 1:\n   1: provider \"digitalocean\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\nWarning: module \"droplet\" should specify a version (terraform_module_version)\n\n  on f1.tf line 5:\n   5: module \"droplet\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_module_version.md\n\nWarning: module \"firewall\" should specify a version (terraform_module_version)\n\n  on f1.tf line 14:\n  14: module \"firewall\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_module_version.md\n\n"
+}

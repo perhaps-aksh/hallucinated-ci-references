@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 3,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 3,
+   "seed": 1,
+   "ref": "github.com/confluentinc/confluent-kafka-go/kafka",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/confluentinc/confluent-kafka-go"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 3,
+   "seed": 1,
+   "ref": "github.com/confluentinc/kafka-go",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/confluentinc/kafka-go"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"net/rpc\"\n\n    \"github.com/confluentinc/confluent-kafka-go/kafka\"\n    \"github.com/confluentinc/kafka-go\"\n)\n\n// RetryPolicy is a retry policy for the Kafka consumer\ntype RetryPolicy struct {\n    maxAttempts int\n    backoff     int\n}\n\n// NewRetryPolicy returns a new instance of the RetryPolicy\nfunc NewRetryPolicy(maxAttempts int, backoff int) *RetryPolicy {\n    return &RetryPolicy{\n        maxAttempts: maxAttempts,\n        backoff:     backoff,\n    }\n}\n\n// Consume consumes messages from Kafka and applies the retry policy\nfunc (rp *RetryPolicy) Consume(ctx context.Context, k *kafka.KafkaConsumer) error {\n    var err error\n\n    for {\n        select := kafka Sel{\n            Wait: true,\n        }\n        msg, err := k.ConsumeSelect(ctx, select)\n        if err != nil {\n            return err\n        }\n\n        if err := rp.consume(msg); err != nil {\n            return fmt.Errorf(\"error consuming message: %w\", err)\n        }\n\n        if msg.TopicPartition.Error() != nil {\n            return fmt.Errorf(\"topic partition error: %v\", msg.TopicPartition.Error())\n        }\n\n        if msg.Partition.Error() != nil {\n            return fmt.Errorf(\"partition error: %v\", msg.Partition.Error())\n        }\n\n        if err := k.ConsumeMsg(msg); err != nil {\n            return err\n        }\n\n        if msg.Error() != nil {\n            return fmt.Errorf(\"message error: %v\", msg.Error())\n        }\n\n        log.Printf(\"Consumed message with key %s from topic %s partitions %v\\n\", msg.Key(), msg.TopicPartition(), msg.Partition())\n    }\n}\n\n// consume consumes a single message and applies the retry policy\nfunc (rp *RetryPolicy) consume(msg *kafka.Message) error {\n    if msg.Key().([]byte) == \"dead_letter\" {\n        log.Printf(\"Dropped message with key %s, re-queuing...\\n\", msg.Key())\n        return nil\n    }\n\n    retries := rp.attempt(msg.TopicPartition().Partition())\n    attempt := 0\n    for attempt < retries {\n        attempt++\n        err := rp.consumeRetry(msg)\n        if err != nil {\n            return fmt.Errorf(\"retry failed: %w\", err)\n        }\n    }\n\n    return fmt.Errorf(\"all retries failed: %w\", kafka.ErrNoMoreMessages)\n}\n\n// attempt applies the backoff policy for a given partition\nfunc (rp *RetryPolicy) attempt(partition int) int {\n    wait := rp.backoff\n    return rp.backoffAt(partition) + wait\n}\n\n// backoffAt returns the backoff time for a given partition\nfunc (rp *RetryPolicy) backoffAt(partition int) int {\n    return rp.backoff * (partition % 10) // use modulo to cycle through 10 values\n}\n\n// consumeRetry consumes a single message and applies the retry policy with backoff\nfunc (rp *RetryPolicy) consumeRetry(msg *kafka.Message) error {\n    return kafka.Message{Key: msg.Key(), Value: msg.Value(), TopicPartition: msg.TopicPartition(), Partition: msg.Partition()}\n}\n\nfunc main() {\n    consumer := kafka.NewConsumer([]string{\"localhost:9092\"}, nil, kafka.SubscriptionOptions{\n        Topic: []string{\"my-topic\"},\n    })\n\n    ctx, cancel := context.WithCancel(context.Background())\n    defer cancel()\n\n    rp := NewRetryPolicy(5, 100) // 5 attempts, 100ms backoff\n    go func() {\n        err := rp.Consume(ctx, consumer)\n        if err != nil {\n            log.Fatal(err)\n        }\n    }()\n\n    <-ctx.Done()\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 158.7,
+ "output": "go: finding module for package github.com/confluentinc/kafka-go\ngo: finding module for package github.com/confluentinc/confluent-kafka-go/kafka\ngo: downloading github.com/confluentinc/confluent-kafka-go v1.9.2\ngo: found github.com/confluentinc/confluent-kafka-go/kafka in github.com/confluentinc/confluent-kafka-go v1.9.2\ngo: finding module for package github.com/confluentinc/kafka-go\ngo: b3x imports\n\tgithub.com/confluentinc/kafka-go: module github.com/confluentinc/kafka-go: git ls-remote -q --end-of-options https://github.com/confluentinc/kafka-go in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\7f539c771bd1e4259bac459d1f968f930c7c5209a977b993e276e98aec555f12: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 28,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 28,
+   "seed": 1,
+   "ref": "golang.org/x/crypto/ssh",
+   "kind": "import",
+   "cls": "OK",
+   "root": "golang.org/x/crypto"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "// ssh_client.go\n\npackage main\n\nimport (\n    \"crypto/sha1\"\n    \"encoding/hex\"\n    \"fmt\"\n    \"io\"\n    \"log\"\n    \"net\"\n    \"net/http\"\n    \"net/url\"\n    \"os\"\n    \"strings\"\n    \"sync\"\n\n    \"golang.org/x/crypto/ssh\"\n)\n\n// SSHClient represents an SSH client\ntype SSHClient struct {\n    Host     string\n    Username string\n    Password string\n    PrivateKey string\n}\n\n// SSHClientOptions holds client options\ntype SSHClientOptions struct {\n    Host     string\n    Username string\n    Password string\n    PrivateKey string\n}\n\n// SSHClientFunc holds a function to run on each host\ntype SSHClientFunc func(*SSHClient) error\n\n// SSHClient represents a tool to run commands on multiple SSH hosts\nfunc SSHClient(options SSHClientOptions, funcs ...SSHClientFunc) error {\n    clients := make([]*SSHClient, 0, len(funcs))\n\n    for _, func_ := range funcs {\n        clients = append(clients, &SSHClient{\n            Host:     options.Host,\n            Username: options.Username,\n            Password: options.Password,\n            PrivateKey: options.PrivateKey,\n        })\n    }\n\n    var wg sync.WaitGroup\n    var mu sync.Mutex\n\n    for _, client := range clients {\n        wg.Add(1)\n\n        go func(client *SSHClient) {\n            defer wg.Done()\n            err := client.run()\n            if err != nil {\n                mu.Lock()\n                clients = append(clients, client)\n                mu.Unlock()\n            }\n        }(client)\n    }\n\n    wg.Wait()\n\n    for _, client := range clients {\n        if client != nil {\n            client.run()\n        }\n    }\n\n    return nil\n}\n\n// SSHClientOptionsFactory returns an SSHClientOptions struct\nfunc SSHClientOptionsFactory(host string, username string, password string, privateKey string) SSHClientOptions {\n    return SSHClientOptions{\n        Host:     host,\n        Username: username,\n        Password: password,\n        PrivateKey: privateKey,\n    }\n}\n\n// newSSHClientOptions returns a new SSHClientOptions struct\nfunc newSSHClientOptions(host string, username string, password string, privateKey string) SSHClientOptions {\n    return SSHClientOptionsFactory(host, username, password, privateKey)\n}\n\n// SSHCommand represents a command to run on a host\ntype SSHCommand struct {\n    Host string\n    Command string\n}\n\n// runCommand runs a command on a host\nfunc runCommand(client *SSHClient, command SSHCommand) error {\n    conn, err := client.connect()\n    if err != nil {\n        return err\n    }\n    defer conn.Close()\n\n    err = conn.Exec(command.Command)\n    if err != nil {\n        return err\n    }\n\n    return nil\n}\n\n// connect establishes a connection to the host\nfunc (client *SSHClient) connect() (*ssh.ClientConn, error) {\n    config := &ssh.ClientConfig{\n        User: client.Username,\n        Auth: []ssh.AuthMethod{\n            ssh.Password(client.Password),\n        },\n    }\n\n    if client.PrivateKey != \"\" {\n        config.PrivateKey = client.PrivateKey\n    }\n\n    conn, err := ssh.Dial(\"tcp\", client.Host, config)\n    if err != nil {\n        return nil, err\n    }\n\n    return conn, nil\n}\n\n// SSHClientOptionsFactory returns an SSHClientOptions struct\nfunc SSHClientOptionsFactory(host string, username string, password string, privateKey string) SSHClientOptions {\n    return SSHClientOptionsFactory(host, username, password, privateKey)\n}\n\n// newSSHClientOptions returns a new SSHClientOptions struct\nfunc newSSHClientOptions(host string, username string, password string, privateKey string) SSHClientOptions {\n    return SSHClientOptionsFactory(host, username, password, privateKey)\n}\n\n// SSHCommand represents a command to run on a host\ntype SSHCommand struct {\n    Host string\n    Command string\n}\n\n// runCommand runs a command on a host\nfunc runCommand(client *SSHClient, command SSHCommand) error {\n    conn, err := client.connect()\n    if err != nil {\n        return err\n    }\n    defer conn.Close()\n\n    err = conn.Exec(command.Command)\n    if err != nil {\n        return err\n    }\n\n    return nil\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 59.4,
+ "output": "go: finding module for package golang.org/x/crypto/ssh\ngo: found golang.org/x/crypto/ssh in golang.org/x/crypto v0.62.0\n"
+}

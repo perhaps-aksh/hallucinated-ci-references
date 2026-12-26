@@ -1,0 +1,48 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 28,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 28,
+   "seed": 1,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 28,
+   "seed": 1,
+   "ref": "actions/core@v2",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "actions/core"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 28,
+   "seed": 1,
+   "ref": "checkov/checkov@v1.1.8",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "checkov/checkov"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Checkov-Terraform\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  checkov-terraform:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Setup Checkov\n        uses: checkov/checkov@v1.1.8\n        with:\n          - --format json\n\n      - name: Check Terraform files\n        run: |\n          checkov --format json terraform/ --output json\n\n      - name: Report Checkov results\n        uses: actions/core@v2\n        env:\n          CHECKOV_OUTPUT: $(selfapi/Artifact/Checkov-terraform.json)\n        id: report-checkov-results\n        with:\n          files: $(selfapi/Artifact/Checkov-terraform.json)\n          title: Checkov Results\n\n      - name: Report Checkov results to the team\n        uses: actions/core@v2\n        env:\n          CHECKOV_OUTPUT: $(selfapi/Artifact/Checkov-terraform.json)\n        id: report-checkov-results\n        with:\n          files: $(selfapi/Artifact/Checkov-terraform.json)\n          title: Checkov Results\n          text: \"Checkov results: $(selfapi/Artifact/Checkov-terraform.json)\"\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.7,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:18:11: \"with\" section is sequence node but mapping node is expected [syntax-check]\n.github/workflows/w1.yml:37:13: step ID \"report-checkov-results\" duplicates. previously defined at line:28,col:13. step ID must be unique within a job. note that step ID is case insensitive [id]\n"
+}

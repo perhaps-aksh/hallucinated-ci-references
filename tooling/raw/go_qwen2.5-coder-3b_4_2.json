@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "go",
+ "pi": 4,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 4,
+   "seed": 2,
+   "ref": "github.com/go-telegram-bot-api/telegrambot/v5",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/go-telegram-bot-api/telegrambot"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"log\"\n\n\t\"github.com/go-telegram-bot-api/telegrambot/v5\"\n)\n\nfunc main() {\n\t// Create a Telegram Bot API bot and store it in a variable bot\n\tbot, err := tgbotapi.NewBotAPI(\"YOUR_BOT_TOKEN\")\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\tlog.Printf(\"Authorized on account %s\", bot.Self.UserName)\n\n\t// Create a new UpdateConfig and set the UpdateType to Message\n\tu := tgbotapi.NewUpdate(0)\n\tu.Timeout = 60\n\n\t// Get the bot's updates channel\n\tupdates := bot.ListenForUpdates(u)\n\n\t// Start an infinite loop to handle updates\n\tfor update := range updates {\n\t\t// Check if the update is from a chat\n\t\tif update.Message != nil {\n\t\t\t// Check if the message is text\n\t\t\tif update.Message.IsText() {\n\t\t\t\t// Send a response message\n\t\t\t\t_, err := bot.Send(tgbotapi.NewMessage(update.Message.Chat.ID, \"Hello! How can I help you today?\"))\n\t\t\t\tif err != nil {\n\t\t\t\t\tlog.Printf(\"Failed to send message: %v\", err)\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 22.3,
+ "output": "go: finding module for package github.com/go-telegram-bot-api/telegrambot/v5\ngo: b3x imports\n\tgithub.com/go-telegram-bot-api/telegrambot/v5: cannot find module providing package github.com/go-telegram-bot-api/telegrambot/v5: module github.com/go-telegram-bot-api/telegrambot/v5: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\99c6ebf178a629d1eb71281ea1a332cc538ddd90efc3c8d15d54703ffee2e90a: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

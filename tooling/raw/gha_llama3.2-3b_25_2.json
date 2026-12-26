@@ -1,0 +1,46 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 25,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 25,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 25,
+   "seed": 2,
+   "ref": "ad_m/pullrequest-test-report-upload@v1",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "ad_m/pullrequest-test-report-upload"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Playwright E2E Tests\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  e2e-tests:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Install dependencies\n        run: |\n          npm install\n\n      - name: Run Playwright E2E tests\n        run: |\n          npm run e2e\n\n      - name: Upload test report\n        uses: ad_m/pullrequest-test-report-upload@v1\n        with:\n          token: ${{ secrets.GITHUB_TOKEN }}\n          repository: ${{ github.repository }}\n          branch: ${{ github.event.repository_branch }}\n"
+  ],
+  [
+   ".github/workflows/w2.yml",
+   "# e2e/_playwright.config.js\nmodule.exports = {\n  // Your test configuration\n  // https://playwright.dev/docs/api-reference#configuration\n};\n"
+  ],
+  [
+   ".github/workflows/w3.yml",
+   "# e2e/ playwright.config.js\nconst { configure } = require('@playwright/test');\n\nconfigure({\n  // Your test configuration\n  // https://playwright.dev/docs/api-reference#configuration\n});\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.7,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w2.yml:2:1: \"jobs\" section is missing in workflow [syntax-check]\n.github/workflows/w2.yml:2:1: \"on\" section is missing in workflow [syntax-check]\n.github/workflows/w2.yml:2:1: \"workflow\" section is scalar node but mapping node is expected [syntax-check]\n.github/workflows/w3.yml:2:1: \"jobs\" section is missing in workflow [syntax-check]\n.github/workflows/w3.yml:2:1: \"on\" section is missing in workflow [syntax-check]\n.github/workflows/w3.yml:2:1: \"workflow\" section is scalar node but mapping node is expected [syntax-check]\n"
+}

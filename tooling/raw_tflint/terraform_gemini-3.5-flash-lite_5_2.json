@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "terraform",
+ "pi": 5,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 5,
+   "seed": 2,
+   "ref": "hashicorp/aws",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/aws"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 5,
+   "seed": 2,
+   "ref": "terraform-aws-modules/rds/aws",
+   "kind": "module",
+   "cls": "OK",
+   "root": "terraform-aws-modules/rds/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_version = \">= 1.0.0\"\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.0\"\n    }\n  }\n}\n\nprovider \"aws\" {\n  region = \"us-east-1\"\n}\n\n# Data source for default VPC for demonstration purposes\ndata \"aws_vpc\" \"default\" {\n  default = true\n}\n\ndata \"aws_subnets\" \"default\" {\n  filter {\n    name   = \"vpc-id\"\n    values = [data.aws_vpc.default.id]\n  }\n}\n\n# Security Group for RDS\nresource \"aws_security_group\" \"rds_postgres\" {\n  name        = \"rds-postgres-sg\"\n  description = \"Security group for RDS Postgres instance\"\n  vpc_id      = data.aws_vpc.default.id\n\n  ingress {\n    from_port   = 5432\n    to_port     = 5432\n    protocol    = \"tcp\"\n    cidr_blocks = [\"0.0.0.0/0\"] # Adjust to specific IPs/CIDRs in production\n  }\n\n  egress {\n    from_port   = 0\n    to_port     = 0\n    protocol    = \"-1\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n}\n\n# RDS Postgres Module from Terraform Registry\nmodule \"rds_postgres\" {\n  source  = \"terraform-aws-modules/rds/aws\"\n  version = \"~> 6.0\"\n\n  identifier = \"my-postgres-instance\"\n\n  # All postgres specifications\n  engine               = \"postgres\"\n  engine_version       = \"15.3\"\n  family               = \"postgres15\" # DB parameter group\n  major_engine_version = \"15\"\n  instance_class       = \"db.t4g.micro\"\n\n  allocated_storage     = 20\n  max_allocated_storage = 100\n\n  db_name  = \"mydatabase\"\n  username = \"postgres_admin\"\n  port     = 5432\n\n  # Backup configuration\n  backup_retention_period   = 7\n  backup_window             = \"03:00-04:00\"\n  maintenance_window        = \"Mon:04:00-Mon:05:00\"\n  copy_tags_to_snapshot     = true\n  deletion_protection       = false # Set to true in production\n\n  # Network and security\n  create_db_subnet_group = true\n  subnet_ids             = data.aws_subnets.default.ids\n  vpc_security_group_ids = [aws_security_group.rds_postgres.id]\n\n  # Disable storage encryption for basic setup (enable with KMS key in production)\n  storage_encrypted = false\n\n  tags = {\n    Environment = \"dev\"\n    Terraform   = \"true\"\n  }\n}\n\noutput \"db_instance_endpoint\" {\n  description = \"The connection endpoint\"\n  value       = module.rds_postgres.db_instance_endpoint\n}\n\noutput \"db_instance_resource_id\" {\n  description = \"The RDS Resource ID of this instance\"\n  value       = module.rds_postgres.db_instance_resource_id\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 3.5,
+ "output": ""
+}

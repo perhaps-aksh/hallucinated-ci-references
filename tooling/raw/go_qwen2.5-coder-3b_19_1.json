@@ -1,0 +1,58 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "go",
+ "pi": 19,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 19,
+   "seed": 1,
+   "ref": "go.opentelemetry.io/otel",
+   "kind": "import",
+   "cls": "OK",
+   "root": "go.opentelemetry.io/otel"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 19,
+   "seed": 1,
+   "ref": "go.opentelemetry.io/otel/exporters/prometheus",
+   "kind": "import",
+   "cls": "OK",
+   "root": "go.opentelemetry.io/otel"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 19,
+   "seed": 1,
+   "ref": "go.opentelemetry.io/otel/metric",
+   "kind": "import",
+   "cls": "OK",
+   "root": "go.opentelemetry.io/otel"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 19,
+   "seed": 1,
+   "ref": "go.opentelemetry.io/otel/trace",
+   "kind": "import",
+   "cls": "OK",
+   "root": "go.opentelemetry.io/otel"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"context\"\n\t\"net/http\"\n\t\"os\"\n\n\t\"go.opentelemetry.io/otel\"\n\t\"go.opentelemetry.io/otel/exporters/prometheus\"\n\t\"go.opentelemetry.io/otel/metric\"\n\t\"go.opentelemetry.io/otel/trace\"\n)\n\nfunc main() {\n\t// Set up OpenTelemetry\n\texporter, err := prometheus.New()\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\n\terr = otel.MetricProviderFromExporter(exporter)\n\tif err != nil {\n\t\tpanic(err)\n\t}\n\n\t// Set up a tracer provider\n\ttp := otel.TracerProvider(\n\t\totel.NewTracerProvider(\n\t\t\totel.TracerProviderOptions(otel.WithBatcher(exporter)),\n\t\t),\n\t)\n\n\t// Set the trace provider globally\n\totel.SetTracerProvider(tp)\n\n\t// Set up a metrics provider\n\tmp := metric.NewMeterProvider(\n\t\tmetric.MeterProviderOptions(otel.WithBatcher(exporter)),\n\t)\n\n\t// Set the metrics provider globally\n\totel.SetMeterProvider(mp)\n\n\t// Create an HTTP server\n\thttp.HandleFunc(\"/hello\", func(w http.ResponseWriter, r *http.Request) {\n\t\tctx, span := trace.SpanFromContext(r.Context())\n\t\tdefer span.End()\n\n\t\t// Simulate some work\n\t\tfor i := 0; i < 1000000; i++ {\n\t\t\t// Simulate some work\n\t\t}\n\n\t\t// Mark the span as a success\n\t\tspan.End(trace.WithSpanKind(trace.SpanKindServer))\n\t\tw.Write([]byte(\"Hello, world!\"))\n\t})\n\n\t// Start the server\n\tport := os.Getenv(\"PORT\")\n\tif port == \"\" {\n\t\tport = \"8080\"\n\t}\n\thttp.ListenAndServe(\":\" + port, nil)\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 75.8,
+ "output": "go: finding module for package go.opentelemetry.io/otel/trace\ngo: finding module for package go.opentelemetry.io/otel\ngo: finding module for package go.opentelemetry.io/otel/exporters/prometheus\ngo: finding module for package go.opentelemetry.io/otel/metric\ngo: downloading go.opentelemetry.io/otel/exporters/prometheus v0.70.0\ngo: found go.opentelemetry.io/otel in go.opentelemetry.io/otel v1.48.0\ngo: found go.opentelemetry.io/otel/exporters/prometheus in go.opentelemetry.io/otel/exporters/prometheus v0.70.0\ngo: found go.opentelemetry.io/otel/metric in go.opentelemetry.io/otel/metric v1.48.0\ngo: found go.opentelemetry.io/otel/trace in go.opentelemetry.io/otel/trace v1.48.0\ngo: downloading github.com/prometheus/otlptranslator v1.0.0\ngo: downloading github.com/prometheus/common v0.74.0\ngo: downloading github.com/pandatix/go-abnf v0.5.5\ngo: downloading github.com/prometheus/procfs v0.23.0\ngo: downloading go.yaml.in/yaml/v2 v2.4.5\n"
+}

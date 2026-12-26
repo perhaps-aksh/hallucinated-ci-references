@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 22,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 22,
+   "seed": 1,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 22,
+   "seed": 1,
+   "ref": "wrangler/wrangler-action@v1.1.0",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "wrangler/wrangler-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Deploy Cloudflare Worker\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  deploy:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Install wrangler\n        uses: wrangler/wrangler-action@v1.1.0\n\n      - name: Deploy Cloudflare Worker\n        env:\n          CF_TOKEN: ${{ secrets.CF_TOKEN }}\n          WRANGLER_TOKEN: ${{ secrets.WRANGLER_TOKEN }}\n        run: |\n          cd ./your-worker\n          wrangler publish --worker-name your-worker-name --token $WRANGLER_TOKEN\n          wrangler status\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.1,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

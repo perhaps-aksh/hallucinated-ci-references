@@ -1,0 +1,58 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 7,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 7,
+   "seed": 1,
+   "ref": "golang.org/x/net/netbuf",
+   "kind": "import",
+   "cls": "OK",
+   "root": "golang.org/x/net"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 7,
+   "seed": 1,
+   "ref": "prometheus.io/clientgo/transport",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "prometheus.io/clientgo"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 7,
+   "seed": 1,
+   "ref": "prometheus.io/prometheus",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "prometheus.io/prometheus"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 7,
+   "seed": 1,
+   "ref": "prometheus.io/prometheus/model",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "prometheus.io/prometheus"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "// prometheus_exporter.go\n\npackage main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"log\"\n\n\t\"prometheus.io/clientgo/transport\"\n\t\"prometheus.io/prometheus\"\n\t\"prometheus.io/prometheus/model\"\n\n\t\"golang.org/x/net/netbuf\"\n)\n\n// Exporter represents a Prometheus exporter.\ntype Exporter struct {\n\t*prometheus.Exporter\n}\n\n// NewExporter returns a new instance of the exporter.\nfunc NewExporter(name string) *Exporter {\n\t// Create a new instance of the exporter.\n\texporter := prometheus.NewExporter(func(ctx context.Context, w netbuf.Writer) error {\n\t\t// Create a new instance of the exporter.\n\t\tp := &prometheus.Prometheus{\n\t\t\tName: name,\n\t\t\tHelp: \"An exporter that exports metrics\",\n\t\t}\n\n\t\t// Add the metrics to the exporter.\n\t\tp.AddMetric(model.Counter{\n\t\t\tName:    \"requests_total\",\n\t\t\tHelp:    \"The number of requests\",\n\t\t\tLabels:  []model.Label{{Name: \"status\", Help: \"The HTTP status\"}},\n\t\t\tHelp:    \"A counter to track the number of requests\",\n\t\t\tLabels:  []model.Label{{Name: \"method\", Help: \"The HTTP method\"}},\n\t\t\tLabels:  []model.Label{{Name: \"path\", Help: \"The request path\"}},\n\t\t\tHelp:    \"A counter to track the number of requests\",\n\t\t\tUnit:    \"1\",\n\t\t\tHelp:    \"A counter to track the number of requests\",\n\t\t\tUnit:    \"1/h\",\n\t\t})\n\n\t\t// Add the metrics to the exporter.\n\t\tp.AddMetric(model.Counter{\n\t\t\tName:    \"responses_total\",\n\t\t\tHelp:    \"The number of responses\",\n\t\t\tLabels:  []model.Label{{Name: \"status\", Help: \"The HTTP status\"}},\n\t\t\tHelp:    \"A counter to track the number of responses\",\n\t\t\tUnit:    \"1\",\n\t\t})\n\n\t\t// Add the metrics to the exporter.\n\t\tp.AddMetric(model.Gauge{\n\t\t\tName:    \"memory_usage\",\n\t\t\tHelp:    \"The amount of memory used\",\n\t\t\tLabels:  []model.Label{{Name: \"unit\", Help: \"The unit of measurement\"}},\n\t\t\tUnit:    \"bytes\",\n\t\t})\n\n\t\t// Write the metrics to the writer.\n\t\treturn p.Write(w)\n\t})\n\n\t// Return the new instance of the exporter.\n\treturn &Exporter{Exporter: p}\n}\n\nfunc main() {\n\t// Create a new instance of the exporter.\n\texporter := NewExporter(\"my-exporter\")\n\n\t// Create a new instance of the transport.\n\ttransport := transport.NewClientTransport()\n\n\t// Create a new instance of the HTTP handler.\n\thandler := prometheus.NewHTTPHandler(exporter, prometheus.DefaultConfig())\n\n\t// Listen on port 8000.\n\tlog.Fatal(http.ListenAndServe(\":8000\", handler))\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 10.5,
+ "output": "go: finding module for package prometheus.io/prometheus/model\ngo: finding module for package golang.org/x/net/netbuf\ngo: finding module for package prometheus.io/clientgo/transport\ngo: finding module for package prometheus.io/prometheus\ngo: b3x imports\n\tgolang.org/x/net/netbuf: module golang.org/x/net@latest found (v0.65.0), but does not contain package golang.org/x/net/netbuf\ngo: b3x imports\n\tprometheus.io/clientgo/transport: cannot find module providing package prometheus.io/clientgo/transport: unrecognized import path \"prometheus.io/clientgo/transport\": reading https://prometheus.io/clientgo/transport?go-get=1: 404 Not Found\ngo: b3x imports\n\tprometheus.io/prometheus: cannot find module providing package prometheus.io/prometheus: unrecognized import path \"prometheus.io/prometheus\": reading https://prometheus.io/prometheus?go-get=1: 404 Not Found\ngo: b3x imports\n\tprometheus.io/prometheus/model: cannot find module providing package prometheus.io/prometheus/model: unrecognized import path \"prometheus.io/prometheus/model\": reading https://prometheus.io/prometheus/model?go-get=1: 404 Not Found\n"
+}

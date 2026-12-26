@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "go",
+ "pi": 8,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 8,
+   "seed": 1,
+   "ref": "github.com/gorilla/websocket",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/gorilla/websocket"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"log\"\n\t\"net/http\"\n\n\t\"github.com/gorilla/websocket\"\n)\n\nconst (\n\t// Upgrader is used to upgrade an HTTP connection to a WebSocket connection\n\tUpgrader = websocket.Upgrader{\n\t\tReadBufferSize:  1024,\n\t\tWriteBufferSize: 1024,\n\t}\n)\n\nvar clients = make(map[*websocket.Conn]bool)\n\nvar broadcast = make(chan string)\n\nfunc main() {\n\t// Create a new WebSocket handler\n\thttp.HandleFunc(\"/ws\", handler)\n\n\t// Start the server on port 8080\n\tlog.Println(\"Server started on :8080\")\n\tif err := http.ListenAndServe(\":8080\", nil); err != nil {\n\t\tlog.Fatal(err)\n\t}\n}\n\nfunc handler(w http.ResponseWriter, r *http.Request) {\n\t// Upgrade the HTTP connection to a WebSocket connection\n\tconn, err := Upgrader.Upgrade(w, r, nil)\n\tif err != nil {\n\t\tlog.Println(\"Error upgrading connection:\", err)\n\t\treturn\n\t}\n\tdefer conn.Close()\n\n\t// Add the new client to the list of clients\n\tclients[conn] = true\n\n\t// Listen for incoming messages from the client\n\tfor {\n\t\tmessageType, message, err := conn.ReadMessage()\n\t\tif err != nil {\n\t\t\tlog.Printf(\"Error reading message: %s\", err)\n\t\t\tdelete(clients, conn)\n\t\t\tbreak\n\t\t}\n\n\t\t// Send the message to all other clients\n\t\tbroadcast <- string(message)\n\t}\n}\n\nfunc handleBroadcast() {\n\tfor {\n\t\tmessage := <-broadcast\n\t\tfor client := range clients {\n\t\t\terr := client.WriteMessage(websocket.TextMessage, []byte(message))\n\t\t\tif err != nil {\n\t\t\t\tlog.Printf(\"Error sending message to client: %s\", err)\n\t\t\t\tdelete(clients, client)\n\t\t\t}\n\t\t}\n\t}\n}\n\nfunc init() {\n\tgo handleBroadcast()\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 16.3,
+ "output": "go: finding module for package github.com/gorilla/websocket\ngo: found github.com/gorilla/websocket in github.com/gorilla/websocket v1.5.3\n"
+}

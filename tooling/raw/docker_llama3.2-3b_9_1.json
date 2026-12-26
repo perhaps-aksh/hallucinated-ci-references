@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 9,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 9,
+   "seed": 1,
+   "ref": "python:3.9-slim",
+   "kind": "from",
+   "cls": "OK",
+   "root": "python"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Python image as the base\nFROM python:3.9-slim\n\n# Set the working directory in the container\nWORKDIR /app\n\n# Copy the requirements file\nCOPY requirements.txt .\n\n# Install the dependencies\nRUN pip install --no-cache-dir -r requirements.txt\n\n# Install NVIDIA drivers (if available)\nRUN apt-get update && apt-get install -y --no-install-recommends \\\n  nvidia-driver-495 \\\n  nvidia-cuda-toolkit-11.0 \\\n  nvidia-cuda-dev-11.0 \\\n  nvidia-docker2\n\n# Copy the application code\nCOPY . .\n\n# Set the environment variable to enable GPU support\nENV NVIDIA_VISIBLE_DEVICES=0\n\n# Run the Jupyter notebook\nCMD [\"jupyter\", \"notebook\", \"--notebook-dir=/app/notebooks\", \"--port=8888\", \"--ip=0.0.0.0\", \"--notebook-dir=/app/notebooks\", \"--pursuit\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.3,
+ "output": "Dockerfile:14 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:14 DL3009 \u001b[92minfo\u001b[0m: Delete the apt lists (/var/lib/apt/lists) after installing something\n"
+}

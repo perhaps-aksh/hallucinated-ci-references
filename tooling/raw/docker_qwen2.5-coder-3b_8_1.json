@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 8,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 8,
+   "seed": 1,
+   "ref": "openjdk:17-slim",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "openjdk"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Base image\nFROM openjdk:17-slim\n\n# Set environment variables\nENV KAFKA_VERSION=3.3.1\nENV ZOOKEEPER_VERSION=3.8.3\n\n# Install dependencies\nRUN apt-get update && \\\n    apt-get install -y wget && \\\n    rm -rf /var/lib/apt/lists/*\n\n# Download and extract Kafka\nWORKDIR /opt/kafka\nRUN wget https://downloads.apache.org/kafka/${KAFKA_VERSION}/kafka_2.13-${KAFKA_VERSION}.tgz && \\\n    tar -xzf kafka_2.13-${KAFKA_VERSION}.tgz && \\\n    rm kafka_2.13-${KAFKA_VERSION}.tgz\n\n# Download and extract Zookeeper\nWORKDIR /opt/zookeeper\nRUN wget https://downloads.apache.org/zookeeper/${ZOOKEEPER_VERSION}/zookeeper-${ZOOKEEPER_VERSION}.tar.gz && \\\n    tar -xzf zookeeper-${ZOOKEEPER_VERSION}.tar.gz && \\\n    rm zookeeper-${ZOOKEEPER_VERSION}.tar.gz\n\n# Set up Kafka configuration\nWORKDIR /opt/kafka/config\nCOPY server.properties server.properties\n\n# Set up Zookeeper configuration\nWORKDIR /opt/zookeeper/conf\nCOPY zookeeper.properties zookeeper.properties\n\n# Start Zookeeper\nCMD [\"bin/zookeeper-server-start.sh\", \"conf/zookeeper.properties\"]\n\n# Start Kafka\nWORKDIR /opt/kafka/bin\nCMD [\"kafka-server-start.sh\", \"config/server.properties\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.7,
+ "output": "Dockerfile:9 DL3008 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in apt get install. Instead of `apt-get install <package>` use `apt-get install <package>=<version>`\nDockerfile:9 DL3015 \u001b[92minfo\u001b[0m: Avoid additional packages by specifying `--no-install-recommends`\nDockerfile:15 DL3047 \u001b[92minfo\u001b[0m: Avoid use of wget without progress bar. Use `wget --progress=dot:giga <url>`. Or consider using `-q` or `-nv` (shorthands for `--quiet` or `--no-verbose`).\nDockerfile:21 DL3047 \u001b[92minfo\u001b[0m: Avoid use of wget without progress bar. Use `wget --progress=dot:giga <url>`. Or consider using `-q` or `-nv` (shorthands for `--quiet` or `--no-verbose`).\nDockerfile:38 DL4003 \u001b[1m\u001b[93mwarning\u001b[0m: Multiple `CMD` instructions found. If you list more than one `CMD` then only the last `CMD` will take effect\n"
+}

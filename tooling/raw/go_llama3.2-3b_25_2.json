@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 25,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 25,
+   "seed": 2,
+   "ref": "github.com/dgrijalva/jwt-go",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/dgrijalva/jwt-go"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n    \"bytes\"\n    \"crypto/rand\"\n    \"crypto/rsa\"\n    \"encoding/base64\"\n    \"encoding/json\"\n    \"io\"\n    \"log\"\n    \"net/http\"\n    \"time\"\n\n    \"github.com/dgrijalva/jwt-go\"\n)\n\n// jwtMiddleware creates a JWT middleware function\nfunc jwtMiddleware(key []byte) func(next http.HandlerFunc) http.HandlerFunc {\n    return func(next http.HandlerFunc) http.HandlerFunc {\n        return func(w http.ResponseWriter, r *http.Request) {\n            if r.Method == \"OPTIONS\" {\n                return\n            }\n\n            token := r.Header.Get(\"Authorization\")\n            if token == \"\" {\n                http.Error(w, \"Unauthorized\", http.StatusUnauthorized)\n                return\n            }\n\n            token = token[7:]\n            tokenParts := bytes.Split(token, \".\")\n            if len(tokenParts) < 2 {\n                http.Error(w, \"Unauthorized\", http.StatusUnauthorized)\n                return\n            }\n\n            header, err := jwt.Parse(headerJSON, func(token *jwt.Token) (interface{}, error) {\n                return base64.URLEncoding.EncodeToString(key), nil\n            })\n            if err != nil {\n                http.Error(w, \"Unauthorized\", http.StatusUnauthorized)\n                return\n            }\n\n            if claims, ok := header.Claims.(jwt.MapClaims); ok && time.Sleep(time.Second) <= time.Now() {\n                next(w, r)\n            } else {\n                http.Error(w, \"Unauthorized\", http.StatusUnauthorized)\n            }\n        }\n    }\n}\n\nvar headerJSON = []byte(`{\n    \"alg\": \"RS256\",\n    \"typ\": \"JWT\"\n}`)\n\nfunc main() {\n    // Create a new RSA key pair\n    key, err := rsa.GenerateKey(rand.Reader, 2048)\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    // Store the key securely (e.g. in an environment variable or a secure key store)\n    // ...\n\n    // Create a jwtMiddleware instance\n    jwtMiddlewareInstance := jwtMiddleware(key[:])\n\n    // Define your routes and use the middleware\n    http.HandleFunc(\"/\", func(w http.ResponseWriter, r *http.Request) {\n        // This route requires authentication\n        // ...\n    })\n\n    http.ListenAndServe(\":8080\", jwtMiddlewareInstance(http.HandleFunc(\"/\", func(w http.ResponseWriter, r *http.Request) {\n        // This route doesn't require authentication\n        w.Write([]byte(\"Hello World\"))\n    })))\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 49.4,
+ "output": "go: finding module for package github.com/dgrijalva/jwt-go\ngo: found github.com/dgrijalva/jwt-go in github.com/dgrijalva/jwt-go v3.2.0+incompatible\n"
+}

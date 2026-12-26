@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 17,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 17,
+   "seed": 2,
+   "ref": "adoptopenjdk:11-jre-slim",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "adoptopenjdk"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official OpenJDK runtime as a parent image\nFROM adoptopenjdk:11-jre-slim\n\n# Set the working directory in the container\nWORKDIR /usr/src/app\n\n# Copy the current directory contents into the container at /usr/src/app\nCOPY . .\n\n# Install any needed packages specified in requirements.txt\n# RUN apt-get update && apt-get install -y --no-install-recommends \\\n#     build-essential \\\n#     maven\n\n# Make port 8080 available to the world outside this container\nEXPOSE 8080\n\n# Run the application using the entry point\nENTRYPOINT [\"java\", \"-jar\", \"target/your-spring-boot-app.jar\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.3,
+ "output": ""
+}

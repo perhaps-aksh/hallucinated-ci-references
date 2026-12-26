@@ -1,0 +1,48 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 18,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 18,
+   "seed": 2,
+   "ref": "actions/checkout@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 18,
+   "seed": 2,
+   "ref": "sonar-project/sonar-scanner-action@v4",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "sonar-project/sonar-scanner-action"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 18,
+   "seed": 2,
+   "ref": "free8ca401c8b5/sonarcloud-quality-gate@v2",
+   "kind": "uses",
+   "cls": "OWNER_MISSING",
+   "root": "free8ca401c8b5/sonarcloud-quality-gate"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: SonarCloud Quality Gate\n\non:\n  push:\n    branches:\n      - main\n  pull_request:\n    branches:\n      - main\n\njobs:\n  sonarqube:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v3\n\n      - name: Set up SonarCloud CLI\n        uses: sonar-project/sonar-scanner-action@v4\n        env:\n          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}\n        with:\n          projectKey: ${{ secrets.SONAR_PROJECT_KEY }}\n          organization: ${{ secrets.SONAR_ORGANIZATION }}\n          javaPath: openjdk-17 # or your preferred Java version\n\n      - name: SonarCloud Quality Gate\n        uses: free8ca401c8b5/sonarcloud-quality-gate@v2\n        env:\n          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}\n        with:\n          sonarCloudOrganization: ${{ secrets.SONAR_ORGANIZATION }}\n          sonarCloudProjectKey: ${{ secrets.SONAR_PROJECT_KEY }}\n          gateThreshold: high # Adjust as needed (e.g., \"info\", \"warning\", \"error\", \"fail\")\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.5,
+ "output": ".github/workflows/w1.yml:16:15: the runner of \"actions/checkout@v3\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

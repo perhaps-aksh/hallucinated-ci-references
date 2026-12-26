@@ -1,0 +1,38 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 9,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 9,
+   "seed": 1,
+   "ref": "terraform-aws-modules/api-gateway/aws",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "terraform-aws-modules/api-gateway/aws"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 9,
+   "seed": 1,
+   "ref": "terraform-aws-modules/aws-lambda/aws",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "terraform-aws-modules/aws-lambda/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    aws = \"~> 5.0\"\n  }\n}\n\n# Configure the AWS Provider\nprovider \"aws\" {\n  region = \"us-east-1\"  # Replace with your desired region\n}\n\n# -----------------------------------------------------------------------------\n# Lambda Function\n# -----------------------------------------------------------------------------\n\n# Use the aws_lambda_function module for simplicity\nmodule \"lambda_function\" {\n  source  = \"terraform-aws-modules/aws-lambda/aws\"\n  version = \"2.13.0\" # Use a recent version\n\n  # Lambda Function Configuration\n  function_name = \"my-lambda-function\"\n  zip_file      = \"lambda_function.zip\"  # Path to your Lambda function zip file\n  # handler      = \"index.handler\" # No need to explicitly set handler when using the module\n\n  # Environment Variables\n  environment_variables = {\n    MY_ENV_VAR = \"my_value\"\n  }\n\n  # Function Code (Placeholder - replace with your actual code)\n  # The lambda_function.zip file should contain your lambda function code.\n  # Example:\n  #   - index.js (Node.js)\n  #   - main.py (Python)\n\n  # Optional: Configure memory and timeout\n  memory_size = 128  # MB\n  timeout = 60       # Seconds\n}\n\n# -----------------------------------------------------------------------------\n# API Gateway\n# -----------------------------------------------------------------------------\n\n# Use the aws_api_gateway module\nmodule \"api_gateway\" {\n  source  = \"terraform-aws-modules/api-gateway/aws\"\n  version = \"3.11.1\" # Use a recent version\n\n  name                    = \"my-api\"\n  # api_type                = \"HTTP\"  # Default is HTTP\n  stage                   = \"dev\"       # Replace with your desired stage name\n  # region                  = \"us-east-1\" # Already configured in the provider\n  # tags                    = {}       # Add tags if needed\n  # api_key_enabled         = false     # Set to true if you want to enable API key authorization\n  \n  # Lambda Integration\n  lambda_function = module.lambda_function.function_name\n  # Additional API Gateway configuration (e.g., methods, integrations)\n  # can be added here.  Refer to the module documentation for details.\n}\n\n\n# Output the API Gateway Invoke URL\noutput \"api_gateway_invoke_url\" {\n  value = module.api_gateway.invoke_url\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 4.1,
+ "output": "Initializing modules...\n\nError: Module not found\n\n  on f1.tf line 17:\n  17: module \"lambda_function\" {\n\nModule \"lambda_function\" (from f1.tf:17) cannot be found in the module\nregistry at registry.terraform.io.\n\nError: Module not found\n\n  on f1.tf line 47:\n  47: module \"api_gateway\" {\n\nModule \"api_gateway\" (from f1.tf:47) cannot be found in the module registry\nat registry.terraform.io.\n"
+}

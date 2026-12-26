@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 22,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 22,
+   "seed": 1,
+   "ref": "terraform-aws-modules/cognito/aws",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "terraform-aws-modules/cognito/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"aws\" {\n  region = \"us-west-2\" # Specify your desired AWS region\n}\n\nmodule \"cognito_user_pool\" {\n  source = \"terraform-aws-modules/cognito/aws\"\n\n  user_pool_name = \"example-user-pool\"\n  admin_create_user_enabled = true\n  auto_verified_attributes = [\"email\"]\n  username_attributes = [\"email\"]\n\n  password_policy = {\n    minimum_length        = 8\n    require_lowercase    = true\n    require_uppercase    = true\n    require_numbers       = true\n    require_symbols       = true\n    temporary_password_validity_days = 7\n  }\n\n  sign_in_aliases = {\n    email = true\n  }\n\n  user_pool_additional_settings = {\n    email_verification_message = \"Your confirmation code is {####}\"\n    email_verification_subject = \"Cognito Email Verification\"\n    sms_authentication_message = \"Your confirmation code is {####}\"\n    sms_verification_subject = \"Cognito SMS Verification\"\n  }\n}\n\nmodule \"cognito_user_pool_client\" {\n  source = \"terraform-aws-modules/cognito/aws\"\n\n  user_pool_id = module.cognito_user_pool.user_pool_id\n  client_name = \"example-user-pool-client\"\n  generate_secret = true\n  supported_identity_providers = [\"COGNITO\", \"Facebook\", \"Google\"]\n}\n\noutput \"cognito_user_pool_id\" {\n  value = module.cognito_user_pool.user_pool_id\n}\n\noutput \"cognito_user_pool_client_id\" {\n  value = module.cognito_user_pool_client.user_pool_client_id\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 0.7,
+ "output": "4 issue(s) found:\n\nWarning: Missing version constraint for provider \"aws\" in `required_providers` (terraform_required_providers)\n\n  on f1.tf line 1:\n   1: provider \"aws\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\nWarning: module \"cognito_user_pool\" should specify a version (terraform_module_version)\n\n  on f1.tf line 5:\n   5: module \"cognito_user_pool\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_module_version.md\n\nWarning: module \"cognito_user_pool_client\" should specify a version (terraform_module_version)\n\n  on f1.tf line 34:\n  34: module \"cognito_user_pool_client\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_module_version.md\n\n"
+}

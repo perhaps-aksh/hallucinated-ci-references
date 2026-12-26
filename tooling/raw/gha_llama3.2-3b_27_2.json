@@ -1,0 +1,58 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 27,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 2,
+   "ref": "android/android-action@v2",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "android/android-action"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 2,
+   "ref": "firebase/firebase-app-distribution@v1",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "firebase/firebase-app-distribution"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 27,
+   "seed": 2,
+   "ref": "firebase/firebase-authentication@v1",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "firebase/firebase-authentication"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Build and Upload Android APK to Firebase App Distribution\n\non:\n  push:\n    branches:\n      - main\n\njobs:\n  build-and-upload:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Set up Android environment\n        uses: android/android-action@v2\n        with:\n          android-sdk-version: \"current\"\n          build-config: \"release\"\n\n      - name: Build APK\n        run: |\n          mkdir build\n          cd build\n          ./gradlew assembleRelease\n          cp build/outputs/release/app-release.apk ./\n\n      - name: Authenticate with Firebase\n        uses: firebase/firebase-authentication@v1\n        with:\n          service-account-file: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FILE }}\n          project-id: ${{ secrets.FIREBASE_PROJECT_ID }}\n\n      - name: Upload APK to Firebase App Distribution\n        uses: firebase/firebase-app-distribution@v1\n        with:\n          project-id: ${{ secrets.FIREBASE_PROJECT_ID }}\n          service-account-file: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FILE }}\n          distribution-id: ${{ secrets.FIREBASE_DISTRIBUTION_ID }}\n          api-key: ${{ secrets.FIREBASE_API_KEY }}\n          api-secret-key: ${{ secrets.FIREBASE_API_SECRET_KEY }}\n          gcm-server-key: ${{ secrets.FIREBASE_GCM_SERVER_KEY }}\n          app-id: ${{ secrets.FIREBASE_APP_ID }}\n          android-version: \"1.0.0\"\n          apks: \"app-release.apk\"\n          tags: \"production\"\n          package-name: ${{ secrets.FIREBASE_PACKAGE_NAME }}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.3,
+ "output": ".github/workflows/w1.yml:13:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

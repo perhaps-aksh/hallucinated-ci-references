@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 20,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 20,
+   "seed": 1,
+   "ref": "python:3.9-slim",
+   "kind": "from",
+   "cls": "OK",
+   "root": "python"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Python image as the base\nFROM python:3.9-slim\n\n# Set the working directory in the container\nWORKDIR /app\n\n# Copy the requirements file\nCOPY requirements.txt .\n\n# Install the dependencies\nRUN pip install --no-cache-dir -r requirements.txt\n\n# Copy the application code\nCOPY . .\n\n# Install Airflow\nRUN pip install apache-airflow[core]\n\n# Set environment variables\nENV AIRFLOW_HOME=/app/airflow\nENV PYTHONUNBUFFERED=1\n\n# Run the Airflow webserver\nCMD [\"airflow webserver\", \"-p\", \"8080\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.4,
+ "output": "Dockerfile:17 DL3013 \u001b[1m\u001b[93mwarning\u001b[0m: Pin versions in pip. Instead of `pip install <package>` use `pip install <package>==<version>` or `pip install --requirement <requirements file>`\nDockerfile:17 DL3042 \u001b[1m\u001b[93mwarning\u001b[0m: Avoid use of cache directory with pip. Use `pip install --no-cache-dir <package>`\n"
+}

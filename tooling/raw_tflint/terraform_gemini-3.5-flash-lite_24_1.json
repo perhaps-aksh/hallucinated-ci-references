@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "terraform",
+ "pi": 24,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 24,
+   "seed": 1,
+   "ref": "Snowflake-Labs/snowflake",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "Snowflake-Labs/snowflake"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_version = \">= 1.0\"\n  required_providers {\n    snowflake = {\n      source  = \"Snowflake-Labs/snowflake\"\n      version = \"~> 0.87.0\"\n    }\n  }\n}\n\nprovider \"snowflake\" {\n  // Authentication is expected to be provided via environment variables:\n  // SNOWFLAKE_ACCOUNT, SNOWFLAKE_USER, SNOWFLAKE_PASSWORD, SNOWFLAKE_ROLE, etc.\n}\n\n# ------------------------------------------------------------------------------\n# ROLES\n# ------------------------------------------------------------------------------\n\nresource \"snowflake_role\" \"custom_admin\" {\n  name    = \"DATA_ADMIN_ROLE\"\n  comment = \"Data administration role created via Terraform\"\n}\n\nresource \"snowflake_role\" \"analyst\" {\n  name    = \"DATA_ANALYST_ROLE\"\n  comment = \"Data analyst role created via Terraform\"\n}\n\n# ------------------------------------------------------------------------------\n# WAREHOUSE\n# ------------------------------------------------------------------------------\n\nresource \"snowflake_warehouse\" \"this\" {\n  name           = \"COMPUTE_WH_TF\"\n  warehouse_size = \"X-SMALL\"\n  auto_suspend   = 60\n  auto_resume    = true\n  initially_suspended = true\n  comment        = \"General purpose warehouse managed by Terraform\"\n}\n\n# ------------------------------------------------------------------------------\n# GRANTS\n# ------------------------------------------------------------------------------\n\nresource \"snowflake_grant_privileges_to_account_role\" \"warehouse_usage\" {\n  privileges   = [\"USAGE\", \"OPERATE\"]\n  account_role_name = snowflake_role.analyst.name\n  on_account_object {\n    object_type = \"WAREHOUSE\"\n    object_name = snowflake_warehouse.this.name\n  }\n}\n\nresource \"snowflake_grant_account_role\" \"role_hierarchy\" {\n  role_name         = snowflake_role.analyst.name\n  parent_role_name  = snowflake_role.custom_admin.name\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 1.4,
+ "output": ""
+}

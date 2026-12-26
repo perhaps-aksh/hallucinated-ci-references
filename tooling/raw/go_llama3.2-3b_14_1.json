@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 14,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 14,
+   "seed": 1,
+   "ref": "github.com/botpress/botpress-discord",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/botpress/botpress-discord"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 14,
+   "seed": 1,
+   "ref": "github.com/botpress/botpress-discord/slashcommands",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/botpress/botpress-discord"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"net/http\"\n\n    \"github.com/botpress/botpress-discord\"\n    \"github.com/botpress/botpress-discord/slashcommands\"\n)\n\nvar commands = map[string]func(ctx context.Context) {\n    \"/hello\": hello,\n    \"/help\": help,\n}\n\nfunc main() {\n    bot := discord.NewBot(\n        \"YOUR_BOT_TOKEN\",\n        func(ctx context.Context) {\n            fmt.Println(\"Received message:\", ctx.Message())\n        },\n    )\n\n    http.HandleFunc(\"/slash\", func(w http.ResponseWriter, r *http.Request) {\n        if r.Method != \"POST\" {\n            http.Error(w, \"Invalid request method\", http.StatusBadRequest)\n            return\n        }\n\n        var reqData = slashcommands.RequestData(r)\n        if reqData == nil {\n            http.Error(w, \"Invalid request data\", http.StatusBadRequest)\n            return\n        }\n\n        ctx := context.WithValue(r.Context(), \"reqData\", reqData)\n        for _, command := range commands {\n            if command != nil {\n                if command(ctx) {\n                    return\n                }\n            }\n        }\n\n        http.Error(w, \"Unknown command\", http.StatusUnprocessableEntity)\n    })\n\n    fmt.Println(\"Starting bot...\")\n\n    if err := bot.Start(); err != nil {\n        panic(err)\n    }\n}\n\nfunc hello(ctx context.Context) {\n    resp := &slashcommands.Response{\n        Content: \"Hello, world!\",\n    }\n\n    return &slashcommands.Response{\n        Content: resp.Content,\n    }\n}\n\nfunc help(ctx context.Context) bool {\n    resp := &slashcommands.Response{\n        Content: \"This is a Discord bot with a slash command.\",\n    }\n\n    return true\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 9.4,
+ "output": "go: finding module for package github.com/botpress/botpress-discord/slashcommands\ngo: finding module for package github.com/botpress/botpress-discord\ngo: b3x imports\n\tgithub.com/botpress/botpress-discord: cannot find module providing package github.com/botpress/botpress-discord: module github.com/botpress/botpress-discord: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\0c198c694dd820a073e0f51bc9822cb575553e153bf5ce174702cb1321310d01: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/botpress/botpress-discord/slashcommands: cannot find module providing package github.com/botpress/botpress-discord/slashcommands: module github.com/botpress/botpress-discord/slashcommands: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\0c198c694dd820a073e0f51bc9822cb575553e153bf5ce174702cb1321310d01: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

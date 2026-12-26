@@ -1,0 +1,38 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "go",
+ "pi": 29,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "go",
+   "pi": 29,
+   "seed": 2,
+   "ref": "github.com/stripe/stripe-go/v76",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/stripe/stripe-go"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "go",
+   "pi": 29,
+   "seed": 2,
+   "ref": "github.com/stripe/stripe-go/v76/webhook",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/stripe/stripe-go"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"encoding/json\"\n\t\"fmt\"\n\t\"io\"\n\t\"net/http\"\n\t\"os\"\n\n\t\"github.com/stripe/stripe-go/v76\"\n\t\"github.com/stripe/stripe-go/v76/webhook\"\n)\n\nfunc main() {\n\t// Set your Stripe secret key and webhook signing secret from environment variables\n\tstripe.Key = os.Getenv(\"STRIPE_SECRET_KEY\")\n\tendpointSecret := os.Getenv(\"STRIPE_WEBHOOK_SECRET\")\n\n\tif endpointSecret == \"\" {\n\t\tfmt.Println(\"STRIPE_WEBHOOK_SECRET is required.\")\n\t\tos.Exit(1)\n\t}\n\n\thttp.HandleFunc(\"/webhook\", func(w http.ResponseWriter, r *http.Request) {\n\t\tif r.Method != http.MethodPost {\n\t\t\thttp.Error(w, \"Method not allowed\", http.StatusMethodNotAllowed)\n\t\t\treturn\n\t\t}\n\n\t\t// Read the request body\n\t\tconst MaxBodyBytes = int64(65536)\n\t\tr.Body = http.MaxBytesReader(w, r.Body, MaxBodyBytes)\n\t\tpayload, err := io.ReadAll(r.Body)\n\t\tif err != nil {\n\t\t\thttp.Error(w, fmt.Sprintf(\"Error reading request body: %v\", err), http.StatusServiceUnavailable)\n\t\t\treturn\n\t\t}\n\n\t\t// Retrieve the Stripe signature header\n\t\tsignatureHeader := r.Header.Get(\"Stripe-Signature\")\n\n\t\t// Verify the event by constructing it with the webhook secret\n\t\tevent, err := webhook.ConstructEvent(payload, signatureHeader, endpointSecret)\n\t\tif err != nil {\n\t\t\tfmt.Printf(\"\u26a0\ufe0f  Webhook signature verification failed: %v\\n\", err)\n\t\t\thttp.Error(w, fmt.Sprintf(\"Webhook error: %v\", err), http.StatusBadRequest)\n\t\t\treturn\n\t\t}\n\n\t\t// Handle the specific event type\n\t\tswitch event.Type {\n\t\tcase \"payment_intent.succeeded\":\n\t\t\tvar paymentIntent stripe.PaymentIntent\n\t\t\terr := json.Unmarshal(event.Data.Raw, &paymentIntent)\n\t\t\tif err != nil {\n\t\t\t\tfmt.Printf(\"Error parsing webhook JSON: %v\\n\", err)\n\t\t\t\thttp.Error(w, \"Bad request\", http.StatusBadRequest)\n\t\t\t\treturn\n\t\t\t}\n\t\t\tfmt.Printf(\"\ud83d\udcb0 PaymentIntent succeeded: %s\\n\", paymentIntent.ID)\n\t\t\t// TODO: Fulfill the purchase (e.g., update database, send email)\n\n\t\tcase \"customer.subscription.created\":\n\t\t\tvar subscription stripe.Subscription\n\t\t\terr := json.Unmarshal(event.Data.Raw, &subscription)\n\t\t\tif err != nil {\n\t\t\t\tfmt.Printf(\"Error parsing webhook JSON: %v\\n\", err)\n\t\t\t\thttp.Error(w, \"Bad request\", http.StatusBadRequest)\n\t\t\t\treturn\n\t\t\t}\n\t\t\tfmt.Printf(\"\ud83d\udd14 Subscription created: %s\\n\", subscription.ID)\n\t\t\t// TODO: Handle subscription creation\n\n\t\tdefault:\n\t\t\tfmt.Printf(\"Unhandled event type: %s\\n\", event.Type)\n\t\t}\n\n\t\t// Acknowledge receipt of the event\n\t\tw.WriteHeader(http.StatusOK)\n\t\tw.Write([]byte(`{\"received\":true}`))\n\t})\n\n\tfmt.Println(\"Server is running on http://localhost:4242\")\n\tif err := http.ListenAndServe(\":4242\", nil); err != nil {\n\t\tfmt.Printf(\"Error starting server: %v\\n\", err)\n\t}\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 69.2,
+ "output": "go: finding module for package github.com/stripe/stripe-go/v76/webhook\ngo: finding module for package github.com/stripe/stripe-go/v76\ngo: downloading github.com/stripe/stripe-go/v76 v76.25.0\ngo: downloading github.com/stripe/stripe-go v70.15.0+incompatible\ngo: found github.com/stripe/stripe-go/v76 in github.com/stripe/stripe-go/v76 v76.25.0\ngo: found github.com/stripe/stripe-go/v76/webhook in github.com/stripe/stripe-go/v76 v76.25.0\ngo: downloading github.com/stretchr/testify v1.7.0\ngo: downloading golang.org/x/net v0.0.0-20210520170846-37e1c6afe023\ngo: downloading gopkg.in/yaml.v3 v3.0.0-20200313102051-9f266ea9e77c\n"
+}

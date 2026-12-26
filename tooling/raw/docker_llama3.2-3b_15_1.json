@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 15,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 15,
+   "seed": 1,
+   "ref": "python:3.9-slim",
+   "kind": "from",
+   "cls": "OK",
+   "root": "python"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official Python image as a base\nFROM python:3.9-slim\n\n# Set the working directory in the container\nWORKDIR /app\n\n# Copy the requirements file\nCOPY requirements.txt .\n\n# Install the dependencies\nRUN pip install --no-cache-dir -r requirements.txt\n\n# Copy the application code\nCOPY . .\n\n# Make port 8000 available to the world outside this container\nEXPOSE 8000\n\n# Run the command to start the development server\nCMD [\"python\", \"manage.py\", \"runserver\", \"0.0.0.0:8000\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.5,
+ "output": ""
+}

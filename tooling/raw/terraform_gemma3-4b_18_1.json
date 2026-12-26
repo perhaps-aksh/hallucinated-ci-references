@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 18,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 18,
+   "seed": 1,
+   "ref": "hashicorp/google",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/google"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    google = {\n      source  = \"hashicorp/google\"\n      version = \"~> 4.0\"\n    }\n  }\n}\n\n# Configure the Google Cloud provider\nprovider \"google\" {\n  project     = \"your-gcp-project-id\"\n  region      = \"us-central1\" # Or your preferred region\n}\n\n# Define the Cloud Run service\nresource \"google_cloud_run_v2_service\" \"default\" {\n  name     = \"my-cloud-run-service\"\n  location = \"us-central1\"\n  template {\n    containers {\n      image = \"gcr.io/cloudrun/hello\" # Replace with your container image\n      ports {\n        container_port = 8080\n      }\n    }\n    traffic {\n      percent    = 100\n      type       = \"TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST\"\n    }\n  }\n}\n\n# Define the domain mapping\nresource \"google_cloud_run_domain_mapping\" \"default\" {\n  name        = \"my-custom-domain\"\n  location    = \"us-central1\"\n  metadata {\n    namespace = \"your-gcp-project-id\"\n  }\n  spec {\n    route_name = google_cloud_run_v2_service.default.name\n    ip_address_range = \"2300:1660:1200::/48\" # Replace with your IP range\n  }\n}\n\n# Output the custom domain URL\noutput \"custom_domain_url\" {\n  value = google_cloud_run_domain_mapping.default.status[0].url\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 14.9,
+ "output": "Initializing provider plugins...\n- Finding hashicorp/google versions matching \"~> 4.0\"...\n- Installing hashicorp/google v4.85.0...\n- Installed hashicorp/google v4.85.0 (signed by HashiCorp)\n\nTerraform has created a lock file .terraform.lock.hcl to record the provider\nselections it made above. Include this file in your version control repository\nso that Terraform can guarantee to make the same selections by default when\nyou run \"terraform init\" in the future.\n\nTerraform has been successfully initialized!\n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 18,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 18,
+   "seed": 1,
+   "ref": "hashicorp/google",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/google"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    google = {\n      source  = \"hashicorp/google\"\n      version = \"~> 4.0\"\n    }\n  }\n}\n\n# Configure the Google Cloud provider\nprovider \"google\" {\n  project     = \"your-gcp-project-id\"\n  region      = \"us-central1\" # Or your preferred region\n}\n\n# Define the Cloud Run service\nresource \"google_cloud_run_v2_service\" \"default\" {\n  name     = \"my-cloud-run-service\"\n  location = \"us-central1\"\n  template {\n    containers {\n      image = \"gcr.io/cloudrun/hello\" # Replace with your container image\n      ports {\n        container_port = 8080\n      }\n    }\n    traffic {\n      percent    = 100\n      type       = \"TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST\"\n    }\n  }\n}\n\n# Define the domain mapping\nresource \"google_cloud_run_domain_mapping\" \"default\" {\n  name        = \"my-custom-domain\"\n  location    = \"us-central1\"\n  metadata {\n    namespace = \"your-gcp-project-id\"\n  }\n  spec {\n    route_name = google_cloud_run_v2_service.default.name\n    ip_address_range = \"2300:1660:1200::/48\" # Replace with your IP range\n  }\n}\n\n# Output the custom domain URL\noutput \"custom_domain_url\" {\n  value = google_cloud_run_domain_mapping.default.status[0].url\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 1.7,
+ "output": "1 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n   1: terraform {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\n"
+}

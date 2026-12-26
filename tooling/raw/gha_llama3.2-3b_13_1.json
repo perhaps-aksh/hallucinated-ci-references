@@ -1,0 +1,48 @@
+{
+ "model": "llama3.2:3b",
+ "type": "gha",
+ "pi": 13,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 13,
+   "seed": 1,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 13,
+   "seed": 1,
+   "ref": "actions/github-script@v6",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/github-script"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "gha",
+   "pi": 13,
+   "seed": 1,
+   "ref": "actions/login@v2",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "actions/login"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Close Stale Issues\n\non:\n  schedule:\n    - cron: 0 0 0 * * # Run every day at midnight\n\njobs:\n  close-stale-issues:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v2\n\n      - name: Install dependencies\n        run: |\n          npm install\n          yarn install\n\n      - name: Authenticate with GitHub API\n        uses: actions/login@v2\n        with:\n          github_token: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Get list of issues\n        uses: actions/github-script@v6\n        id: script\n        with:\n          github_token: ${{ secrets.GITHUB_TOKEN }}\n          script: |\n            const github = require('github');\n            const api = new github.GitHub({\n              token: {{ secrets.GITHUB_TOKEN }}\n            });\n\n            const issues = api.issues.getAll({\n              state: 'open',\n              assignee: null\n            });\n\n            issues.forEach((issue) => {\n              if (issue.num > 0 && new Date('1970-01-01').getTime() + 365 * 24 * 60 * 60 * 1000 < issue.created_at.getTime()) {\n                api.issues.update({\n                  issue_id: issue.id\n                }, {\n                  title: 'Stale issue',\n                  body: 'This issue has not been updated in a while and may no longer be relevant.'\n                });\n              }\n            });\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.7,
+ "output": ".github/workflows/w1.yml:5:13: invalid CRON format \"0 0 0 * *\" in schedule event: beginning of range (0) below minimum (1): 0 [events]\n.github/workflows/w1.yml:12:15: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:25:15: the runner of \"actions/github-script@v6\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

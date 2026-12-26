@@ -1,0 +1,38 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 2,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 2,
+   "seed": 2,
+   "ref": "terraform-aws-modules/cloudfront/aws",
+   "kind": "module",
+   "cls": "OK",
+   "root": "terraform-aws-modules/cloudfront/aws"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 2,
+   "seed": 2,
+   "ref": "terraform-aws-modules/s3-website/aws",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "terraform-aws-modules/s3-website/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "module \"s3_bucket\" {\n  source  = \"terraform-aws-modules/s3-website/aws\"\n  version = \"3.0.0\"\n\n  bucket = \"your-bucket-name\"\n\n  acl = \"public-read\"\n\n  website = {\n    index_document = \"index.html\"\n    error_document = \"error.html\"\n  }\n\n  cors_rules = [\n    {\n      allowed_headers = [\"*\"]\n      allowed_methods = [\"GET\", \"HEAD\"]\n      allowed_origins = [\"*\"]\n      expose_headers = [\"ETag\"]\n      max_age_seconds = 3000\n    }\n  ]\n}\n\nmodule \"cloudfront_distribution\" {\n  source = \"terraform-aws-modules/cloudfront/aws\"\n\n  origin = [\n    {\n      domain_name = \"${module.s3_bucket.bucket_domain_name}\"\n      origin_path = \"/\"\n      s3_origin_config = {\n        origin_access_identity = \"${aws_cloudfront_origin_access_identity.cloudfront_origin_access_identity.arn}\"\n      }\n    }\n  ]\n\n  default_cache_behavior {\n    target_origin_id = \"${module.s3_bucket.bucket_domain_name}\"\n\n    viewer_protocol_policy = \"allow-all\"\n\n    cache_policy_id = aws_cloudfront_cache_policy.standard_cache_policy.arn\n\n    forwarded_values {\n      query_string = \"allow\"\n    }\n  }\n\n  default_root_object = \"index.html\"\n\n  comment = \"My CloudFront Distribution\"\n\n  enabled = true\n}\n\nresource \"aws_cloudfront_origin_access_identity\" \"cloudfront_origin_access_identity\" {\n  comment = \"My CloudFront Origin Access Identity\"\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 1.0,
+ "output": "6 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\nWarning: module \"cloudfront_distribution\" should specify a version (terraform_module_version)\n\n  on f1.tf line 25:\n  25: module \"cloudfront_distribution\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_module_version.md\n\nWarning: [Fixable] Interpolation-only expressions are deprecated in Terraform v0.12.14 (terraform_deprecated_interpolation)\n\n  on f1.tf line 30:\n  30:       domain_name = \"${module.s3_bucket.bucket_domain_name}\"\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_deprecated_interpolation.md\n\nWarning: [Fixable] Interpolation-only expressions are deprecated in Terraform v0.12.14 (terraform_deprecated_interpolation)\n\n  on f1.tf line 33:\n  33:         origin_access_identity = \"${aws_cloudfront_origin_access_identity.cloudfront_origin_access_identity.arn}\"\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_deprecated_interpolation.md\n\nWarning: [Fixable] Interpolation-only expressions are deprecated in Terraform v0.12.14 (terraform_deprecated_interpolation)\n\n  on f1.tf line 39:\n  39:     target_origin_id = \"${module.s3_bucket.bucket_domain_name}\"\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_deprecated_interpolation.md\n\nWarning: Missing version constraint for provider \"aws\" in `required_providers` (terraform_required_providers)\n\n  on f1.tf line 57:\n  57: resource \"aws_cloudfront_origin_access_identity\" \"cloudfront_origin_access_identity\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 10,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 10,
+   "seed": 1,
+   "ref": "openjdk:17-slim",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "openjdk"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official OpenJDK image as a parent image\nFROM openjdk:17-slim\n\n# Set the working directory in the container\nWORKDIR /minecraft\n\n# Copy the current directory contents into the container at /minecraft\nCOPY . /minecraft\n\n# Expose port 25565 for Minecraft server\nEXPOSE 25565\n\n# Set the default command to start the Minecraft server\nCMD [\"java\", \"-Xmx1024M\", \"-Xms1024M\", \"-jar\", \"spigot-1.18.2.jar\", \"nogui\"]\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.6,
+ "output": ""
+}

@@ -1,0 +1,58 @@
+{
+ "model": "gemma3:4b",
+ "type": "go",
+ "pi": 15,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 15,
+   "seed": 2,
+   "ref": "github.com/go-chi/chi/v5",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/go-chi/chi"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 15,
+   "seed": 2,
+   "ref": "github.com/go-chi/chi/v5/middleware",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/go-chi/chi"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 15,
+   "seed": 2,
+   "ref": "github.com/qdm/parts/v2",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/qdm/parts"
+  },
+  {
+   "model": "gemma3:4b",
+   "type": "go",
+   "pi": 15,
+   "seed": 2,
+   "ref": "github.com/qdm/parts/v2/openapi",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/qdm/parts"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"fmt\"\n\t\"net/http\"\n\t\"time\"\n\n\t\"github.com/go-chi/chi/v5\"\n\t\"github.com/go-chi/chi/v5/middleware\"\n\t\"github.com/qdm/parts/v2\"\n\t\"github.com/qdm/parts/v2/openapi\"\n)\n\ntype MyHandler struct {\n\tName string\n}\n\nfunc (h *MyHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {\n\tw.Header().Set(\"Content-Type\", \"text/plain\")\n\tfmt.Fprintf(w, \"Hello, my name is %s!\\n\", h.Name)\n}\n\nfunc main() {\n\t// Initialize OpenAPI\n\tspecs := []openapi.Spec{\n\t\t{\n\t\t\tInfo: openapi.Info{\n\t\t\t\tTitle:       \"My API\",\n\t\t\t\tDescription: \"A simple API example\",\n\t\t\t\tVersion:     \"1.0.0\",\n\t\t\t},\n\t\t\tPaths: map[string]openapi.Path{\n\t\t\t\t\"/hello\": {\n\t\t\t\t\tGet: &openapi.Operation{\n\t\t\t\t\t\tSummary:     \"Returns a greeting\",\n\t\t\t\t\t\tDescription: \"Returns a greeting message.\",\n\t\t\t\t\t\tResponses: map[http.StatusCode]*openapi.Response{\n\t\t\t\t\t\t\thttp.StatusOK: {\n\t\t\t\t\t\t\t\tDescription: \"Success\",\n\t\t\t\t\t\t\t\tContent: openapi.JSONContent{\n\t\t\t\t\t\t\t\t\tSchema: &openapi.Schema{\n\t\t\t\t\t\t\t\t\t\tType: \"string\",\n\t\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t\t},\n\t\t\t\t\t\t\t},\n\t\t\t\t\t\t},\n\t\t\t\t\t},\n\t\t\t\t},\n\t\t\t},\n\t\t},\n\t}\n\n\t// Create chi router\n\tr := chi.NewRouter()\n\n\t// Middleware\n\tr.Use(middleware.Logger)\n\tr.Use(middleware.Recoverer)\n\n\t// Handler\n\tmyHandler := &MyHandler{Name: \"World\"}\n\n\t// Route\n\tr.Get(\"/hello\", func(w http.ResponseWriter, r *http.Request) {\n\t\tmyHandler.ServeHTTP(w, r)\n\t})\n\n\t// Serve\n\tfmt.Println(\"Server listening on :8080\")\n\thttp.ListenAndServe(\":8080\", r)\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 87.2,
+ "output": "go: finding module for package github.com/qdm/parts/v2/openapi\ngo: finding module for package github.com/go-chi/chi/v5\ngo: finding module for package github.com/go-chi/chi/v5/middleware\ngo: finding module for package github.com/qdm/parts/v2\ngo: found github.com/go-chi/chi/v5 in github.com/go-chi/chi/v5 v5.5.0\ngo: found github.com/go-chi/chi/v5/middleware in github.com/go-chi/chi/v5 v5.5.0\ngo: finding module for package github.com/qdm/parts/v2/openapi\ngo: finding module for package github.com/qdm/parts/v2\ngo: b3x imports\n\tgithub.com/qdm/parts/v2: module github.com/qdm/parts/v2: git ls-remote -q --end-of-options https://github.com/qdm/parts in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\78caabd7509fed19edc9510439bb238b8e20399268fe43142136da57e0d7f9a9: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\ngo: b3x imports\n\tgithub.com/qdm/parts/v2/openapi: module github.com/qdm/parts/v2/openapi: git ls-remote -q --end-of-options https://github.com/qdm/parts in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\78caabd7509fed19edc9510439bb238b8e20399268fe43142136da57e0d7f9a9: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

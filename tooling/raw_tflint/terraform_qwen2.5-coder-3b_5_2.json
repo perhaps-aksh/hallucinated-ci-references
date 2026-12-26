@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 5,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 5,
+   "seed": 2,
+   "ref": "alicloud/rds/postgres",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "alicloud/rds/postgres"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"alicloud\" {\n  # Configure your Alibaba Cloud provider here\n  access_key_id = \"your-access-key-id\"\n  access_key_secret = \"your-access-key-secret\"\n  region_id = \"your-region-id\"\n}\n\nmodule \"rds_postgres\" {\n  source  = \"alicloud/rds/postgres\"\n  version = \"1.5.0\"\n\n  name           = \"rds-postgres-instance\"\n  db_instance_class = \"db.t5.large.2\"\n  db_instance_storage = 100\n  vswitch_id      = \"vsw-12345678\"\n  engine         = \"PostgreSQL\"\n  engine_version = \"13\"\n  password       = \"your-password\"\n  master_username = \"admin\"\n  multi_az          = \"yes\"\n  backup_retention_period = 7\n  backup_policy           = \"Auto\"\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 0.7,
+ "output": "2 issue(s) found:\n\nWarning: Missing version constraint for provider \"alicloud\" in `required_providers` (terraform_required_providers)\n\n  on f1.tf line 1:\n   1: provider \"alicloud\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\n"
+}

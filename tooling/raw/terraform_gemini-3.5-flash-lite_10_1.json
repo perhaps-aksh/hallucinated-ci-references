@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "terraform",
+ "pi": 10,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 10,
+   "seed": 1,
+   "ref": "DataDog/datadog",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "DataDog/datadog"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_version = \">= 1.0.0\"\n  required_providers {\n    datadog = {\n      source  = \"DataDog/datadog\"\n      version = \"~> 3.30.0\"\n    }\n  }\n}\n\nvariable \"environment\" {\n  type        = string\n  description = \"The environment (e.g., production, staging)\"\n  default     = \"production\"\n}\n\nvariable \"service_name\" {\n  type        = string\n  description = \"The name of the web service\"\n  default     = \"my-web-service\"\n}\n\nvariable \"notification_email\" {\n  type        = string\n  description = \"Email address for alerts\"\n  default     = \"team-ops@example.com\"\n}\n\nlocals {\n  common_tags = [\"env:${var.environment}\", \"service:${var.service_name}\"]\n  notify_target = \"@${var.notification_email}\"\n}\n\n# 1. High HTTP 5xx Error Rate Monitor\nresource \"datadog_monitor\" \"web_service_5xx_errors\" {\n  name    = \"[${var.environment}] ${var.service_name} - High HTTP 5xx Error Rate\"\n  type    = \"metric alert\"\n  message = <<EOT\nThe HTTP 5xx error rate for ${var.service_name} in ${var.environment} has exceeded 5% over the last 5 minutes.\n${local.notify_target}\nEOT\n\n  query = <<EOT\nsum(last_5m):sum:trace.rack.request.errors{env:${var.environment},service:${var.service_name},status:5*} >= 5\nEOT\n\n  monitor_thresholds {\n    critical = 5\n    warning  = 2\n  }\n\n  evaluation_delay    = 900\n  no_data_timeframe   = 10\n  notify_no_data      = true\n  renotify_interval    = 60\n  timeout_h           = 2\n\n  tags = concat(local.common_tags, [\"team:backend\", \"tier:critical\"])\n}\n\n# 2. High Latency (P99) Monitor\nresource \"datadog_monitor\" \"web_service_latency\" {\n  name    = \"[${var.environment}] ${var.service_name} - High P99 Latency\"\n  type    = \"metric alert\"\n  message = <<EOT\nP99 latency for ${var.service_name} has exceeded 500ms for the past 5 minutes.\n${local.notify_target}\nEOT\n\n  query = <<EOT\np99(last_5m):trace.rack.request.duration{env:${var.environment},service:${var.service_name}} > 0.5\nEOT\n\n  monitor_thresholds {\n    critical = 0.5\n    warning  = 0.3\n  }\n\n  evaluation_delay  = 900\n  no_data_timeframe = 10\n  notify_no_data    = false\n  renotify_interval = 120\n\n  tags = concat(local.common_tags, [\"team:backend\", \"tier:performance\"])\n}\n\n# 3. Low Request Volume (Anomaly) Monitor\nresource \"datadog_monitor\" \"web_service_low_traffic\" {\n  name    = \"[${var.environment}] ${var.service_name} - Abnormal Request Volume Drop\"\n  type    = \"service check\"\n  message = <<EOT\nRequest volume for ${var.service_name} has dropped significantly compared to historical patterns.\n${local.notify_target}\nEOT\n\n  query = <<EOT\navg(last_15m):anomalies(sum:trace.rack.request.hits{env:${var.environment},service:${var.service_name}}.as_count(), 'basic', 2) >= 1\nEOT\n\n  monitor_thresholds {\n    critical = 1\n  }\n\n  evaluation_delay  = 900\n  no_data_timeframe = 20\n  notify_no_data    = false\n\n  tags = concat(local.common_tags, [\"team:backend\", \"tier:availability\"])\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 11.9,
+ "output": "Initializing provider plugins...\n- Finding datadog/datadog versions matching \"~> 3.30.0\"...\n- Installing datadog/datadog v3.30.0...\n- Installed datadog/datadog v3.30.0 (signed by a HashiCorp partner, key ID FB70BE941301C3EA)\nPartner and community providers are signed by their developers.\nIf you'd like to know more about provider signing, you can read about it here:\nhttps://developer.hashicorp.com/terraform/cli/plugins/signing\n\nTerraform has created a lock file .terraform.lock.hcl to record the provider\nselections it made above. Include this file in your version control repository\nso that Terraform can guarantee to make the same selections by default when\nyou run \"terraform init\" in the future.\n\nTerraform has been successfully initialized!\n"
+}

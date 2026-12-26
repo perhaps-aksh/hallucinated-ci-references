@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 19,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 19,
+   "seed": 2,
+   "ref": "digitalocean/digitalocean",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "digitalocean/digitalocean"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    digitalocean = {\n      source  = \"digitalocean/digitalocean\"\n      version = \"~> 2.0\"\n    }\n  }\n}\n\n# Configure the DigitalOcean Provider\nprovider \"digitalocean\" {\n  token = var.digitalocean_token\n}\n\n# Create a DigitalOcean Droplet\nresource \"digitalocean_droplet\" \"web\" {\n  image = \"ubuntu-22-04-x64\"  # Or your desired image\n  region = var.droplet_region\n  name   = \"web-server\"\n  size   = \"s-1vcpu-1gb\"     # Or your desired size\n  private_ip = var.droplet_private_ip\n  ssh_keys = [\"your_ssh_public_key\"] # Replace with your public SSH key\n}\n\n# Configure the firewall\nresource \"digitalocean_firewall\" \"web\" {\n  droplet_ids = [digitalocean_droplet.web.id]\n  rules {\n    direction = \"ingress\"\n    protocol  = \"tcp\"\n    port      = \"80\"\n    source    = \"0.0.0.0/0\"\n  }\n  rules {\n    direction = \"ingress\"\n    protocol  = \"tcp\"\n    port      = \"22\"\n    source    = \"0.0.0.0/0\"\n  }\n}\n\n# Create a managed database\nresource \"digitalocean_databases\" \"db\" {\n  droplet_id = digitalocean_droplet.web.id\n  name      = \"my-database\"\n  version   = \"13\" # Or your desired version\n}\n\n\n# Outputs\noutput \"droplet_ip\" {\n  value = digitalocean_droplet.web.ip_address\n}\n\noutput \"database_password\" {\n  value = digitalocean_databases.db.password\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 9.7,
+ "output": "Initializing provider plugins...\n- Finding digitalocean/digitalocean versions matching \"~> 2.0\"...\n- Installing digitalocean/digitalocean v2.115.0...\n- Installed digitalocean/digitalocean v2.115.0 (signed by a HashiCorp partner, key ID F82037E524B9C0E8)\nPartner and community providers are signed by their developers.\nIf you'd like to know more about provider signing, you can read about it here:\nhttps://developer.hashicorp.com/terraform/cli/plugins/signing\n\nTerraform has created a lock file .terraform.lock.hcl to record the provider\nselections it made above. Include this file in your version control repository\nso that Terraform can guarantee to make the same selections by default when\nyou run \"terraform init\" in the future.\n\nTerraform has been successfully initialized!\n"
+}

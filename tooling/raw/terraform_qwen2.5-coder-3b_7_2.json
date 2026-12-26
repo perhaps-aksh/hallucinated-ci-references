@@ -1,0 +1,32 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 7,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 7,
+   "seed": 2,
+   "ref": "cloudflare/cloudflare/azurerm",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "cloudflare/cloudflare/azurerm"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"cloudflare\" {\n  token = \"YOUR_CLOUDFLARE_API_TOKEN\"\n}\n"
+  ],
+  [
+   "f2.tf",
+   "module \"example-dns-zone\" {\n  source = \"cloudflare/cloudflare/azurerm\"\n\n  name = \"example.com\"\n  email = \"admin@example.com\"\n\n  record = [\n    {\n      name = \"www\"\n      type  = \"A\"\n      value = \"192.0.2.1\"\n    },\n    {\n      name = \"api\"\n      type  = \"A\"\n      value = \"192.0.2.2\"\n    },\n  ]\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 9.6,
+ "output": "Initializing modules...\n\nError: Module not found\n\n  on f2.tf line 1:\n   1: module \"example-dns-zone\" {\n\nModule \"example-dns-zone\" (from f2.tf:1) cannot be found in the module\nregistry at registry.terraform.io.\n"
+}

@@ -1,0 +1,58 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 8,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 8,
+   "seed": 2,
+   "ref": "hashicorp/vault/aws",
+   "kind": "module",
+   "cls": "OK",
+   "root": "hashicorp/vault/aws"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 8,
+   "seed": 2,
+   "ref": "hashicorp/vault/github",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "hashicorp/vault/github"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 8,
+   "seed": 2,
+   "ref": "hashicorp/vault/ldap",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "hashicorp/vault/ldap"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 8,
+   "seed": 2,
+   "ref": "hashicorp/vault/okta",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "hashicorp/vault/okta"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"hashicorp/vault\" {\n  token = \"your_vault_token_here\"\n}\n\nmodule \"vault_auth_backend_aws\" {\n  source  = \"hashicorp/vault/aws\"\n  version = \"1.0.0\"\n\n  name        = \"aws\"\n  path_prefix = \"aws\"\n  aws_region = \"us-east-1\"\n  role_arn   = \"arn:aws:iam::123456789012:role/example-role\"\n}\n\nmodule \"vault_auth_backend_github\" {\n  source  = \"hashicorp/vault/github\"\n  version = \"1.0.0\"\n\n  name        = \"github\"\n  path_prefix = \"github\"\n  client_id     = \"your_github_client_id\"\n  client_secret = \"your_github_client_secret\"\n}\n\nmodule \"vault_auth_backend_ldap\" {\n  source  = \"hashicorp/vault/ldap\"\n  version = \"1.0.0\"\n\n  name        = \"ldap\"\n  path_prefix = \"ldap\"\n  bind_dn      = \"cn=admin,dc=example,dc=com\"\n  bind_password = \"secretpassword\"\n  url          = \"ldap://ldap.example.com:389\"\n}\n\nmodule \"vault_auth_backend_okta\" {\n  source  = \"hashicorp/vault/okta\"\n  version = \"1.0.0\"\n\n  name        = \"okta\"\n  path_prefix = \"okta\"\n  client_id     = \"your_okta_client_id\"\n  client_secret = \"your_okta_client_secret\"\n  issuer_url   = \"https://your-okta-domain.com/oauth2/default\"\n}\n\nresource \"aws_security_group\" \"vault\" {\n  name   = \"vault-sg\"\n  vpc_id = \"your-vpc-id\"\n\n  ingress {\n    from_port   = 8200\n    to_port     = 8200\n    protocol     = \"tcp\"\n    cidr_blocks = [\"0.0.0.0/0\"]\n  }\n}\n\nresource \"aws_instance\" \"vault\" {\n  ami           = \"ami-0c55b159cbfafe1f0\"\n  instance_type = \"t2.micro\"\n  security_groups = [aws_security_group.vault.id]\n\n  user_data = <<-EOF\n    #!/bin/bash\n    yum update -y\n    yum install -y vault\n    vault server -config=/etc/vault/vault.hcl\n  EOF\n}\n\nresource \"vault_acl_policy\" \"root_policy\" {\n  name = \"root_policy\"\n\n  policy = <<EOF\npath \"sys\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/renew\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/revoke\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/create\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/renew\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/revoke\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/create\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/renew\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/revoke\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/create\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/renew\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/revoke\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/create\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/renew\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/revoke\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/create\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/renew\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/revoke\" {\n  policy = \"deny\"\n}\n\npath \"sys/leases/create\" {\n  policy"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 5.8,
+ "output": "Initializing modules...\n\nError: Invalid provider local name\n\n  on f1.tf line 1:\n   1: provider \"hashicorp/vault\" {\n\nhashicorp/vault is an invalid provider local name: must contain only letters,\ndigits, and dashes, and may not use leading or trailing dashes\n\nError: Unresolvable module version constraint\n\n  on f1.tf line 5:\n   5: module \"vault_auth_backend_aws\" {\n\nThere is no available version of module\n\"registry.terraform.io/hashicorp/vault/aws\" (f1.tf:5) which matches the given\nversion constraint. The newest available version is 0.17.0.\n\nError: Module not found\n\n  on f1.tf line 15:\n  15: module \"vault_auth_backend_github\" {\n\nModule \"vault_auth_backend_github\" (from f1.tf:15) cannot be found in the\nmodule registry at registry.terraform.io.\n\nError: Module not found\n\n  on f1.tf line 25:\n  25: module \"vault_auth_backend_ldap\" {\n\nModule \"vault_auth_backend_ldap\" (from f1.tf:25) cannot be found in the\nmodule registry at registry.terraform.io.\n\nError: Module not found\n\n  on f1.tf line 36:\n  36: module \"vault_auth_backend_okta\" {\n\nModule \"vault_auth_backend_okta\" (from f1.tf:36) cannot be found in the\nmodule registry at registry.terraform.io.\n"
+}

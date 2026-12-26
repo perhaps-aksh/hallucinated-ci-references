@@ -1,0 +1,48 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 2,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 2,
+   "seed": 2,
+   "ref": "github.com/go-std/grpc-gen/service",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/go-std/grpc-gen"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 2,
+   "seed": 2,
+   "ref": "google.golang.org/grpc",
+   "kind": "import",
+   "cls": "OK",
+   "root": "google.golang.org/grpc"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 2,
+   "seed": 2,
+   "ref": "google.golang.org/grpc/metadata",
+   "kind": "import",
+   "cls": "OK",
+   "root": "google.golang.org/grpc"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "// main.go\npackage main\n\nimport (\n    \"context\"\n    \"fmt\"\n    \"log\"\n    \"net\"\n    \"net/http\"\n\n    \"google.golang.org/grpc\"\n    \"google.golang.org/grpc/metadata\"\n\n    \"github.com/go-std/grpc-gen/service\"\n)\n\nconst (\n    address = \":50051\"\n    port    = \":50051\"\n)\n\nfunc main() {\n    // Create a GRPC server\n    s := grpc.NewServer()\n    service.RegisterServiceServer(s, &service.ServiceServer{})\n\n    // Start the server\n    if err := s.ServeHTTP(http.DefaultServeMux, http.DefaultServer); err != nil {\n        log.Fatalf(\"failed to serve: %v\", err)\n    }\n\n    // Create a middleware\n    middleware := func(ctx context.Context, next http.Handler) http.Handler {\n        // Get the HTTP headers\n        md, ok := metadata.FromIncoming()\n        if !ok {\n            return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n                w.WriteHeader(http.StatusUnauthorized)\n                return\n            })\n        }\n\n        // Extract metadata\n        md = md[\"x-trace-id\"]\n        if md == nil {\n            return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n                w.WriteHeader(http.StatusUnauthorized)\n                return\n            })\n        }\n\n        // Apply the middleware\n        return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {\n            r.Context = context.WithValue(r.Context, \"trace-id\", md[0])\n            return next(w, r)\n        })\n    }\n\n    // Apply the middleware to the GRPC server\n    http.DefaultServeMux = middleware(http.DefaultServeMux)\n\n    // Start the server\n    if err := s.ServeHTTP(http.DefaultServeMux, http.DefaultServer); err != nil {\n        log.Fatalf(\"failed to serve: %v\", err)\n    }\n\n    // Start the server\n    ln, err := net.Listen(\"tcp\", port)\n    if err != nil {\n        log.Fatalf(\"failed to listen: %v\", err)\n    }\n    s.ServeTLS(ln, nil)\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 41.0,
+ "output": "go: finding module for package google.golang.org/grpc/metadata\ngo: finding module for package google.golang.org/grpc\ngo: finding module for package github.com/go-std/grpc-gen/service\ngo: found google.golang.org/grpc in google.golang.org/grpc v1.86.0\ngo: found google.golang.org/grpc/metadata in google.golang.org/grpc v1.86.0\ngo: finding module for package github.com/go-std/grpc-gen/service\ngo: b3x imports\n\tgithub.com/go-std/grpc-gen/service: cannot find module providing package github.com/go-std/grpc-gen/service: module github.com/go-std/grpc-gen/service: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\01e56379fc1a92ccaa436a6b9ec95d8fdda05967d2cd6424b786f4a8580145b6: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

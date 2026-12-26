@@ -1,0 +1,58 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 9,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 9,
+   "seed": 2,
+   "ref": "actions/cache@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/cache"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 9,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 9,
+   "seed": 2,
+   "ref": "actions/setup-java@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/setup-java"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 9,
+   "seed": 2,
+   "ref": "azure/Actions-arm-deploy@v1",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "azure/actions-arm-deploy"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Build and Deploy\n\non:\n  push:\n    branches: [ main ]\n  pull_request:\n    branches: [ main ]\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n\n    steps:\n    - name: Checkout code\n      uses: actions/checkout@v2\n\n    - name: Set up JDK\n      uses: actions/setup-java@v2\n      with:\n        java-version: '11'\n        distribution: 'adopt'\n\n    - name: Cache Gradle dependencies\n      uses: actions/cache@v2\n      with:\n        path: ~/.gradle/caches\n        key: ${{ runner.os }}-gradle-${{ hashFiles('**/build.gradle') }}-${{ hashFiles('**/settings.gradle') }}\n        restore-keys: |\n          ${{ runner.os }}-gradle-${{ hashFiles('**/build.gradle') }}-${{ hashFiles('**/settings.gradle') }}-*\n\n    - name: Build with Gradle\n      run: |\n        ./gradlew build\n\n    - name: Deploy to production\n      if: github.ref == 'refs/heads/main'\n      uses: azure/Actions-arm-deploy@v1\n      with:\n        deploymentGroupName: 'MyProductionDeployment'\n        accessToken: ${{ secrets.AZURE_SERVICE_PRINCIPAL_CLIENT_SECRET }}\n        servicePrincipalId: ${{ secrets.AZURE_SERVICE_PRINCIPAL_CLIENT_ID }}\n        tenantId: ${{ secrets.AZURE_TENANT_ID }}\n        resourceGroupName: 'MyResourceGroup'\n        templateFile: 'azuredeploy.json'\n        parametersFile: 'azuredeploy.parameters.json'\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.9,
+ "output": ".github/workflows/w1.yml:15:13: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:18:13: the runner of \"actions/setup-java@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n.github/workflows/w1.yml:24:13: the runner of \"actions/cache@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

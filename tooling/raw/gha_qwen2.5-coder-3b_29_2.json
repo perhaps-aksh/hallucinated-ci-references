@@ -1,0 +1,38 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "gha",
+ "pi": 29,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 29,
+   "seed": 2,
+   "ref": "actions/checkout@v2",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "gha",
+   "pi": 29,
+   "seed": 2,
+   "ref": "depends-on/dependabot-merge@v3",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "depends-on/dependabot-merge"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Dependabot Merge\n\non:\n  pull_request:\n    types: [ opened, synchronize, reopened, edited, labeled ]\n\njobs:\n  merge-dependabot:\n    runs-on: ubuntu-latest\n    steps:\n    - name: Checkout repository\n      uses: actions/checkout@v2\n\n    - name: Install dependencies\n      run: |\n        npm install\n\n    - name: Run tests\n      run: |\n        npm test\n\n    - name: Merge Dependabot pull request\n      uses: depends-on/dependabot-merge@v3\n      with:\n        token: ${{ secrets.GITHUB_TOKEN }}\n        labels: 'automerge'\n      if: success()\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.5,
+ "output": ".github/workflows/w1.yml:12:13: the runner of \"actions/checkout@v2\" action is too old to run on GitHub Actions. update the action's version to fix this issue [action]\n"
+}

@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "docker",
+ "pi": 22,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "docker",
+   "pi": 22,
+   "seed": 2,
+   "ref": "openjdk:17-jdk-slim",
+   "kind": "from",
+   "cls": "TAG_MISSING",
+   "root": "openjdk"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Use an official OpenJDK runtime as a parent image\nFROM openjdk:17-jdk-slim\n\n# Set the working directory in the container\nWORKDIR /opt/keycloak\n\n# Copy the Keycloak distribution to the container\nCOPY target/keycloak-${KEYCLOAK_VERSION}.zip /tmp/keycloak.zip\n\n# Unzip the Keycloak distribution\nRUN unzip /tmp/keycloak.zip -d /opt/keycloak\n\n# Set the environment variable for Keycloak version\nENV KEYCLOAK_VERSION=${KEYCLOAK_VERSION}\n\n# Set the environment variables for PostgreSQL\nENV POSTGRES_HOST=db\nENV POSTGRES_PORT=5432\nENV POSTGRES_USER=keycloak\nENV POSTGRES_PASSWORD=password\nENV POSTGRES_DB=keycloak\n\n# Start Keycloak with PostgreSQL connection\nCMD [\"./bin/kc.sh\", \"start\", \"--postgres-host\", \"${POSTGRES_HOST}\", \"--postgres-port\", \"${POSTGRES_PORT}\", \"--postgres-user\", \"${POSTGRES_USER}\", \"--postgres-password\", \"${POSTGRES_PASSWORD}\", \"--postgres-db\", \"${POSTGRES_DB}\", \"--http-enabled=true\"]\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 0.2,
+ "output": "Dockerfile:20 DL3064 \u001b[1m\u001b[93mwarning\u001b[0m: Potentially sensitive data should not be used in the `ARG` or `ENV` commands\n"
+}

@@ -1,0 +1,58 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "terraform",
+ "pi": 3,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 3,
+   "seed": 2,
+   "ref": "Azure/aks/azurerm",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "Azure/aks/azurerm"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 3,
+   "seed": 2,
+   "ref": "hashicorp/azuread",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/azuread"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 3,
+   "seed": 2,
+   "ref": "hashicorp/azurerm",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/azurerm"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 3,
+   "seed": 2,
+   "ref": "hashicorp/random",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/random"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_version = \">= 1.0.0\"\n  required_providers {\n    azurerm = {\n      source  = \"hashicorp/azurerm\"\n      version = \"~> 3.0\"\n    }\n    azuread = {\n      source  = \"hashicorp/azuread\"\n      version = \"~> 2.0\"\n    }\n    random = {\n      source  = \"hashicorp/random\"\n      version = \"~> 3.0\"\n    }\n  }\n}\n\nprovider \"azurerm\" {\n  features {}\n}\n\nresource \"random_pet\" \"prefix\" {\n  prefix = \"aks\"\n  length = 1\n}\n\nresource \"azurerm_resource_group\" \"rg\" {\n  name     = \"${random_pet.prefix.id}-rg\"\n  location = \"East US\"\n}\n\nresource \"azurerm_container_registry\" \"acr\" {\n  name                = replace(\"${random_pet.prefix.id}acr\", \"-\", \"\")\n  resource_group_name = azurerm_resource_group.rg.name\n  location            = azurerm_resource_group.rg.location\n  sku                 = \"Standard\"\n  admin_enabled       = false\n}\n\nmodule \"aks\" {\n  source              = \"Azure/aks/azurerm\"\n  version             = \"7.5.0\"\n  prefix              = random_pet.prefix.id\n  resource_group_name = azurerm_resource_group.rg.name\n  kubernetes_version  = \"1.28\"\n  os_disk_size_gb     = 50\n  sku_tier            = \"Free\"\n  net_plugin          = \"kubenet\"\n  load_balancer_sku   = \"standard\"\n  enable_auto_scaling = true\n  min_count           = 1\n  max_count           = 3\n  node_count          = 1\n\n  agents_pools = [{\n    name                  = \"systempool\"\n    count                 = 1\n    vm_size               = \"Standard_DS2_v2\"\n    os_disk_size_gb       = 50\n    vnet_subnet_id        = null\n    enable_auto_scaling   = true\n    min_count             = 1\n    max_count             = 3\n    os_type               = \"Linux\"\n    type                  = \"VirtualMachineScaleSets\"\n    node_labels           = { \"environment\" : \"production\" }\n    orchestrator_version  = \"1.28\"\n  }]\n\n  depends_on = [azurerm_resource_group.rg]\n}\n\nresource \"azurerm_role_assignment\" \"acr_pull\" {\n  principal_id         = module.aks.kubelet_identity[0].object_id\n  role_definition_name = \"AcrPull\"\n  scope                = azurerm_container_registry.acr.id\n  skip_service_principal_aad_check = true\n}\n\noutput \"kube_config\" {\n  value     = module.aks.config_raw\n  sensitive = true\n}\n\noutput \"container_registry_login_server\" {\n  value = azurerm_container_registry.acr.login_server\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 5.3,
+ "output": "Initializing modules...\n\nError: Module not found\n\n  on f1.tf line 41:\n  41: module \"aks\" {\n\nModule \"aks\" (from f1.tf:41) cannot be found in the module registry at\nregistry.terraform.io.\n"
+}

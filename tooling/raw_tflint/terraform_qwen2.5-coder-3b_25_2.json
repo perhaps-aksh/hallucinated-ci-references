@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 25,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 25,
+   "seed": 2,
+   "ref": "pagerduty/pagerduty-service/tanzu",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "pagerduty/pagerduty-service/tanzu"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "# PagerDuty provider configuration\nprovider \"pagerduty\" {\n  token = var.pagerduty_token\n}\n\n# Define a PagerDuty service\nmodule \"pagerduty_service\" {\n  source = \"pagerduty/pagerduty-service/tanzu\"\n  version = \"1.0.0\"\n\n  name = \"example-service\"\n\n  description = \"This is an example PagerDuty service\"\n}\n\n# Define an escalation policy\nresource \"pagerduty_escalation_policy\" \"example\" {\n  name       = \"example-escalation-policy\"\n  rules {\n    target {\n      type    = \"escalation_rule_target_user\"\n      user_id = \"user-12345\"\n    }\n    delay_in_seconds = 600\n  }\n  rules {\n    target {\n      type    = \"escalation_rule_target_user\"\n      user_id = \"user-67890\"\n    }\n    delay_in_seconds = 1200\n  }\n}\n\n# Link the escalation policy to the PagerDuty service\nresource \"pagerduty_service_escalation_policy\" \"example\" {\n  service_id = module.pagerduty_service.service_id\n  escalation_policy_id = pagerduty_escalation_policy.example.id\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 1.7,
+ "output": "2 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\nWarning: Missing version constraint for provider \"pagerduty\" in `required_providers` (terraform_required_providers)\n\n  on f1.tf line 36:\n  36: resource \"pagerduty_service_escalation_policy\" \"example\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\n"
+}

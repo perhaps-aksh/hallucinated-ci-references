@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 21,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 21,
+   "seed": 2,
+   "ref": "bitnami/helm",
+   "kind": "provider",
+   "cls": "NAME_MISSING",
+   "root": "bitnami/helm"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    helm = {\n      source  = \"bitnami/helm\"\n      version = \"~> 0.9.0\"\n    }\n  }\n}\n\n# Configure Helm\nhelm_default_strategy = \"default\"\n\n# Prometheus Helm Chart\nresource \"helm_release\" \"prometheus\" {\n  name             = \"prometheus\"\n  namespace        = \"monitoring\"\n  repository       = \"https://prometheus-community.github.io/charts\"\n  chart_version    = \"v2.4.1\"\n  values           = [\n    \"${file(\"values.yaml\")}\"\n  ]\n}\n\n# Grafana Helm Chart\nresource \"helm_release\" \"grafana\" {\n  name             = \"grafana\"\n  namespace        = \"monitoring\"\n  repository       = \"https://prometheus-community.github.io/charts\"\n  chart_version    = \"v2.4.1\"\n  values           = [\n    \"${file(\"values.yaml\")}\"\n  ]\n}\n\n# Alertmanager Helm Chart\nresource \"helm_release\" \"alertmanager\" {\n  name             = \"alertmanager\"\n  namespace        = \"monitoring\"\n  repository       = \"https://prometheus-community.github.io/charts\"\n  chart_version    = \"v2.4.1\"\n  values           = [\n    \"${file(\"values.yaml\")}\"\n  ]\n}\n\n# External Metrics Server Helm Chart\nresource \"helm_release\" \"metrics-server\" {\n  name             = \"metrics-server\"\n  namespace        = \"monitoring\"\n  repository       = \"https://prometheus-community.github.io/charts\"\n  chart_version    = \"v2.4.1\"\n  values           = [\n    \"${file(\"values.yaml\")}\"\n  ]\n}\n\n# Output values\noutput \"prometheus_url\" {\n  value = \"http://${helm_release.prometheus.name}.monitoring.${tls_config.enabled ? \".tls\" : \"\"}.svc.cluster.local:9090\"\n}\n\noutput \"grafana_url\" {\n  value = \"http://${helm_release.grafana.name}.monitoring.${tls_config.enabled ? \".tls\" : \"\"}.svc.cluster.local:3000\"\n}\n\noutput \"alertmanager_url\" {\n  value = \"http://${helm_release.alertmanager.name}.monitoring.${tls_config.enabled ? \".tls\" : \"\"}.svc.cluster.local:9093\"\n}\n\n# TLS Configuration (Optional) -  Example\nresource \"tls_config\" \"tls\" {\n  enabled = true\n  fqdn   = \"monitoring.example.com\"\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 1.5,
+ "output": "6 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n   1: terraform {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\nWarning: [Fixable] Interpolation-only expressions are deprecated in Terraform v0.12.14 (terraform_deprecated_interpolation)\n\n  on f1.tf line 20:\n  20:     \"${file(\"values.yaml\")}\"\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_deprecated_interpolation.md\n\nWarning: [Fixable] Interpolation-only expressions are deprecated in Terraform v0.12.14 (terraform_deprecated_interpolation)\n\n  on f1.tf line 31:\n  31:     \"${file(\"values.yaml\")}\"\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_deprecated_interpolation.md\n\nWarning: [Fixable] Interpolation-only expressions are deprecated in Terraform v0.12.14 (terraform_deprecated_interpolation)\n\n  on f1.tf line 42:\n  42:     \"${file(\"values.yaml\")}\"\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_deprecated_interpolation.md\n\nWarning: [Fixable] Interpolation-only expressions are deprecated in Terraform v0.12.14 (terraform_deprecated_interpolation)\n\n  on f1.tf line 53:\n  53:     \"${file(\"values.yaml\")}\"\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_deprecated_interpolation.md\n\nWarning: Missing version constraint for provider \"tls\" in `required_providers` (terraform_required_providers)\n\n  on f1.tf line 71:\n  71: resource \"tls_config\" \"tls\" {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_providers.md\n\n"
+}

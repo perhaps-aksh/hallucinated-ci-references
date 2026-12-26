@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 17,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 17,
+   "seed": 2,
+   "ref": "terraform-aws-modules/oidc-identity-provider/aws",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "terraform-aws-modules/oidc-identity-provider/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"aws\" {\n  region = \"us-east-1\"  # You can change this to your desired AWS region\n}\n\nmodule \"github-oidc-provider\" {\n  source  = \"terraform-aws-modules/oidc-identity-provider/aws\"\n  version = \"~> 2.0\"\n\n  cluster_arn = aws_eks_cluster.example.arn\n\n  oidc_provider_name = \"github-actions\"\n  audience           = \"gh-actions\"\n\n  tags = {\n    Name = \"github-oidc-provider\"\n  }\n}\n\nresource \"aws_iam_role\" \"github-actions-role\" {\n  name = \"github-actions-role\"\n\n  assume_role_policy_arn = module.github-oidc-provider.oidc_provider_arn\n}\n\nresource \"aws_iam_role_policy_attachment\" \"github-actions-role-oidc-trust\" {\n  role       = aws_iam_role.github-actions-role.name\n  policy_arn = \"arn:aws:iam::aws:policy/AmazonEC2ContainerRegistryPowerUser\"\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 6.4,
+ "output": "Initializing modules...\n\nError: Module not found\n\n  on f1.tf line 5:\n   5: module \"github-oidc-provider\" {\n\nModule \"github-oidc-provider\" (from f1.tf:5) cannot be found in the module\nregistry at registry.terraform.io.\n"
+}

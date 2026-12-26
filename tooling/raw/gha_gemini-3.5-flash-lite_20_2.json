@@ -1,0 +1,98 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "gha",
+ "pi": 20,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "actions/checkout@v4",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "actions/checkout"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "anchore/sbom-action@v0.17.6",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "anchore/sbom-action"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "anchore/scan-action/syft-installer-action@vv0.16.0",
+   "kind": "uses",
+   "cls": "REF_MISSING",
+   "root": "anchore/scan-action"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "docker/build-push-action@v5",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "docker/build-push-action"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "docker/login-action@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "docker/login-action"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "docker/metadata-action@v5",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "docker/metadata-action"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "docker/setup-buildx-action@v3",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "docker/setup-buildx-action"
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 20,
+   "seed": 2,
+   "ref": "sigstore/cosign-setup@v3",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "sigstore/cosign-setup"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Build, SBOM, and Sign Container Image\n\non:\n  push:\n    branches: [ \"main\" ]\n    tags: [ 'v*.*.*' ]\n\nenv:\n  REGISTRY: ghcr.io\n  IMAGE_NAME: ${{ github.repository }}\n\njobs:\n  build-and-sign:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      packages: write\n      id-token: write # Required for Cosign keyless signing\n\n    steps:\n      - name: Checkout repository\n        uses: actions/checkout@v4\n\n      - name: Install Cosign\n        uses: sigstore/cosign-setup@v3\n\n      - name: Install Syft (SBOM generator)\n        uses: anchore/scan-action/syft-installer-action@vv0.16.0 # Or use anchore/sbom-action/setup-syft@v0.17.6\n\n      - name: Set up Docker Buildx\n        uses: docker/setup-buildx-action@v3\n\n      - name: Log in to the Container registry\n        uses: docker/login-action@v3\n        with:\n          registry: ${{ env.REGISTRY }}\n          username: ${{ github.actor }}\n          password: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Extract metadata (tags, labels) for Docker\n        id: meta\n        uses: docker/metadata-action@v5\n        with:\n          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}\n\n      - name: Build and push Docker image\n        id: build-and-push\n        uses: docker/build-push-action@v5\n        with:\n          context: .\n          push: true\n          tags: ${{ steps.meta.outputs.tags }}\n          labels: ${{ steps.meta.outputs.labels }}\n\n      - name: Generate SBOM\n        uses: anchore/sbom-action@v0.17.6\n        with:\n          image: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}&#64;${{ steps.build-and-push.outputs.digest }}\n          artifact-name: sbom.spdx.json\n          output-file: sbom.spdx.json\n\n      - name: Sign the container image and SBOM\n        env:\n          TAGS: ${{ steps.meta.outputs.tags }}\n          DIGEST: ${{ steps.build-and-push.outputs.digest }}\n        run: |\n          # Sign the image using keyless OIDC (GitHub Actions token)\n          cosign sign --yes ${REGISTRY}/${IMAGE_NAME}@${DIGEST}\n\n          # Attach and sign the SBOM\n          cosign attest --yes --type spdxjson --predicate sbom.spdx.json ${REGISTRY}/${IMAGE_NAME}@${DIGEST}\n          cosign sign --yes ${REGISTRY}/${IMAGE_NAME}:sbom.spdx.json # Optional: Sign the SBOM artifact itself if pushed separately\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.5,
+ "output": ""
+}

@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "gha",
+ "pi": 19,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "gha",
+   "pi": 19,
+   "seed": 2,
+   "ref": "slackapi/slack-github-action@v1.25.0",
+   "kind": "uses",
+   "cls": "OK",
+   "root": "slackapi/slack-github-action"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Slack Deployment Notification\n\non:\n  deployment_status:\n\njobs:\n  slack-notification:\n    if: github.event.deployment_status.state == 'failure'\n    runs-on: ubuntu-latest\n    steps:\n      - name: Send Slack Notification\n        uses: slackapi/slack-github-action@v1.25.0\n        with:\n          payload: |\n            {\n              \"text\": \":x: Deployment failed for *${{ github.repository }}* on *${{ github.event.deployment.environment }}*.\\n<${{ github.event.deployment_status.target_url }}|View logs> | <${{ github.event.repository.html_url }}/actions/runs/${{ github.run_id }}|View workflow run>\"\n            }\n        env:\n          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}\n          SLACK_WEBHOOK_TYPE: INCOMING_WEBHOOK\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 1.0,
+ "output": ""
+}

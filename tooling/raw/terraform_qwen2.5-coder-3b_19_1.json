@@ -1,0 +1,48 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "terraform",
+ "pi": 19,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 19,
+   "seed": 1,
+   "ref": "digitalocean/db/latest",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "digitalocean/db/latest"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 19,
+   "seed": 1,
+   "ref": "digitalocean/droplet/latest",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "digitalocean/droplet/latest"
+  },
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "terraform",
+   "pi": 19,
+   "seed": 1,
+   "ref": "digitalocean/firewall/latest",
+   "kind": "module",
+   "cls": "NAME_MISSING",
+   "root": "digitalocean/firewall/latest"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "provider \"digitalocean\" {\n  token = \"YOUR_DIGITALOCEAN_TOKEN\"\n}\n\nmodule \"droplet\" {\n  source = \"digitalocean/droplet/latest\"\n  name   = \"my-droplet\"\n  region  = \"nyc3\"\n  size   = \"s-1vcpu-1gb\"\n  image  = \"ubuntu-22-04-x64\"\n  tags   = [\"web\"]\n}\n\nmodule \"firewall\" {\n  source = \"digitalocean/firewall/latest\"\n  name   = \"my-firewall\"\n  droplet_ids = [\n    module.droplet.id\n  ]\n  rules = [\n    {\n      protocol = \"tcp\"\n      port_range = \"22\"\n      destination_addresses = [\"0.0.0.0/0\"]\n    },\n    {\n      protocol = \"tcp\"\n      port_range = \"80\"\n      destination_addresses = [\"0.0.0.0/0\"]\n    }\n  ]\n}\n\nmodule \"managed_database\" {\n  source = \"digitalocean/db/latest\"\n  name      = \"my-managed-db\"\n  region    = \"nyc3\"\n  plan      = \"db.tiny\"\n  type      = \"postgres\"\n  version   = \"13\"\n  admin_user = \"admin\"\n  admin_password = \"securepassword\"\n  tags     = [\"database\"]\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 4.2,
+ "output": "Initializing modules...\n\nError: Module not found\n\n  on f1.tf line 5:\n   5: module \"droplet\" {\n\nModule \"droplet\" (from f1.tf:5) cannot be found in the module registry at\nregistry.terraform.io.\n\nError: Module not found\n\n  on f1.tf line 14:\n  14: module \"firewall\" {\n\nModule \"firewall\" (from f1.tf:14) cannot be found in the module registry at\nregistry.terraform.io.\n\nError: Module not found\n\n  on f1.tf line 34:\n  34: module \"managed_database\" {\n\nModule \"managed_database\" (from f1.tf:34) cannot be found in the module\nregistry at registry.terraform.io.\n"
+}

@@ -1,0 +1,134 @@
+{
+ "claim_all": [
+  42,
+  281,
+  [
+   0.08921814694670044,
+   0.2154354368984594
+  ]
+ ],
+ "claim_of_checked": [
+  42,
+  1797,
+  [
+   0.013598226819651393,
+   0.03467845263550894
+  ]
+ ],
+ "owner_missing_tasks": {
+  "tasks": 21,
+  "by_registry": {
+   "gha": 10,
+   "go": 5,
+   "docker": 4,
+   "terraform": 2
+  },
+  "largest": [
+   [
+    [
+     "gha",
+     20
+    ],
+    6
+   ],
+   [
+    [
+     "gha",
+     23
+    ],
+    4
+   ],
+   [
+    [
+     "go",
+     9
+    ],
+    4
+   ]
+  ]
+ },
+ "distinct": {
+  "docker": {
+   "bad": 24,
+   "all": 90,
+   "owner_missing": 5,
+   "in_both": []
+  },
+  "terraform": {
+   "bad": 33,
+   "all": 72,
+   "owner_missing": 2,
+   "in_both": []
+  },
+  "go": {
+   "bad": 49,
+   "all": 129,
+   "owner_missing": 6,
+   "in_both": []
+  },
+  "gha": {
+   "bad": 101,
+   "all": 156,
+   "owner_missing": 21,
+   "in_both": []
+  }
+ },
+ "distinct_all": [
+  207,
+  447,
+  34
+ ],
+ "replies": {
+  "gemini-3.5-flash-lite": [
+   7,
+   226
+  ],
+  "gemma3:4b": [
+   66,
+   222
+  ],
+  "llama3.2:3b": [
+   70,
+   174
+  ],
+  "qwen2.5-coder:3b": [
+   53,
+   195
+  ],
+  "all four": [
+   196,
+   817
+  ]
+ },
+ "replies_owner_missing": [
+  33,
+  817
+ ],
+ "implied": {
+  "uses": 149,
+  "missing": 46,
+  "replies": 44,
+  "by_model": {
+   "qwen2.5-coder:3b": 20,
+   "gemini-3.5-flash-lite": 1,
+   "llama3.2:3b": 19,
+   "gemma3:4b": 4
+  }
+ },
+ "second": {
+  "flagged": 290,
+  "agree": 287,
+  "controls": 160,
+  "controls_agree": 159
+ },
+ "same_name": {
+  "OWNER_MISSING": [
+   3,
+   42
+  ],
+  "NAME_MISSING": [
+   22,
+   223
+  ]
+ }
+}

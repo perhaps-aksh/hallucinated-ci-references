@@ -1,0 +1,28 @@
+{
+ "model": "llama3.2:3b",
+ "type": "docker",
+ "pi": 8,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "docker",
+   "pi": 8,
+   "seed": 2,
+   "ref": "confluentinc/cp-kafka:5.4.1",
+   "kind": "from",
+   "cls": "OK",
+   "root": "confluentinc/cp-kafka"
+  }
+ ],
+ "files": [
+  [
+   "Dockerfile",
+   "# Base image\nFROM confluentinc/cp-kafka:5.4.1\n\n# Set environment variables\nENV KAFKA_BROKER_ID=1\nENV KAFKA_ZOOKEEPER_CONNECT=zookeeper:2181\nENV KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://kafka:9092\nENV KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=PLAINTEXT:PLAINTEXT,SSL:SSL\nENV KAFKA_INTER_BROKER_LISTENER_NAME=PLAINTEXT\nENV KAFKA_ADVERTISED_IP=kafka\nENV KAFKA_ADVERTISED_PORT=9092\n\n# Create data directory\nRUN mkdir -p /var/log/kafka\n\n# Expose port\nEXPOSE 9092\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 0.4,
+ "output": ""
+}

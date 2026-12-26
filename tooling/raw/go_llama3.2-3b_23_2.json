@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 23,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 23,
+   "seed": 2,
+   "ref": "github.com/hashicorp/consul/api",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/hashicorp/consul"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 23,
+   "seed": 2,
+   "ref": "github.com/spf13/vault/api/json",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/spf13/vault"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n    \"encoding/json\"\n    \"errors\"\n    \"fmt\"\n    \"log\"\n\n    \"github.com/hashicorp/consul/api\"\n    \"github.com/spf13/vault/api/json\"\n)\n\ntype config struct {\n    consul struct {\n        addr    string\n        username string\n        password string\n    }\n    vault struct {\n        addr    string\n        username string\n        password string\n        path    string\n    }\n}\n\nfunc getConfig(consulAddr, consulUsername, consulPassword, vaultAddr, vaultUsername, vaultPassword, vaultPath string) (config, error) {\n    consulClient, err := api.NewClient(&api.Config{\n        Address: consulAddr,\n        Username: consulUsername,\n        Password: consulPassword,\n    })\n    if err != nil {\n        return config{}, err\n    }\n    defer consulClient.Close()\n\n    agent, err := consulClient.Agent()\n    if err != nil {\n        return config{}, err\n    }\n\n    kv, err := agent.KV()\n    if err != nil {\n        return config{}, err\n    }\n\n    _, err = kv.KV().Get(kv.KVPath(\"/config\"))\n    if err != nil {\n        return config{}, errors.New(\"consul config not found\")\n    }\n\n    var data map[string]interface{}\n    err = json.Unmarshal(consulClient.KVResponse().Data, &data)\n    if err != nil {\n        return config{}, err\n    }\n\n    vaultClient, err := json.NewClient(&json.Config{\n        Address: vaultAddr,\n        Username: vaultUsername,\n        Password: vaultPassword,\n    })\n    if err != nil {\n        return config{}, err\n    }\n    defer vaultClient.Close()\n\n    resp, err := vaultClient SEAL.Get(vaultPath)\n    if err != nil {\n        return config{}, err\n    }\n\n    var vaultConfig map[string]interface{}\n    err = json.Unmarshal(resp.Data, &vaultConfig)\n    if err != nil {\n        return config{}, err\n    }\n\n    return config{\n        consul: struct {\n            addr    string\n            username string\n            password string\n        }{\n            addr:    data[\"consul_addr\"].(string),\n            username: data[\"consul_username\"].(string),\n            password: data[\"consul_password\"].(string),\n        },\n        vault: struct {\n            addr    string\n            username string\n            password string\n            path    string\n        }{\n            addr:    vaultConfig[\"vault_addr\"].(string),\n            username: vaultConfig[\"vault_username\"].(string),\n            password: vaultConfig[\"vault_password\"].(string),\n            path:    vaultConfig[\"vault_path\"].(string),\n        },\n    }, nil\n}\n\nfunc main() {\n    config, err := getConfig(\"consul_addr\", \"consul_username\", \"consul_password\", \"vault_addr\", \"vault_username\", \"vault_password\", \"vault_path\")\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    fmt.Printf(\"Consul config: %v\\n\", config.consul)\n    fmt.Printf(\"Vault config: %v\\n\", config.vault)\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 91.0,
+ "output": "go: finding module for package github.com/spf13/vault/api/json\ngo: finding module for package github.com/hashicorp/consul/api\ngo: found github.com/hashicorp/consul/api in github.com/hashicorp/consul/api v1.35.1\ngo: finding module for package github.com/spf13/vault/api/json\ngo: b3x imports\n\tgithub.com/spf13/vault/api/json: cannot find module providing package github.com/spf13/vault/api/json: module github.com/spf13/vault/api/json: git ls-remote -q --end-of-options origin in <PROJECT>\\08_Experiments\\B3_full\\gomod\\cache\\vcs\\1459b640594da33693e57d87462c64c7899a400592ffcb3fe887e0681363e57b: exit status 128:\n\terror: cannot spawn /mingw64/bin/git-askpass.exe: No such file or directory\n\tfatal: could not read Username for 'https://github.com': terminal prompts disabled\nConfirm the import path was entered correctly.\nIf this is a private repository, see https://go.dev/doc/faq#git_https for additional information.\n"
+}

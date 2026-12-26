@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "gha",
+ "pi": 19,
+ "seed": 2,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "gha",
+   "pi": 19,
+   "seed": 2,
+   "ref": "slackbot/slackbot@v2",
+   "kind": "uses",
+   "cls": "NAME_MISSING",
+   "root": "slackbot/slackbot"
+  }
+ ],
+ "files": [
+  [
+   ".github/workflows/w1.yml",
+   "name: Slack Deployment Failure Notification\n\non:\n  workflow_failure:\n  workflow_run:\n    types: [completed]\n\njobs:\n  slack_notification:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Send Slack Notification\n        uses: slackbot/slackbot@v2\n        with:\n          token: ${{ secrets.SLACK_BOT_TOKEN }}\n          text: |\n            *Job: ${{ github.job }}*\n            *Commit: ${{ github.sha }}*\n            *Branch: ${{ github.ref }}*\n            *URL: ${{ github.html_url }}*\n            *Status: Failed*\n            *Workflow Run URL: ${{ github.workflow_url }}*\n\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 1.1,
+ "output": ".github/workflows/w1.yml:4:3: unknown Webhook event \"workflow_failure\". see https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#webhook-events for list of all Webhook event names [events]\n.github/workflows/w1.yml:5:3: no workflow is configured for \"workflow_run\" event [events]\n.github/workflows/w1.yml:16:108: property \"html_url\" is not defined in object type {action: string; action_path: string; action_ref: string; action_repository: string; action_status: string; actor: string; actor_id: string; api_url: string; artifact_cache_size_limit: number; base_ref: string; env: string; event: object; event_name: string; event_path: string; graphql_url: string; head_ref: string; job: string; output: string; path: string; ref: string; ref_name: string; ref_protected: bool; ref_type: string; repository: string; repository_id: string; repository_owner: string; repository_owner_id: string; repository_visibility: string; repositoryurl: string; retention_days: number; run_attempt: string; run_id: string; run_number: string; secret_source: string; server_url: string; sha: string; state: string; step_summary: string; token: string; triggering_actor: string; workflow: string; workflow_ref: string; workflow_sha: string; workspace: string} [expression]\n"
+}

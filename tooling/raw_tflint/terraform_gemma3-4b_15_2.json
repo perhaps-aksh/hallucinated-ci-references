@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 15,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 15,
+   "seed": 2,
+   "ref": "hashicorp/azurerm",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/azurerm"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    azurerm = {\n      source  = \"hashicorp/azurerm\"\n      version = \"~> 3.0\"\n    }\n  }\n}\n\n# Configure the Azure Provider\nprovider \"azurerm\" {\n  subscription_id = \"YOUR_SUBSCRIPTION_ID\"\n  # You can optionally configure authentication\n  # client_id     = \"YOUR_CLIENT_ID\"\n  # client_secret = \"YOUR_CLIENT_SECRET\"\n}\n\n# Create a resource group\nresource \"azurerm_resource_group\" \"example\" {\n  name     = \"example-rg\"\n  location = \"East US\"\n}\n\n# Create a virtual network\nresource \"azurerm_virtual_network\" \"example\" {\n  name                = \"example-vnet\"\n  address_space       = azurerm_resource_group.example.address_space\n  location            = azurerm_resource_group.example.location\n  tags               = {\n    ManagedBy          = \"Terraform\"\n  }\n}\n\n# Create a subnet\nresource \"azurerm_subnet\" \"example\" {\n  name          = \"example-subnet\"\n  resource_group_name = azurerm_resource_group.example.name\n  virtual_network_name = azurerm_virtual_network.example.name\n  address_prefixes = [\"10.0.0.0/16\"]\n}\n\n# Create a public IP address for the bastion host\nresource \"azurerm_public_ip\" \"example\" {\n  name                = \"example-public-ip\"\n  resource_group_name = azurerm_resource_group.example.name\n  location            = azurerm_resource_group.example.location\n  allocation_method   = \"Static\"\n}\n\n# Create a bastion host\nresource \"azurerm_bastion_host\" \"example\" {\n  name                = \"example-bastion\"\n  resource_group_name = azurerm_resource_group.example.name\n  location            = azurerm_resource_group.example.location\n  virtual_network_name = azurerm_virtual_network.example.name\n  public_ip_address_id = azurerm_public_ip.example.id\n  sku_size            = \"Standard_B1\"\n  zones               = [\"1\"]\n}\n\n\n# Output the public IP address\noutput \"public_ip_address\" {\n  value = azurerm_public_ip.example.ip_address\n}\n\n# Output the bastion host public IP address\noutput \"bastion_public_ip\" {\n  value = azurerm_bastion_host.example.public_ip_address\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 3.9,
+ "output": "1 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n   1: terraform {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\n"
+}

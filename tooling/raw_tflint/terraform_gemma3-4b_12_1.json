@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 12,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 12,
+   "seed": 1,
+   "ref": "freef9bc24d6d0/okta",
+   "kind": "provider",
+   "cls": "OWNER_MISSING",
+   "root": "freef9bc24d6d0/okta"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    okta = {\n      source  = \"freef9bc24d6d0/okta\"\n      version = \"~> 2.3.0\"\n    }\n  }\n}\n\n# Configure Okta provider\nprovider \"okta\" {\n  okta_url      = var.okta_url\n  client_id    = var.okta_client_id\n  client_secret = var.okta_client_secret\n  # Optional: Use a specific Okta user for authentication\n  # username = var.okta_username\n  # password = var.okta_password\n}\n\n# Define variables\nvariable \"okta_url\" {\n  type        = string\n  description = \"The Okta URL\"\n  default     = \"https://dev-xxxxxxxx.okta.com\"\n}\n\nvariable \"okta_client_id\" {\n  type        = string\n  description = \"The Okta Client ID\"\n  default     = \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n}\n\nvariable \"okta_client_secret\" {\n  type        = string\n  description = \"The Okta Client Secret\"\n  default     = \"xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx\"\n}\n\nvariable \"app_name\" {\n  type        = string\n  description = \"The name of the Okta application\"\n  default     = \"MyTerraformApp\"\n}\n\nvariable \"app_password_policy\" {\n  type        = string\n  description = \"Password policy to be applied to the application\"\n  default     = \"strong\"\n}\n\n\n# Create Okta Application\nresource \"okta_application\" \"okta_app\" {\n  name               = var.app_name\n  friendly_name      = var.app_name\n  client_type        = \"web\"\n  callback_urls      = [\"http://localhost/callback\"] # Modify for your application\n  admin_Urls         = []\n  logo_url           = \"\"\n  extended_profile   = true\n  attributes_allowed = [\"user.firstName\", \"user.lastName\", \"user.email\"]\n  # Optional:  Define a password policy.  Defaults to Okta's default.\n  password_policy = var.app_password_policy\n}\n\n\n# Output Okta Application ID\noutput \"okta_application_id\" {\n  value       = okta_application.okta_app.id\n  description = \"The Okta Application ID\"\n}\n\noutput \"okta_application_uri\" {\n  value       = okta_application.okta_app.uri\n  description = \"The Okta Application URI\"\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 2.3,
+ "output": "1 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n   1: terraform {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\n"
+}

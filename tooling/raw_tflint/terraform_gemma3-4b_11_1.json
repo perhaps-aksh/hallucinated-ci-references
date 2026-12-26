@@ -1,0 +1,28 @@
+{
+ "model": "gemma3:4b",
+ "type": "terraform",
+ "pi": 11,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemma3:4b",
+   "type": "terraform",
+   "pi": 11,
+   "seed": 1,
+   "ref": "GitHub",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/github"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_providers {\n    github = {\n      source  = \"GitHub\"\n      version = \"~> 3.0\"\n    }\n  }\n}\n\n# Configure GitHub provider\nprovider \"github\" {\n  token = var.github_token\n}\n\n# Create a repository\nresource \"github_repository\" \"example\" {\n  name = var.repository_name\n  private_repo = false\n}\n\n# Create a branch protection rule\nresource \"github_branch_protection_rule\" \"example\" {\n  name        = \"main\"\n  repository  = github_repository.example.name\n  pattern     = \"main\"\n  age_requirement = \"1d\"\n\n  push_protection {\n    required = true\n  }\n\n  required_status_checks {\n    name        = \"Run tests\"\n    active      = true\n    contexts = [\"test\"]\n  }\n\n  who = \"world\"\n}\n\n# Variable definitions\nvariable \"github_token\" {\n  type        = string\n  sensitive   = true\n  description = \"GitHub Personal Access Token with repo scope\"\n}\n\nvariable \"repository_name\" {\n  type        = string\n  description = \"The name of the GitHub repository\"\n}\n"
+  ]
+ ],
+ "rc": 2,
+ "seconds": 2.7,
+ "output": "1 issue(s) found:\n\nWarning: terraform \"required_version\" attribute is required (terraform_required_version)\n\n  on f1.tf line 1:\n   1: terraform {\n\nReference: https://github.com/terraform-linters/tflint-ruleset-terraform/blob/v0.17.0/docs/rules/terraform_required_version.md\n\n"
+}

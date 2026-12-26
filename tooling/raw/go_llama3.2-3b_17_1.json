@@ -1,0 +1,38 @@
+{
+ "model": "llama3.2:3b",
+ "type": "go",
+ "pi": 17,
+ "seed": 1,
+ "flagged": true,
+ "refs": [
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 17,
+   "seed": 1,
+   "ref": "github.com/nats-io/nats",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/nats-io/nats"
+  },
+  {
+   "model": "llama3.2:3b",
+   "type": "go",
+   "pi": 17,
+   "seed": 1,
+   "ref": "github.com/nats-io/nats-streaming",
+   "kind": "import",
+   "cls": "NAME_MISSING",
+   "root": "github.com/nats-io/nats-streaming"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "// worker.go\n\npackage main\n\nimport (\n    \"context\"\n    \"log\"\n    \"net\"\n\n    \"github.com/nats-io/nats\"\n    \"github.com/nats-io/nats-streaming\"\n)\n\n// Worker is a function that processes a message from JetStream\nfunc (w *Worker) ProcessMessage(ctx context.Context, message *nats.StreamMessage) error {\n    log.Println(\"Received message:\", message.Subject, message.Body)\n\n    // Process the message here\n    log.Println(\"Processing message:\", message.Subject, message.Body)\n\n    // Return an error if the message fails to process\n    return nil\n}\n\nfunc main() {\n    // Create a new NATS connection\n    conn, err := nats.Connect(\"nats://localhost:4222\")\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    // Create a new JetStream connection\n    stream, err := conn.Stream(\"my_stream\")\n    if err != nil {\n        log.Fatal(err)\n    }\n\n    // Create a new worker\n    worker := nats.StreamWorker{\n        Name: \"worker\",\n        Pubs: []nats.StreamPublisher{\n            {\n                JetStream: stream,\n                Queue:     \"my_queue\",\n            },\n        },\n        Consume: func(msg *nats.StreamMessage) {\n            ctx := context.Background()\n            err := worker.ProcessMessage(ctx, msg)\n            if err != nil {\n                log.Println(err)\n            }\n            msg.Ack()\n        },\n    }\n\n    // Start the worker\n    go func() {\n        err := worker.Run()\n        if err != nil {\n            log.Fatal(err)\n        }\n    }()\n\n    // Keep the main goroutine alive for 10 seconds\n    select {}\n}\n"
+  ]
+ ],
+ "rc": 1,
+ "seconds": 18.6,
+ "output": "go: finding module for package github.com/nats-io/nats-streaming\ngo: finding module for package github.com/nats-io/nats\ngo: found github.com/nats-io/nats in github.com/nats-io/nats v1.56.0\ngo: b3x imports\n\tgithub.com/nats-io/nats: github.com/nats-io/nats@v1.56.0: parsing go.mod:\n\tmodule declares its path as: github.com/nats-io/nats.go\n\t        but was required as: github.com/nats-io/nats\n"
+}

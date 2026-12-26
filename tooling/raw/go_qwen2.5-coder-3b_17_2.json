@@ -1,0 +1,28 @@
+{
+ "model": "qwen2.5-coder:3b",
+ "type": "go",
+ "pi": 17,
+ "seed": 2,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "qwen2.5-coder:3b",
+   "type": "go",
+   "pi": 17,
+   "seed": 2,
+   "ref": "github.com/nats-io/nats.go",
+   "kind": "import",
+   "cls": "OK",
+   "root": "github.com/nats-io/nats.go"
+  }
+ ],
+ "files": [
+  [
+   "main.go",
+   "package main\n\nimport (\n\t\"context\"\n\t\"fmt\"\n\t\"log\"\n\n\t\"github.com/nats-io/nats.go\"\n)\n\nfunc main() {\n\t// Connect to a NATS server\n\tnc, err := nats.Connect(\"nats://localhost:4222\")\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\tdefer nc.Close()\n\n\t// Create a JetStream context\n\tjs, err := nc.JetStreamContext(context.Background())\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\t// Define the worker subscription\n\tsub, err := js.Subscribe(\"foo\", func(msg *nats.Msg) {\n\t\tfmt.Printf(\"Received message: %s\\n\", msg.Data)\n\t})\n\tif err != nil {\n\t\tlog.Fatal(err)\n\t}\n\n\t// Wait for SIGINT to gracefully shut down\n\tsig := make(chan os.Signal, 1)\n\tsignal.Notify(sig, os.Interrupt)\n\t<-sig\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 191.2,
+ "output": "go: finding module for package github.com/nats-io/nats.go\ngo: downloading github.com/nats-io/nats.go v1.56.0\ngo: found github.com/nats-io/nats.go in github.com/nats-io/nats.go v1.56.0\ngo: downloading github.com/klauspost/compress v1.20.0\ngo: downloading github.com/nats-io/nkeys v0.4.16\ngo: downloading github.com/nats-io/nuid v1.0.1\ngo: downloading golang.org/x/crypto v0.57.0\n"
+}

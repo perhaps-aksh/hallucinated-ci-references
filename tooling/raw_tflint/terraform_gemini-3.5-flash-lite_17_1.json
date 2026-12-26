@@ -1,0 +1,28 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "type": "terraform",
+ "pi": 17,
+ "seed": 1,
+ "flagged": false,
+ "refs": [
+  {
+   "model": "gemini-3.5-flash-lite",
+   "type": "terraform",
+   "pi": 17,
+   "seed": 1,
+   "ref": "hashicorp/aws",
+   "kind": "provider",
+   "cls": "OK",
+   "root": "hashicorp/aws"
+  }
+ ],
+ "files": [
+  [
+   "f1.tf",
+   "terraform {\n  required_version = \">= 1.0.0\"\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.0\"\n    }\n  }\n}\n\nvariable \"github_org\" {\n  description = \"GitHub Organization or username\"\n  type        = string\n}\n\nvariable \"github_repo\" {\n  description = \"GitHub Repository name\"\n  type        = string\n}\n\nvariable \"role_name\" {\n  description = \"Name of the IAM role to create\"\n  type        = string\n  default     = \"github-actions-oidc-role\"\n}\n\ndata \"aws_iam_openid_connect_provider\" \"github\" {\n  url = \"https://token.actions.githubusercontent.com\"\n}\n\ndata \"aws_iam_policy_document\" \"github_actions_assume_role\" {\n  statement {\n    actions = [\"sts:AssumeRoleWithWebIdentity\"]\n    effect  = \"Allow\"\n\n    principals {\n      type        = \"Federated\"\n      identifiers = [data.aws_iam_openid_connect_provider.github.arn]\n    }\n\n    condition {\n      test     = \"StringEquals\"\n      variable = \"token.actions.githubusercontent.com:aud\"\n      values   = [\"sts.amazonaws.com\"]\n    }\n\n    condition {\n      test     = \"StringLike\"\n      variable = \"token.actions.githubusercontent.com:sub\"\n      values   = [\"repo:${var.github_org}/${var.github_repo}:*\"]\n    }\n  }\n}\n\nresource \"aws_iam_role\" \"github_actions\" {\n  name               = var.role_name\n  assume_role_policy = data.aws_iam_policy_document.github_actions_assume_role.json\n}\n\noutput \"role_arn\" {\n  description = \"ARN of the IAM role for GitHub Actions\"\n  value       = aws_iam_role.github_actions.arn\n}\n"
+  ]
+ ],
+ "rc": 0,
+ "seconds": 1.4,
+ "output": ""
+}
